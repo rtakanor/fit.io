@@ -1,78 +1,188 @@
-Fit.io
-A fitness tracking platform that uses Computer Vision to make meal logging effortless. Snap a photo of your meal and get instant macronutrient results. Track workouts, receive personalized AI-generated fitness plans, and stay motivated with gamification mechanics.
-Table of Contents
-General Information
-Technologies Used
-Features
-Project Status
-General Information
-![Fit.io Logo](fitio-logo.png)
+# <div align="center"> 💪 Fit.io </div>
 
-Project Vision
-Who are we?
+<div align="center">
+  
+**Your AI-Powered Fitness Companion**
 
-Team Wookies - a collaborative team working on our semester-long project for Texas State University's Software Engineering course (CS 3398). Our team consists of:
+![Status](https://img.shields.io/badge/Status-In%20Progress-orange?style=flat-square)
+![Sprint](https://img.shields.io/badge/Sprint-Foundation%20%28Feb%2016--27%29-blue?style=flat-square)
+![Team](https://img.shields.io/badge/Team-Team%20Wookies-brightgreen?style=flat-square)
 
-Pace DeLeon
-Julian Gomez
-Knowledge Neupane
-Johana Rivera Joachin
-Rodrigo Takano Romero
-What are we creating?
+*Snap. Track. Achieve. A comprehensive fitness platform that makes health tracking effortless and engaging.*
 
-Fit.io is a comprehensive fitness platform that serves as your one-stop shop for health and wellness. We're building:
+</div>
 
-CV-powered meal tracking - Snap a photo, get instant macros (no manual entry)
-AI-generated workout and meal plans - Personalized to your goals
-Gamified progress tracking - Streaks, XP, levels, and achievements to keep you motivated
-Social features - Friends, leaderboards, and fitness content discovery
-Who is this for?
+---
 
-We're targeting three key audiences:
+## 📋 Table of Contents
 
-Busy individuals who don't have time for manual calorie counting
-Fitness beginners overwhelmed by where to start their journey
-Anyone seeking a fresh approach to habit tracking and nutrition management
-Why are we doing this?
+- [🎯 About](#-about)
+- [👥 Team](#-team)
+- [✨ What We're Building](#-what-were-building)
+- [🎯 Target Audience](#-target-audience)
+- [💡 Why Fit.io?](#-why-fitio)
+- [🛠️ Technologies](#️-technologies)
+- [🚀 Features](#-features)
+- [📊 Project Status](#-project-status)
 
-Our goal is to lower the barrier to entry for health and wellness. Traditional fitness tracking is tedious (manual logging) and overwhelming (decision fatigue around workouts and meals). By combining computer vision automation, AI personalization, and game mechanics, we aim to make fitness tracking feel effortless and engaging, ultimately helping users build lasting healthy habits.
+---
 
-Technologies Used
-Python
-Python Flask
-React
-Firebase
-CSS3
-Clarifai Food Model API
-Bitbucket
-Jira
-Features
-Sprint 1 (Current) - Foundation Features:
+## 🎯 About
 
-User Authentication
+Fit.io is a **cutting-edge fitness platform** that transforms how people track their health and wellness. Using **Computer Vision**, **AI**, and **Gamification**, we make fitness tracking feel effortless and engaging.
 
-Users can register and log in
-Secure JWT-based session management
-Used by: All users to access personalized data
-Workout Tracker
+**The Problem:** Traditional fitness tracking is tedious (manual logging) and overwhelming (where do I even start?).
 
-Users can log workouts with exercises, sets, reps, and weight
-View workout history with date filters
-Edit and delete previous workout entries
-Used by: Anyone tracking strength training or exercise routines
-Calorie Tracker (Manual Entry)
+**Our Solution:** We combine automation, personalization, and game mechanics to lower the barrier to entry and help users build lasting healthy habits.
 
-Users can log meals with food name, calories, and macronutrients (protein, carbs, fat)
-View daily nutrition totals and macro breakdown
-Track meal history over time
-Used by: Users monitoring their nutrition and calorie intake
-Streak System
+---
 
-Users earn points for logging workouts and meals
-Consecutive day streaks are tracked automatically
-Visual streak counter displayed on dashboard
-Used by: All users for motivation and habit building
-Project Status
-Project is: in progress
+## 👥 Team
 
-Current Sprint: Foundation (Feb 16-27, 2026)
+**Team Wookies** - CS 3398 Software Engineering Project @ Texas State University
+
+| Team Member |
+|---|
+| 🎯 Pace DeLeon |
+| 🎯 Julian Gomez |
+| 🎯 Knowledge Neupane |
+| 🎯 Johana Rivera Joachin |
+| 🎯 Rodrigo Takano Romero |
+
+---
+
+## ✨ What We're Building
+
+<table>
+<tr>
+<td>
+
+### 📸 CV-Powered Meal Tracking
+Snap a photo of your meal and instantly get macronutrient breakdown—**no manual entry needed!**
+
+</td>
+<td>
+
+### 🤖 AI-Generated Plans
+Receive personalized workout and meal plans tailored **to your specific goals.**
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🎮 Gamified Progress
+Earn streaks, XP, levels, and achievements to keep you **motivated and engaged.**
+
+</td>
+<td>
+
+### 👥 Social Features
+Connect with friends, compete on leaderboards, and discover fitness content **together.**
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🎯 Target Audience
+
+We designed Fit.io for **three key audiences:**
+
+| 🏃 Busy Professionals | 🆕 Fitness Beginners | 🧠 Habit Seekers |
+|---|---|---|
+| Don't have time for manual calorie counting | Overwhelmed by where to start | Looking for a fresh approach to nutrition & tracking |
+
+---
+
+## 💡 Why Fit.io?
+
+> **Our Mission:** Lower the barrier to entry for health and wellness
+
+**The Challenge:** Traditional fitness apps require tedious manual logging and create decision fatigue around meal prep and workout selection.
+
+**Our Approach:**
+- 🤖 **Computer Vision Automation** - Eliminate manual data entry
+- 🎯 **AI Personalization** - Smart, personalized recommendations
+- 🎮 **Game Mechanics** - Make health fun and rewarding
+
+**The Result:** Effortless fitness tracking that actually works.
+
+---
+
+## 🛠️ Technologies
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+**APIs & Services:**
+- Clarifai Food Model API (Vision)
+- Bitbucket (Version Control)
+- Jira (Project Management)
+
+</div>
+
+---
+
+## 🚀 Features
+
+### 🏗️ Sprint 1: Foundation (Current) - *Feb 16-27, 2026*
+
+#### 🔐 User Authentication
+```
+✅ User registration and secure login
+✅ JWT-based session management
+✅ Personalized user data access
+```
+
+#### 💪 Workout Tracker
+```
+✅ Log workouts (exercises, sets, reps, weight)
+✅ View work history with date filters
+✅ Edit & delete previous entries
+✅ Perfect for: Strength training & exercise tracking
+```
+
+#### 🍽️ Calorie Tracker (Manual Entry)
+```
+✅ Log meals with food name, calories & macros (protein, carbs, fat)
+✅ View daily nutrition totals & macro breakdown
+✅ Track meal history over time
+✅ Perfect for: Nutrition monitoring & calorie management
+```
+
+#### 🔥 Streak System
+```
+✅ Earn points for logging workouts & meals
+✅ Automatic consecutive day streak tracking
+✅ Visual streak counter on dashboard
+✅ Perfect for: Motivation & habit building
+```
+
+---
+
+## 📊 Project Status
+
+<div align="center">
+
+### 🔄 Currently In Progress
+
+**Current Sprint:** Foundation Features  
+**Duration:** Feb 16-27, 2026  
+**Phase:** Core Features Development
+
+</div>
+
+---
+
+<div align="center">
+
+### 🎮 Built with ❤️ by Team Wookies
+
+</div>
