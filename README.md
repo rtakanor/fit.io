@@ -88,6 +88,52 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Visual streak counter displayed on dashboard
 - Used by: All users for motivation and habit building
 
+**Sprint 2 - Enhanced Gamification & Templates:**
+
+### 5. XP & Leveling System
+
+- Users gain experience points for completed activities
+- Level progression system with milestones
+- Visual level indicators and progress bars
+- Used by: All users seeking progression-based motivation
+
+### 6. Achievement/Badge System
+
+- Users unlock badges for reaching milestones
+- Achievement categories (consistency, strength, nutrition)
+- Badge collection display in user profile
+- Used by: Users motivated by collecting achievements
+
+### 7. Workout Template Library
+
+- Pre-built workout routines for different goals
+- Users can save custom workout templates
+- Quick-start workouts from saved templates
+- Used by: Users wanting structured workout plans
+
+**Sprint 3 - AI & Advanced Features:**
+
+### 8. Food/Meal Database
+
+- Searchable database of common foods with nutritional info
+- Quick meal logging from database instead of manual entry
+- Barcode scanning for packaged foods (stretch goal)
+- Used by: Users wanting faster meal logging
+
+### 9. Computer Vision - Photo Meal Logging
+
+- Users upload photos of meals for automatic calorie estimation
+- AI analyzes food items and portions in images
+- Saves meal photos alongside nutrition data
+- Used by: Users preferring visual meal tracking
+
+### 10. AI Meal Plan Generator
+
+- Personalized meal plans based on calorie and macro goals
+- Weekly meal suggestions with variety
+- Shopping list generation from meal plans
+- Used by: Users wanting structured nutrition guidance
+
 ## Project Status
 
 **Project is:** in progress
