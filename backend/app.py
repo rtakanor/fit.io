@@ -38,7 +38,7 @@ def register():
             return jsonify({"error": "username already exists"}), 409
 
     # Hash password
-    password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+    password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8") #converts pass into hash ex 1234 = 12$#234"# etc
 
     # Store user
     users.append({
