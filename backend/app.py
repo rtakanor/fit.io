@@ -9,6 +9,11 @@ from datetime import datetime, timedelta
 app = Flask(__name__)
 CORS(app) # This allows React (on port 5173) to talk to Flask (on port 5000)
 users = []
+JWT_SECRET= "change-this-in-production"
+JWT_ALG= "HS256" #algorithm being used, expires token in 60 minutes and changes the pass in production basically
+JWT_EXPIRES_MIN= 60
+
+
 
 
 @app.route('/api/status', methods=['GET'])
