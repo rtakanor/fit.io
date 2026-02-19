@@ -1,12 +1,19 @@
 from flask import Flask, jsonify , request
 from flask_cors import CORS # This is the "Key" to the door
 import bcrypt
+import jwt
+from datetime import datetime, timedelta 
 
 
 
 app = Flask(__name__)
 CORS(app) # This allows React (on port 5173) to talk to Flask (on port 5000)
 users = []
+JWT_SECRET= "change-this-in-production"
+JWT_ALG= "HS256" #algorithm being used, expires token in 60 minutes and changes the pass in production basically
+JWT_EXPIRES_MIN= 60
+
+
 
 
 @app.route('/api/status', methods=['GET'])
@@ -48,6 +55,59 @@ def register():
     })
 
     return jsonify({"message": "User registered successfully"}), 201
+
+@app.route('/api/login', methods=['POST'])
+def login():
+
+    data = request.get_json() or {} #takes json with or without the info from user
+    email= (data.get("email") or "").strip().lower()  #grabs email data and converts it to lower case and eliminates spaces
+
+    password= data.get("password") or "" 
+
+    if not email or not password:
+        return jsonify ({"error": "email and password are required"}), 400 #if it doesnt find any then sends error 
+    
+    user = next((u for u in users if u["email"] == email), None) #checks in user array if any coincide and if not returns none
+
+    if not user:
+        return jsonify({"error": "invalid credentials"}), 401 #if doesnt find user then returns no credentials (invalid)
+    
+    stored_hash = user["password_hash"].encode("utf-8") #if it does it grabs hash pass stored and turns it into bytes for bcrypt
+
+
+#compares password given with stored hashed and if they dont match then gives back invalid credentials 
+    if not bcrypt.checkpw(password.encode("utf-8"), stored_hash):
+        return jsonify({"error": "invalid credentials"}), 401
+
+#array of payload holds info
+    payload = {
+        # "sub" is the subject owner of the token
+        "sub": user["email"],
+
+        "username": user["username"],
+
+        # issued at the time token was given
+        "iat": datetime.utcnow(),
+
+        # "exp" = expiration
+        "exp": datetime.utcnow() + timedelta(minutes=JWT_EXPIRES_MIN)
+        
+        }
+
+
+    token = jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALG)
+
+    return jsonify({
+        "message": "Login successful",
+         "token": token,
+         "user": {     
+            "username": user["username"],
+            "email": user["email"]
+            }
+            }), 200
+
+
+
 
 
 if __name__ == '__main__':
