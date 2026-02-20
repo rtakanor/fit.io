@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import Register from './components/Register'
+
 
 function App() {
   const [status, setStatus] = useState("Connecting to Flask...")
+  const [showRegister, setShowRegister] = useState(false)
+
 
   useEffect(() => {
     // Calling the Flask API that we built
@@ -11,9 +15,25 @@ function App() {
       .catch(err => setStatus("Flask is not running or CORS is blocked ❌"));
   }, [])
 
+
+  if (showRegister) {
+    return (
+    <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>
+      <button onClick={() => setShowRegister(false)} style={{ marginBottom: '20px' }}>
+        Back
+        </button>
+        <Register />
+      </div>
+    )
+}
+
   return (
     <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>
       <h1>Fit.io Project Foundation</h1>
+
+      <button onClick={() => setShowRegister(true)} style={{ marginBottom: '20px' }}>
+        Test Register Page
+        </button>
       <div style={{ padding: '20px', border: '2px solid #4CAF50', display: 'inline-block', borderRadius: '10px' }}>
         <p>Backend Status: <strong>{status}</strong></p>
       </div>
