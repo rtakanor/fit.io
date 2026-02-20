@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import MealForm from './components/MealForm'
 
 function App() {
   const [status, setStatus] = useState("Connecting to Flask...")
@@ -18,6 +19,7 @@ function App() {
         <p>Backend Status: <strong>{status}</strong></p>
       </div>
       <p style={{ marginTop: '20px' }}>Initialized by: <strong>Knowledge Neupane</strong></p>
+      <MealForm />
     </div>
   )
 }

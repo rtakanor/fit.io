@@ -44,7 +44,7 @@ function MealForm() {
     return (
         <div>
             <h2>Log a Meal</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
                 <div>
                     <label>Food Name</label>
                     <input type="text" name="food_name" value={formData.food_name} onChange={handleChange} />
