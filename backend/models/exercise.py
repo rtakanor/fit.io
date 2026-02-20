@@ -4,6 +4,6 @@ from models import db
 class Exercise(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
-    tags = db.column(db.String(100), nullable=True) # Create tags like strength, cardio, ect.
+    tags = db.Column(db.String(100), nullable=True) # Create tags like strength, cardio, ect.
     workout_id = db.Column(db.Integer, db.ForeignKey('workout.id'), nullable=False)
     sets = db.relationship('Set', backref='exercise', lazy=True)
