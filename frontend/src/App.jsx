@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import MealForm from './components/MealForm'
+import NutritionDashboard from './components/NutritionDashboard'
 
 function App() {
   const [status, setStatus] = useState("Connecting to Flask...")
   const [meals, setMeals] = useState([])
-  
+
   // Holds all meals logged today; passed to MealForm to capture new entries and to NutritionDashboard to compute totals
   const addMeal = (meal) => {
     setMeals([...meals, meal])
@@ -26,6 +27,7 @@ function App() {
       </div>
       <p style={{ marginTop: '20px' }}>Initialized by: <strong>Knowledge Neupane</strong></p>
       <MealForm onAddMeal={addMeal} />
+      <NutritionDashboard meals={meals} />
     </div>
   )
 }
