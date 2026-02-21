@@ -4,6 +4,10 @@ from models import db # Used for our database with SQLite
 import bcrypt
 import jwt
 from datetime import datetime, timedelta 
+from models.user import User
+from models.workout import Workout
+from models.exercise import Exercise
+from models.set import Set
 
 
 
