@@ -12,6 +12,16 @@ function App() {
     setMeals([...meals, { ...meal, timestamp: new Date().toLocaleTimeString() }])
   }
 
+  // Removes a meal from the list by its position
+  const deleteMeal = (index) => {
+    setMeals(meals.filter((_, i) => i !== index))
+  }
+
+  // Replaces a meal at a given position with updated data
+  const updateMeal = (index, updatedMeal) => {
+    setMeals(meals.map((meal, i) => i === index ? { ...meal, ...updatedMeal } : meal))
+  }
+
   useEffect(() => {
     // Calling the Flask API that we built
     axios.get('http://localhost:5000/api/status')
@@ -27,7 +37,7 @@ function App() {
       </div>
       <p style={{ marginTop: '20px' }}>Initialized by: <strong>Knowledge Neupane</strong></p>
       <MealForm onAddMeal={addMeal} />
-      <NutritionDashboard meals={meals} />
+      <NutritionDashboard meals={meals} onDeleteMeal={deleteMeal} onUpdateMeal={updateMeal} />
     </div>
   )
 }

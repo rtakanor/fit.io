@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 // Hardcoded daily goals until backend supports user-defined targets
 const DAILY_GOALS = {
     calories: 2000,
@@ -6,7 +8,7 @@ const DAILY_GOALS = {
     fats: 65
 }
 
-function NutritionDashboard({ meals }) {
+function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
     // Sum each nutrient across all logged meals for the day
     const totals = meals.reduce(
         (acc, meal) => ({
@@ -17,6 +19,10 @@ function NutritionDashboard({ meals }) {
         }),
         { calories: 0, protein: 0, carbs: 0, fats: 0 }
     )
+
+    // Tracks which meal row is in edit mode and its current field values
+    const [editIndex, setEditIndex] = useState(null)
+    const [editData, setEditData] = useState({})
 
     // Returns progress percentage capped at 100 so bar never overflows
     const getPercent = (actual, goal) => Math.min(Math.round((actual / goal) * 100), 100)
@@ -54,8 +60,24 @@ function NutritionDashboard({ meals }) {
                 <ul style={{ listStyle: 'none', padding: 0 }}>
                     {meals.map((meal, index) => (
                         <li key={index} style={{ marginBottom: '8px', padding: '8px', border: '1px solid #ddd', borderRadius: '6px' }}>
-                            <strong>{meal.food_name}</strong> - {meal.calories} cal | P: {meal.protein}g | C: {meal.carbs}g | F: {meal.fats}g
-                            <span style={{ marginLeft: '8px', color: '#888', fontSize: '0.85em' }}>{meal.timestamp}</span>
+                            {editIndex === index ? (
+                                <div>
+                                    <input type="text" value={editData.food_name} onChange={(e) => setEditData({ ...editData, food_name: e.target.value })} />
+                                    <input type="number" value={editData.calories} onChange={(e) => setEditData({ ...editData, calories: e.target.value })} />
+                                    <input type="number" value={editData.protein} onChange={(e) => setEditData({ ...editData, protein: e.target.value })} />
+                                    <input type="number" value={editData.carbs} onChange={(e) => setEditData({ ...editData, carbs: e.target.value })} />
+                                    <input type="number" value={editData.fats} onChange={(e) => setEditData({ ...editData, fats: e.target.value })} />
+                                    <button onClick={() => { onUpdateMeal(index, editData); setEditIndex(null); }}>Save</button>
+                                    <button onClick={() => setEditIndex(null)}>Cancel</button>
+                                </div>
+                            ) : (
+                                <div>
+                                    <strong>{meal.food_name}</strong> - {meal.calories} cal | P: {meal.protein}g | C: {meal.carbs}g | F: {meal.fats}g
+                                    <span style={{ marginLeft: '8px', color: '#888', fontSize: '0.85em' }}>{meal.timestamp}</span>
+                                    <button onClick={() => { setEditIndex(index); setEditData({ ...meal }) }}>Edit</button>
+                                    <button onClick={() => onDeleteMeal(index)}>Delete</button>
+                                </div>
+                            )}
                         </li>
                     ))}
                 </ul>
