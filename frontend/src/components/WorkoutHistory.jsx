@@ -1,11 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function WorkoutHistory() {
+  const [workouts, setWorkouts] = useState([]);
   const [sortOrder, setSortOrder] = useState("desc");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // temporary placeholders (we’ll wire these in next commit)
-  const loading = false;
-  const error = "";
+  useEffect(() => {
+    const fetchWorkouts = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const res = await fetch("/api/workouts");
+        if (!res.ok) throw new Error(`Failed to fetch workouts (${res.status})`);
+
+        const data = await res.json();
+        setWorkouts(Array.isArray(data) ? data : []);
+      } catch (e) {
+        setError(e.message || "Failed to fetch workouts");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchWorkouts();
+  }, []);
 
   if (loading) return <div style={{ padding: 16 }}>Loading workout history…</div>;
   if (error) return <div style={{ padding: 16, color: "crimson" }}>{error}</div>;
@@ -19,7 +39,11 @@ export default function WorkoutHistory() {
         </button>
       </div>
 
-      <p style={{ marginTop: 12 }}>Workout history coming soon…</p>
+      {workouts.length === 0 ? (
+        <p style={{ marginTop: 12 }}>No workouts found yet.</p>
+      ) : (
+        <p style={{ marginTop: 12 }}>Workouts loaded: {workouts.length}</p>
+      )}
     </div>
   );
 }
