@@ -21,6 +21,14 @@ function NutritionDashboard({ meals }) {
     // Returns progress percentage capped at 100 so bar never overflows
     const getPercent = (actual, goal) => Math.min(Math.round((actual / goal) * 100), 100)
 
+    // Returns red if goal exceeded, yellow if approaching, green if on track 
+    const getColor = (actual, goal) => {
+        const percent = (actual / goal) * 100
+        if (percent >= 100) return '#F44336'
+        if (percent >= 75) return '#FFC107'
+        return '#4CAF50'
+    }
+
     return (
         <div>
             <h2>Today's Nutrition</h2>
@@ -32,7 +40,7 @@ function NutritionDashboard({ meals }) {
                     <div style={{ background: '#eee', borderRadius: '8px', height: '16px', width: '300px', margin: '0 auto' }}>
                         <div style={{
                             width: `${getPercent(totals[key], DAILY_GOALS[key])}%`,
-                            background: '#4CAF50',
+                            background: getColor(totals[key], DAILY_GOALS[key]),
                             height: '100%',
                             borderRadius: '8px'
                         }} />
