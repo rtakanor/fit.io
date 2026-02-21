@@ -118,9 +118,9 @@ def login():
             }
             }), 200
 
-@app.route("/api/workout", methods=["GET"])
+@app.route("/api/workouts", methods=["GET"])
 def get_workouts():
-    workouts = Workout.query.order_by(Workout.data.desc()).all()
+    workouts = Workout.query.order_by(Workout.date.desc()).all()
 
     results = []
     for w in workouts:
