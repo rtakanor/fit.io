@@ -4,6 +4,7 @@ from models import db # Used for our database with SQLite
 import bcrypt
 import jwt
 from datetime import datetime, timedelta 
+from routes import auth, workouts
 
 
 
