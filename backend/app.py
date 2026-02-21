@@ -8,6 +8,8 @@ from models.user import User
 from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
+from routes import auth, workouts
+from routes.workouts import workouts_bp
 
 
 
@@ -20,6 +22,8 @@ JWT_EXPIRES_MIN= 60
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///workouts.db' # Points to SQLite file
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+app.register_blueprint(workouts_bp)
 
 db.init_app(app)
 
