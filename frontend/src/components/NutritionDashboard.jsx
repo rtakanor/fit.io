@@ -47,6 +47,19 @@ function NutritionDashboard({ meals }) {
                     </div>
                 </div>
             ))}
+            <h3>Meals Logged Today</h3>
+            {meals.length === 0 ? (
+                <p>No meals logged yet.</p>
+            ) : (
+                <ul style={{ listStyle: 'none', padding: 0 }}>
+                    {meals.map((meal, index) => (
+                        <li key={index} style={{ marginBottom: '8px', padding: '8px', border: '1px solid #ddd', borderRadius: '6px' }}>
+                            <strong>{meal.food_name}</strong> - {meal.calories} cal | P: {meal.protein}g | C: {meal.carbs}g | F: {meal.fats}g
+                            <span style={{ marginLeft: '8px', color: '#888', fontSize: '0.85em' }}>{meal.timestamp}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     )
 }

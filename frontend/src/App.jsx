@@ -9,7 +9,7 @@ function App() {
 
   // Holds all meals logged today; passed to MealForm to capture new entries and to NutritionDashboard to compute totals
   const addMeal = (meal) => {
-    setMeals([...meals, meal])
+    setMeals([...meals, { ...meal, timestamp: new Date().toLocaleTimeString() }])
   }
 
   useEffect(() => {
