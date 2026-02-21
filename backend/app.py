@@ -10,6 +10,7 @@ from models.exercise import Exercise
 from models.set import Set
 from routes import auth, workouts
 from routes.workouts import workouts_bp
+from routes.sets import sets_bp
 
 
 
@@ -24,6 +25,7 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///workouts.db' # Points to SQLi
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 app.register_blueprint(workouts_bp)
+app.register_blueprint(sets_bp)
 
 db.init_app(app)
 
