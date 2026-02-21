@@ -30,9 +30,9 @@ export default function WorkoutHistory() {
   const sortedWorkouts = useMemo(() => {
     const copy = [...workouts];
     copy.sort((a, b) => {
-      const da = new Date(a.date);
-      const db = new Date(b.date);
-      return sortOrder === "desc" ? db - da : da - db;
+    const da = new Date(a.date);
+    const db = new Date(b.date);
+    return sortOrder === "desc" ? db - da : da - db;
     });
     return copy;
   }, [workouts, sortOrder]);
@@ -86,7 +86,7 @@ export default function WorkoutHistory() {
         </button>
       </div>
 
-      {rows.length === 0 ? (
+{rows.length === 0 ? (
   <p style={{ marginTop: 12 }}>No workouts found yet.</p>
 ) : (
   <div style={{ marginTop: 12, overflowX: "auto" }}>
@@ -105,7 +105,7 @@ export default function WorkoutHistory() {
           <tr key={r.key}>
             <td style={td}>{formatDate(r.date)}</td>
             <td style={td}>{r.exercise}</td>
-            <td style={td}>{r.setsCount || "—"}</td>
+            <td style={td}>{r.setsCount === 0 ? 0 : r.setsCount ?? "—"}</td>
             <td style={td}>{r.reps}</td>
             <td style={td}>{formatWeight(r.weight)}</td>
           </tr>
@@ -122,20 +122,20 @@ const th = {
     textAlign: "left",
     padding: "10px 8px",
     borderBottom: "1px solid #3333",
-  };
+};
   
-  const td = {
+const td = {
     padding: "10px 8px",
     borderBottom: "1px solid #3332",
-  };
+};
   
-  function formatDate(dateStr) {
+function formatDate(dateStr) {
     if (!dateStr) return "—";
     const d = new Date(dateStr);
     return Number.isNaN(d.getTime()) ? dateStr : d.toLocaleString();
-  }
+}
   
-  function formatWeight(w) {
+function formatWeight(w) {
     if (w === null || w === undefined || w === "—") return "—";
     return `${w} lb`;
-  }
+}
