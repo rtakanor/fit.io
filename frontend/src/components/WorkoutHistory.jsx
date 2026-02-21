@@ -86,11 +86,56 @@ export default function WorkoutHistory() {
         </button>
       </div>
 
-      {workouts.length === 0 ? (
-        <p style={{ marginTop: 12 }}>No workouts found yet.</p>
-      ) : (
-        <p style={{ marginTop: 12 }}>Workouts loaded: {workouts.length}</p>
-      )}
+      {rows.length === 0 ? (
+  <p style={{ marginTop: 12 }}>No workouts found yet.</p>
+) : (
+  <div style={{ marginTop: 12, overflowX: "auto" }}>
+    <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 800 }}>
+      <thead>
+        <tr>
+          <th style={th}>Date</th>
+          <th style={th}>Exercise</th>
+          <th style={th}>Sets</th>
+          <th style={th}>Reps</th>
+          <th style={th}>Weight</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.key}>
+            <td style={td}>{formatDate(r.date)}</td>
+            <td style={td}>{r.exercise}</td>
+            <td style={td}>{r.setsCount || "—"}</td>
+            <td style={td}>{r.reps}</td>
+            <td style={td}>{formatWeight(r.weight)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
     </div>
   );
 }
+
+const th = {
+    textAlign: "left",
+    padding: "10px 8px",
+    borderBottom: "1px solid #3333",
+  };
+  
+  const td = {
+    padding: "10px 8px",
+    borderBottom: "1px solid #3332",
+  };
+  
+  function formatDate(dateStr) {
+    if (!dateStr) return "—";
+    const d = new Date(dateStr);
+    return Number.isNaN(d.getTime()) ? dateStr : d.toLocaleString();
+  }
+  
+  function formatWeight(w) {
+    if (w === null || w === undefined || w === "—") return "—";
+    return `${w} lb`;
+  }
