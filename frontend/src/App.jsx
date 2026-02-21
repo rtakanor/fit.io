@@ -1,9 +1,26 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import MealForm from './components/MealForm'
+import NutritionDashboard from './components/NutritionDashboard'
 
 function App() {
   const [status, setStatus] = useState("Connecting to Flask...")
+  const [meals, setMeals] = useState([])
+
+  // Holds all meals logged today; passed to MealForm to capture new entries and to NutritionDashboard to compute totals
+  const addMeal = (meal) => {
+    setMeals([...meals, { ...meal, timestamp: new Date().toLocaleTimeString() }])
+  }
+
+  // Removes a meal from the list by its position
+  const deleteMeal = (index) => {
+    setMeals(meals.filter((_, i) => i !== index))
+  }
+
+  // Replaces a meal at a given position with updated data
+  const updateMeal = (index, updatedMeal) => {
+    setMeals(meals.map((meal, i) => i === index ? { ...meal, ...updatedMeal } : meal))
+  }
 
   useEffect(() => {
     // Calling the Flask API that we built
@@ -19,7 +36,8 @@ function App() {
         <p>Backend Status: <strong>{status}</strong></p>
       </div>
       <p style={{ marginTop: '20px' }}>Initialized by: <strong>Knowledge Neupane</strong></p>
-      <MealForm />
+      <MealForm onAddMeal={addMeal} />
+      <NutritionDashboard meals={meals} onDeleteMeal={deleteMeal} onUpdateMeal={updateMeal} />
     </div>
   )
 }

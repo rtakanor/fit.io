@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function MealForm() {
+function MealForm({ onAddMeal }) {
     // Tracks the value of each input field as the user types
     const [formData, setFormData] = useState({
         food_name: '',
@@ -37,8 +37,8 @@ function MealForm() {
         const newErrors = validate()
         setErrors(newErrors)
         if (Object.keys(newErrors).length > 0) return
-        // If validation passes, you would typically send formData to the backend here
-        console.log('Submitting meal:', formData)
+        // Passes validated meal data up to App.jsx to be added to the meals list
+        onAddMeal(formData)
     }
 
     return (
