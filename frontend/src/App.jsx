@@ -1,25 +1,23 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import MainLayout from './components/MainLayout';
+import Home from './pages/Home';
+import Food from './pages/Food';
+import Activity from './pages/Activity';
+import Profile from './pages/Profile';
 
 function App() {
-  const [status, setStatus] = useState("Connecting to Flask...")
-
-  useEffect(() => {
-    // Calling the Flask API that we built
-    axios.get('http://localhost:5000/api/status')
-      .then(res => setStatus(res.data.message))
-      .catch(err => setStatus("Flask is not running or CORS is blocked ❌"));
-  }, [])
-
   return (
-    <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>
-      <h1>Fit.io Project Foundation</h1>
-      <div style={{ padding: '20px', border: '2px solid #4CAF50', display: 'inline-block', borderRadius: '10px' }}>
-        <p>Backend Status: <strong>{status}</strong></p>
-      </div>
-      <p style={{ marginTop: '20px' }}>Initialized by: <strong>Knowledge Neupane</strong></p>
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<Home />} />
+          <Route path="food" element={<Food />} />
+          <Route path="activity" element={<Activity />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
