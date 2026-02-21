@@ -4,7 +4,10 @@ from routes.auth import token_required
 
 workouts_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/workouts")
 
+# ---------------------------------------
 # GET all workouts for the logged-in user
+# ---------------------------------------
+
 @workouts_bp.route("/", methods=["GET"])
 @token_required
 def get_workouts(current_user_email):
@@ -34,7 +37,10 @@ def get_workouts(current_user_email):
     return jsonify({"workouts": workouts_list}), 200
 
 
+# -----------------------------------------
 # POST a new workout for the logged-in user
+# -----------------------------------------
+
 @workouts_bp.route("/", methods=["POST"])
 @token_required
 def create_workouts(current_user_email):
