@@ -4,6 +4,12 @@ import MealForm from './components/MealForm'
 
 function App() {
   const [status, setStatus] = useState("Connecting to Flask...")
+  const [meals, setMeals] = useState([])
+  
+  // Holds all meals logged today; passed to MealForm to capture new entries and to NutritionDashboard to compute totals
+  const addMeal = (meal) => {
+    setMeals([...meals, meal])
+  }
 
   useEffect(() => {
     // Calling the Flask API that we built
@@ -19,7 +25,7 @@ function App() {
         <p>Backend Status: <strong>{status}</strong></p>
       </div>
       <p style={{ marginTop: '20px' }}>Initialized by: <strong>Knowledge Neupane</strong></p>
-      <MealForm />
+      <MealForm onAddMeal={addMeal} />
     </div>
   )
 }
