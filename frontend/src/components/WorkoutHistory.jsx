@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export default function WorkoutHistory() {
   const [workouts, setWorkouts] = useState([]);
@@ -26,6 +26,53 @@ export default function WorkoutHistory() {
 
     fetchWorkouts();
   }, []);
+
+  const sortedWorkouts = useMemo(() => {
+    const copy = [...workouts];
+    copy.sort((a, b) => {
+      const da = new Date(a.date);
+      const db = new Date(b.date);
+      return sortOrder === "desc" ? db - da : da - db;
+    });
+    return copy;
+  }, [workouts, sortOrder]);
+
+  const rows = useMemo(() => {
+    // One row per set (date + exercise + reps + weight)
+    const out = [];
+
+    for (const w of sortedWorkouts) {
+      for (const ex of (w.exercises || [])) {
+        const sets = ex.sets || [];
+
+        // If no sets exist, show the exercise once
+        if (sets.length === 0) {
+          out.push({
+            key: `${w.id}-${ex.id}-nosets`,
+            date: w.date,
+            exercise: ex.name,
+            setsCount: 0,
+            reps: "—",
+            weight: "—",
+          });
+          continue;
+        }
+
+        sets.forEach((s, idx) => {
+          out.push({
+            key: `${w.id}-${ex.id}-${s.id ?? idx}`,
+            date: w.date,
+            exercise: ex.name,
+            setsCount: sets.length,
+            reps: s.reps,
+            weight: s.weight,
+          });
+        });
+      }
+    }
+
+    return out;
+  }, [sortedWorkouts]);
 
   if (loading) return <div style={{ padding: 16 }}>Loading workout history…</div>;
   if (error) return <div style={{ padding: 16, color: "crimson" }}>{error}</div>;
