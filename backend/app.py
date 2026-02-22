@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from routes.auth import *
 from routes.workouts import workouts_bp
 from routes.sets import sets_bp
+from routes.exercises import exercises_bp
 
 
 
@@ -22,6 +23,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 app.register_blueprint(workouts_bp)
 app.register_blueprint(sets_bp)
+app.register_blueprint(exercises_bp)
 
 db.init_app(app)
 
