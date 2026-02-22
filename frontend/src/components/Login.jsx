@@ -1,0 +1,92 @@
+import { useState } from "react";
+import axios from "axios";
+
+export default function Login({onLoginSuccess}) {
+
+    //receives messages from user
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+
+  const [message, setMessage] = useState("");   
+  const [messageType, setMessageType] = useState(""); // "success" o "error"
+  const [loading, setLoading] = useState(false);   
+
+const handleLogin = async (e) => {
+    e.preventDefault();
+
+    if (!email || !password) {
+      setMessage("Email and Password are required");
+      setMessageType("error");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setMessage("");
+
+      // send credentials to backend
+      
+      await axios.post("http://localhost:5000/api/login", { email, password });
+
+      //if successfull
+      setMessage("Login exitoso");
+      setMessageType("success");
+    } catch (err) {
+      const errMsg = err.response?.data?.error || "Credenciales inválidas";
+      setMessage(errMsg);
+      setMessageType("error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  return (
+    <div>
+      <h2>Login</h2>
+
+      {/* Message if success or error*/}
+      {message && (
+        <div
+          style={{
+            padding: "10px",
+            marginBottom: "10px",
+            color: messageType === "error" ? "red" : "green",
+            border: `1px solid ${messageType === "error" ? "red" : "green"}`,
+            borderRadius: "4px",
+          }}
+        >
+          {message}
+        </div>
+      )}
+
+      <form onSubmit={handleLogin}>
+        <div style={{ marginBottom: "10px" }}>
+          <label>Email: </label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="your@email.com"
+          />
+        </div>
+
+        <div style={{ marginBottom: "10px" }}>
+          <label>Contraseña: </label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Your Password"
+          />
+        </div>
+
+        <button type="submit" disabled={loading}>
+          {loading ? "Initializing..." : "Login"}
+        </button>
+      </form>
+    </div>
+  );
+
+}
