@@ -85,7 +85,7 @@ export default function Register() {
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="Ex: juan123"
+            placeholder="Ex: yourusername"
           />
         </div>
 
