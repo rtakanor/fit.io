@@ -1,7 +1,128 @@
+import { useState } from "react";
+import axios from "axios";
+
 export default function Register() {
+  // stores what user types in each field
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  // to show success or error messages
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState(""); // "success" o "error"
+
+  //shows loading while waiting for registration 
+  const [loading, setLoading] = useState(false);
+
+  const handleRegister = async (e) => {
+    e.preventDefault(); // Previene que la página se recargue
+
+    if (!username || !email || !password || !confirmPassword) {
+      setMessage("All fields are required");
+      setMessageType("error");
+      return;
+    }
+
+    //verify if the passwords coincide 
+    if (password !== confirmPassword) {
+      setMessage("Passwords dont coincide");
+      setMessageType("error");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setMessage(""); // clears previous messages
+
+      const response = await axios.post("http://localhost:5000/api/register", {
+        username,
+        email,
+        password,
+      });
+
+      //if registration was correct
+      setMessage("Registration successful! you can login now");
+      setMessageType("success");
+
+      //sets fields back to empty "clear them"
+      setUsername("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+    } catch (error) {
+      const errorMsg = error.response?.data?.error || "Registration error";
+      setMessage(errorMsg);
+      setMessageType("error");
+    } finally {
+      setLoading(false); //stops loading 
+    }
+  };
+
   return (
-    <div>
+   <div>
       <h2>Create Account</h2>
+
+      {/* Show message only if it exists */}
+      {message && (
+        <div
+          style={{
+            padding: "10px",
+            marginBottom: "10px",
+            color: messageType === "error" ? "red" : "green",
+            border: `1px solid ${messageType === "error" ? "red" : "green"}`,
+            borderRadius: "4px",
+          }}
+        >
+          {message}
+        </div>
+      )}
+
+      <form onSubmit={handleRegister}>
+        <div style={{ marginBottom: "10px" }}>
+          <label>Username: </label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Ex: juan123"
+          />
+        </div>
+
+        <div style={{ marginBottom: "10px" }}>
+          <label>Email: </label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Ex: yourusername@example.com"
+          />
+        </div>
+
+        <div style={{ marginBottom: "10px" }}>
+          <label>Password: </label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <div style={{ marginBottom: "10px" }}>
+          <label>Confirm Password: </label>
+          <input
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Repeat your password"
+          />
+        </div>
+
+        <button type="submit" disabled={loading}>
+          {loading ? "Registering..." : "Register"}
+        </button>
+      </form>
     </div>
   );
 }
