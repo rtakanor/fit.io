@@ -10,7 +10,7 @@ exercises_bp = Blueprint("exercises_bp", __name__, url_prefix="/api/exercises")
 
 @exercises_bp.route("/<int:exercise_id>", methods=["GET"])
 @token_required
-def get_set(current_user_email, exercise_id):
+def get_set(current_user_email, workout_id):
     #Retrieve all exercises for a specific workout for the logged-in user
     
     #Finds the user in the database
@@ -19,7 +19,7 @@ def get_set(current_user_email, exercise_id):
         return jsonify({"error": "User not found"}), 404
     
     #Find exercise in database and confirms ownership
-    workout = Workout.query.get(exercise_id)
+    workout = Workout.query.get(workout_id)
     if not workout or workout.user_id != user.id: #LINE TO BE UPDATE WHEN WE FIX USER TO THE DB
         return jsonify({"error": "Exercise not found"})
     
