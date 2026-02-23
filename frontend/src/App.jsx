@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import MealForm from './components/MealForm';
 import NutritionDashboard from './components/NutritionDashboard';
 import Register from './components/Register';
