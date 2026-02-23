@@ -15,8 +15,16 @@ import Profile from './pages/Profile';
 function App() {
   const [status, setStatus] = useState('Connecting to Flask...');
   const [meals, setMeals] = useState([]);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
 
   useEffect(() => {
+    // check if token is stored
+    const token = localStorage.getItem('authToken');
+    if (token) {
+      setIsAuthenticated(true);
+    }
+
     axios
       .get('http://localhost:5000/api/status')
       .then(res => setStatus(res.data.message))
@@ -38,11 +46,14 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AuthLayout />}>
-          <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} />
-        </Route>
-        <Route path="/" element={<MainLayout />}>
+        {!isAuthenticated ? (
+          <Route element = {<AuthLayout/>}>
+            <Route path="/login" element={<Login setIsAuthenticated={setIsAuthenticated} />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="*" element={<Navigate to="/login" />} />
+          </Route>
+        ) : (
+        <Route path="/" element={<MainLayout setIsAuthenticated= {setIsAuthenticated}/>}>
           <Route index element={<Home status={status} />} />
           <Route
             path="food"
@@ -58,6 +69,7 @@ function App() {
           <Route path="activity" element={<Activity />} />
           <Route path="profile" element={<Profile />} />
         </Route>
+        )}
       </Routes>
     </BrowserRouter>
   );
