@@ -1,87 +1,80 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import MealForm from './MealForm'
 
-// Hardcoded daily goals until backend supports user-defined targets
-const DAILY_GOALS = {
+const API_BASE = 'http://localhost:5000'
+
+// Fallback when backend isn't running; also used as initial state
+const MOCK_TOTALS = {
     calories: 2000,
-    protein: 150,
+    protein: 100,
     carbs: 200,
-    fats: 65
+    fat: 65
 }
 
-function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
-    // Sum each nutrient across all logged meals for the day
-    const totals = meals.reduce(
-        (acc, meal) => ({
-            calories: acc.calories + Number(meal.calories),
-            protein: acc.protein + Number(meal.protein),
-            carbs: acc.carbs + Number(meal.carbs),
-            fats: acc.fats + Number(meal.fats)
-        }),
-        { calories: 0, protein: 0, carbs: 0, fats: 0 }
-    )
+function NutritionDashboard({ onAddMeal }) {
+    const [selectedDate, setSelectedDate] = useState(() => {
+        const d = new Date()
+        return d.toISOString().slice(0, 10)
+    })
+    const [nutritionTotals, setNutritionTotals] = useState({ ...MOCK_TOTALS })
 
-    // Tracks which meal row is in edit mode and its current field values
-    const [editIndex, setEditIndex] = useState(null)
-    const [editData, setEditData] = useState({})
+    useEffect(() => {
+        fetch(`${API_BASE}/api/meals/daily-totals?date=${selectedDate}`)
+            .then((res) => {
+                if (!res.ok) throw new Error('Request failed')
+                return res.json()
+            })
+            .then((data) => {
+                setNutritionTotals({
+                    calories: Number(data.calories ?? data.total_calories ?? 0),
+                    protein: Number(data.protein ?? 0),
+                    carbs: Number(data.carbs ?? 0),
+                    fat: Number(data.fat ?? data.fats ?? 0)
+                })
+            })
+            .catch(() => {
+                setNutritionTotals({ ...MOCK_TOTALS })
+            })
+    }, [selectedDate])
 
-    // Returns progress percentage capped at 100 so bar never overflows
-    const getPercent = (actual, goal) => Math.min(Math.round((actual / goal) * 100), 100)
-
-    // Returns red if goal exceeded, yellow if approaching, green if on track 
-    const getColor = (actual, goal) => {
-        const percent = (actual / goal) * 100
-        if (percent >= 100) return '#F44336'
-        if (percent >= 75) return '#FFC107'
-        return '#4CAF50'
-    }
+    const cards = [
+        { label: 'Calories', value: nutritionTotals.calories, unit: 'kcal', key: 'calories' },
+        { label: 'Protein', value: nutritionTotals.protein, unit: 'g', key: 'protein' },
+        { label: 'Carbs', value: nutritionTotals.carbs, unit: 'g', key: 'carbs' },
+        { label: 'Fat', value: nutritionTotals.fat, unit: 'g', key: 'fat' }
+    ]
 
     return (
-        <div>
-            <h2>Today's Nutrition</h2>
-            {['calories', 'protein', 'carbs', 'fats'].map((key) => (
-                <div key={key} style={{ marginBottom: '16px' }}>
-                    <p>
-                        {key.charAt(0).toUpperCase() + key.slice(1)}: {totals[key]} / {DAILY_GOALS[key]}{key !== 'calories' ? 'g' : ''}
-                    </p>
-                    <div style={{ background: '#eee', borderRadius: '8px', height: '16px', width: '300px', margin: '0 auto' }}>
-                        <div style={{
-                            width: `${getPercent(totals[key], DAILY_GOALS[key])}%`,
-                            background: getColor(totals[key], DAILY_GOALS[key]),
-                            height: '100%',
-                            borderRadius: '8px'
-                        }} />
-                    </div>
+        <div className="nutrition-dashboard">
+            <div className="nutrition-panel">
+                <MealForm onAddMeal={onAddMeal} />
+            </div>
+
+            <div className="nutrition-panel">
+                <h2>Daily Nutrition Totals</h2>
+
+                <div className="nutrition-date-wrap">
+                    <label htmlFor="nutrition-date">Date</label>
+                    <input
+                        id="nutrition-date"
+                        type="date"
+                        value={selectedDate}
+                        onChange={(e) => setSelectedDate(e.target.value)}
+                    />
                 </div>
-            ))}
-            <h3>Meals Logged Today</h3>
-            {meals.length === 0 ? (
-                <p>No meals logged yet.</p>
-            ) : (
-                <ul style={{ listStyle: 'none', padding: 0 }}>
-                    {meals.map((meal, index) => (
-                        <li key={index} style={{ marginBottom: '8px', padding: '8px', border: '1px solid #ddd', borderRadius: '6px' }}>
-                            {editIndex === index ? (
-                                <div>
-                                    <input type="text" value={editData.food_name} onChange={(e) => setEditData({ ...editData, food_name: e.target.value })} />
-                                    <input type="number" value={editData.calories} onChange={(e) => setEditData({ ...editData, calories: e.target.value })} />
-                                    <input type="number" value={editData.protein} onChange={(e) => setEditData({ ...editData, protein: e.target.value })} />
-                                    <input type="number" value={editData.carbs} onChange={(e) => setEditData({ ...editData, carbs: e.target.value })} />
-                                    <input type="number" value={editData.fats} onChange={(e) => setEditData({ ...editData, fats: e.target.value })} />
-                                    <button onClick={() => { onUpdateMeal(index, editData); setEditIndex(null); }}>Save</button>
-                                    <button onClick={() => setEditIndex(null)}>Cancel</button>
-                                </div>
-                            ) : (
-                                <div>
-                                    <strong>{meal.food_name}</strong> - {meal.calories} cal | P: {meal.protein}g | C: {meal.carbs}g | F: {meal.fats}g
-                                    <span style={{ marginLeft: '8px', color: '#888', fontSize: '0.85em' }}>{meal.timestamp}</span>
-                                    <button onClick={() => { setEditIndex(index); setEditData({ ...meal }) }}>Edit</button>
-                                    <button onClick={() => onDeleteMeal(index)}>Delete</button>
-                                </div>
-                            )}
-                        </li>
+
+                <div className="nutrition-cards">
+                    {cards.map(({ label, value, unit, key }) => (
+                        <div key={key} className="nutrition-card">
+                            <div className="nutrition-card-label">{label}</div>
+                            <div className="nutrition-card-value">
+                                {value}
+                                <span className="unit">{unit}</span>
+                            </div>
+                        </div>
                     ))}
-                </ul>
-            )}
+                </div>
+            </div>
         </div>
     )
 }
