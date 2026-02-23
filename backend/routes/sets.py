@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from models import db, Set, Exercise, Workout, User
 from routes.auth import token_required
 
-sets_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/sets")
+sets_bp = Blueprint("sets_bp", __name__, url_prefix="/api/sets")
 
 # -------------------------------------
 # GET all sets for a specific exercise

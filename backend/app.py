@@ -14,7 +14,6 @@ from routes.sets import sets_bp
 from routes.exercises import exercises_bp
 
 
-
 app = Flask(__name__)
 CORS(app) # This allows React (on port 5173) to talk to Flask (on port 5000)
 users = []
