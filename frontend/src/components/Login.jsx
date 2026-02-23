@@ -1,16 +1,17 @@
 import { useState } from "react";
 import axios from "axios";
+import {useNavigate, userNavigate} from "react-router-dom";
+
 
 export default function Login({onLoginSuccess}) {
 
     //receives messages from user
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-
   const [message, setMessage] = useState("");   
   const [messageType, setMessageType] = useState(""); // "success" o "error"
   const [loading, setLoading] = useState(false);   
+  const navigate = useNavigate();
 
 const handleLogin = async (e) => {
     e.preventDefault();
@@ -29,9 +30,18 @@ const handleLogin = async (e) => {
       
       await axios.post("http://localhost:5000/api/login", { email, password });
 
+      //saves token in localstorage so it doesnt log you out 
+      localStorage.setItem("authToken", response.data.token);
+
+      setIsAuthenticated(true); //update state of authentication
+
       //if successfull
       setMessage("Login exitoso");
       setMessageType("success");
+
+//redirect to dashboard if login success
+      setTimeout(() => navigate ("/"), 500);
+
     } catch (err) {
       const errMsg = err.response?.data?.error || "Credenciales inválidas";
       setMessage(errMsg);
