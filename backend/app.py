@@ -4,11 +4,9 @@ from models import db # Used for our database with SQLite
 import bcrypt
 import jwt
 from datetime import datetime, timedelta 
-from routes.auth import *
 from routes.workouts import workouts_bp
 from routes.sets import sets_bp
 from routes.exercises import exercises_bp
-
 
 
 app = Flask(__name__)

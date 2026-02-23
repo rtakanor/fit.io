@@ -1,7 +1,7 @@
 from functools import wraps
 from flask import request, jsonify 
 import jwt
-from app import JWT_SECRET, JWT_ALG, JWT_EXPIRES_MIN
+from config import JWT_SECRET, JWT_ALG, JWT_EXPIRES_MIN
 
 #A decorator to protect routes with a valid JWT token
 def token_required(f):
