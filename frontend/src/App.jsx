@@ -1,43 +1,47 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
-import MealForm from './components/MealForm'
+import { useState } from 'react'
 import NutritionDashboard from './components/NutritionDashboard'
+import './App.css'
 
 function App() {
-  const [status, setStatus] = useState("Connecting to Flask...")
   const [meals, setMeals] = useState([])
+  const [view, setView] = useState('food') // 'home' | 'food'
 
-  // Holds all meals logged today; passed to MealForm to capture new entries and to NutritionDashboard to compute totals
   const addMeal = (meal) => {
     setMeals([...meals, { ...meal, timestamp: new Date().toLocaleTimeString() }])
   }
 
-  // Removes a meal from the list by its position
-  const deleteMeal = (index) => {
-    setMeals(meals.filter((_, i) => i !== index))
-  }
-
-  // Replaces a meal at a given position with updated data
-  const updateMeal = (index, updatedMeal) => {
-    setMeals(meals.map((meal, i) => i === index ? { ...meal, ...updatedMeal } : meal))
-  }
-
-  useEffect(() => {
-    // Calling the Flask API that we built
-    axios.get('http://localhost:5000/api/status')
-      .then(res => setStatus(res.data.message))
-      .catch(err => setStatus("Flask is not running or CORS is blocked ❌"));
-  }, [])
-
   return (
-    <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>
-      <h1>Fit.io Project Foundation</h1>
-      <div style={{ padding: '20px', border: '2px solid #4CAF50', display: 'inline-block', borderRadius: '10px' }}>
-        <p>Backend Status: <strong>{status}</strong></p>
-      </div>
-      <p style={{ marginTop: '20px' }}>Initialized by: <strong>Knowledge Neupane</strong></p>
-      <MealForm onAddMeal={addMeal} />
-      <NutritionDashboard meals={meals} onDeleteMeal={deleteMeal} onUpdateMeal={updateMeal} />
+    <div className="app-root">
+      <aside className="app-sidebar">
+        <h2>Fit.io</h2>
+        <nav className="app-nav">
+          <button
+            className={`app-nav-btn ${view === 'home' ? 'active' : ''}`}
+            onClick={() => setView('home')}
+          >
+            Home
+          </button>
+          <button
+            className={`app-nav-btn ${view === 'food' ? 'active' : ''}`}
+            onClick={() => setView('food')}
+          >
+            Food
+          </button>
+        </nav>
+      </aside>
+
+      <main className="app-main">
+        {view === 'home' && (
+          <div className="app-home-box">
+            <h1>Fit.io Project Foundation</h1>
+            <p>Initialized by: <strong>Knowledge Neupane</strong></p>
+          </div>
+        )}
+
+        {view === 'food' && (
+          <NutritionDashboard onAddMeal={addMeal} />
+        )}
+      </main>
     </div>
   )
 }
