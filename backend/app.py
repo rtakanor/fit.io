@@ -4,6 +4,10 @@ from models import db # Used for our database with SQLite
 import bcrypt
 import jwt
 from datetime import datetime, timedelta 
+from models.user import User
+from models.workout import Workout
+from models.exercise import Exercise
+from models.set import Set
 
 
 
@@ -114,6 +118,40 @@ def login():
             }
             }), 200
 
+@app.route("/api/workouts", methods=["GET"])
+def get_workouts():
+    workouts = Workout.query.order_by(Workout.date.desc()).all()
+
+    results = []
+    for w in workouts:
+        w_dict = {
+            "id": w.id,
+            "date": w.date.isoformat() if w.date else None,
+            "notes": w.notes,
+            "user_id": w.user_id,
+            "exercises": []
+        }
+
+        for ex in w.exercises:
+            ex_dict = {
+                "id": ex.id,
+                "name": ex.name,
+                "tags": ex.tags,
+                "sets": []
+            }
+
+            for s in ex.sets:
+                ex_dict["sets"].append({
+                    "id": s.id,
+                    "reps": s.reps,
+                    "weight": s.weight
+                })
+
+            w_dict["exercises"].append(ex_dict)
+
+        results.append(w_dict)
+
+    return jsonify(results), 200
 
 
 
