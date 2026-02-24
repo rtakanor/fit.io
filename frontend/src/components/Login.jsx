@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import {useNavigate} from "react-router-dom";
+import {useNavigate, Link} from "react-router-dom";
 
 
 export default function Login({setIsAuthenticated }) {
@@ -93,9 +93,18 @@ const handleLogin = async (e) => {
         </div>
 
         <button type="submit" disabled={loading}>
-          {loading ? "Initializing..." : "Login"}
+          {loading ? "Initializing..." : "Login"}   {/* if they dont have an account then link it to register  */}
         </button>
       </form>
+      <p style={{ marginTop: "12px", opacity: 0.9 }}> 
+        You dont have an account?{" "}         
+        <Link
+          to="/register"
+          style={{ color: "#7dd3fc", fontWeight: 700 }}
+        >
+          Registrate
+        </Link>
+      </p>
     </div>
   );
 
