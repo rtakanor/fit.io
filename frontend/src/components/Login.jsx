@@ -1,9 +1,9 @@
 import { useState } from "react";
 import axios from "axios";
-import {useNavigate, userNavigate} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 
-export default function Login({onLoginSuccess}) {
+export default function Login({setIsAuthenticated }) {
 
     //receives messages from user
   const [email, setEmail] = useState("");
@@ -28,7 +28,7 @@ const handleLogin = async (e) => {
 
       // send credentials to backend
       
-      await axios.post("http://localhost:5000/api/login", { email, password });
+      const response = await axios.post("http://localhost:5000/api/login", { email, password });
 
       //saves token in localstorage so it doesnt log you out 
       localStorage.setItem("authToken", response.data.token);
@@ -53,7 +53,7 @@ const handleLogin = async (e) => {
 
 
   return (
-    <div>
+      <div style={{ color: "white" }}>
       <h2>Login</h2>
 
       {/* Message if success or error*/}
