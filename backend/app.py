@@ -10,7 +10,6 @@ from models.exercise import Exercise
 from models.set import Set
 
 
-
 app = Flask(__name__)
 CORS(app) # This allows React (on port 5173) to talk to Flask (on port 5000)
 users = []
