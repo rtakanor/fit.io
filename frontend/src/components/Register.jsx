@@ -1,5 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
+
 
 export default function Register() {
   // stores what user types in each field
@@ -60,8 +62,8 @@ export default function Register() {
   };
 
   return (
-   <div>
-      <h2>Create Account</h2>
+  <div style={{ color: "white" }}>
+    <h2>Create Account</h2>
 
       {/* Show message only if it exists */}
       {message && (
@@ -123,6 +125,14 @@ export default function Register() {
           {loading ? "Registering..." : "Register"}
         </button>
       </form>
+      <p style={{ marginTop: "12px", opacity: 0.9 }}>
+        Already have an account?{" "}
+        <Link
+        to="/login"
+        style={{ color: "#7dd3fc", fontWeight: 700 }}
+        >Login
+        </Link>
+        </p>
     </div>
   );
 }
