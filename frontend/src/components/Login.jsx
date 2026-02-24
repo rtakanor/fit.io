@@ -53,18 +53,34 @@ const handleLogin = async (e) => {
 
 
   return (
-      <div style={{ color: "white" }}>
-      <h2>Login</h2>
+  <div style={{ color: "white" }}>
+    <div
+      style={{
+        width: "420px",
+        background: "#0a0c12",
+        border: "1px solid #2a2f3a",
+        borderRadius: "16px",
+        padding: "28px",
+        boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
+      }}
+    >
+
+      <h2 style={{ fontSize: "28px", fontWeight: 800, margin: 0 }}>
+        Login
+      </h2>
+      <p style={{ opacity: 0.85, marginTop: "6px" }}>
+        Welcome back!
+      </p>
 
       {/* Message if success or error*/}
       {message && (
         <div
           style={{
             padding: "10px",
-            marginBottom: "10px",
-            color: messageType === "error" ? "red" : "green",
-            border: `1px solid ${messageType === "error" ? "red" : "green"}`,
-            borderRadius: "4px",
+            marginBottom: "14px",
+            color: messageType === "error" ? "red" : "lightgreen",
+            border: `1px solid ${messageType === "error" ? "red" : "lightgreen"}`,
+            borderRadius: "10px",
           }}
         >
           {message}
@@ -72,32 +88,50 @@ const handleLogin = async (e) => {
       )}
 
       <form onSubmit={handleLogin}>
-        <div style={{ marginBottom: "10px" }}>
+        <div style={{ marginBottom: "16px" }}>
           <label>Email: </label>
           <input
+            style={{
+              width: "100%",
+              padding: "12px",
+              borderRadius: "10px",
+            }}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
           />
         </div>
 
-        <div style={{ marginBottom: "10px" }}>
-          <label>Contraseña: </label>
+        <div style={{ marginBottom: "6px" }}>
+          <label>Password: </label>
           <input
+          style={{
+            width: "100%",
+            padding: "12px",
+            borderRadius: "10px",
+          }}
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Your Password"
           />
         </div>
 
-        <button type="submit" disabled={loading}>
+        <button 
+        type="submit"
+        disabled={loading}
+        style={{
+          width: "100%",
+          marginTop: "12px",
+          padding: "12px",
+          borderRadius: "12px",
+          fontWeight: 800,
+        }}
+        >
           {loading ? "Initializing..." : "Login"}   {/* if they dont have an account then link it to register  */}
         </button>
       </form>
-      <p style={{ marginTop: "12px", opacity: 0.9 }}> 
-        You dont have an account?{" "}         
+      <p style={{ marginTop: "14px", opacity: 0.9 }}> 
+        Do not have an account?{" "}         
         <Link
           to="/register"
           style={{ color: "#7dd3fc", fontWeight: 700 }}
@@ -105,6 +139,7 @@ const handleLogin = async (e) => {
           Registrate
         </Link>
       </p>
+    </div>
     </div>
   );
 
