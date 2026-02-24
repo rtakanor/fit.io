@@ -69,7 +69,7 @@ const handleLogin = async (e) => {
         Login
       </h2>
       <p style={{ opacity: 0.85, marginTop: "6px" }}>
-        Welcome back!
+        Welcome back!👋
       </p>
 
       {/* Message if success or error*/}
@@ -94,7 +94,12 @@ const handleLogin = async (e) => {
             style={{
               width: "100%",
               padding: "12px",
+              marginTop: "6px",
               borderRadius: "10px",
+              border: "1px solid #2a2f3a",
+              background: "#111521",
+              color: "white",
+              outline: "none",
             }}
             type="email"
             value={email}
@@ -106,9 +111,15 @@ const handleLogin = async (e) => {
           <label>Password: </label>
           <input
           style={{
-            width: "100%",
-            padding: "12px",
-            borderRadius: "10px",
+              width: "100%",
+              padding: "12px",
+              marginTop: "6px",
+              borderRadius: "10px",
+              border: "1px solid #2a2f3a",
+              background: "#111521",
+              color: "white",
+              outline: "none",
+
           }}
             type="password"
             value={password}
@@ -120,11 +131,15 @@ const handleLogin = async (e) => {
         type="submit"
         disabled={loading}
         style={{
-          width: "100%",
-          marginTop: "12px",
-          padding: "12px",
-          borderRadius: "12px",
-          fontWeight: 800,
+            width: "100%",
+            marginTop: "14px",
+            padding: "12px",
+            borderRadius: "12px",
+            border: "none",
+            background: "white",
+            color: "#0a0c12",
+            fontWeight: 800,
+            cursor: "pointer",
         }}
         >
           {loading ? "Initializing..." : "Login"}   {/* if they dont have an account then link it to register  */}
