@@ -65,6 +65,18 @@ export default function Register() {
   <div style={{ color: "white" }}>
     <div
     style={{
+      fontSize: "42px",
+      fontWeight: 900,
+      letterSpacing: "2px",
+      marginBottom: "22px",
+      color: "white",
+      textShadow: "0 0 18px rgba(125,211,252,0.35)",
+      }}
+      >
+        FIT.IO
+        </div>
+    <div
+    style={{
       width: "420px",
       background: "#0a0c12",
       border: "1px solid #2a2f3a",
