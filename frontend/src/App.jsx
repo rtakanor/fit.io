@@ -48,9 +48,10 @@ function App() {
       <Routes>
         {!isAuthenticated ? (
           <Route element = {<AuthLayout/>}>
+            <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<Login setIsAuthenticated={setIsAuthenticated} />} />
             <Route path="/register" element={<Register />} />
-            <Route path="*" element={<Navigate to="/login" />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
           </Route>
         ) : (
         <Route path="/" element={<MainLayout setIsAuthenticated= {setIsAuthenticated}/>}>
