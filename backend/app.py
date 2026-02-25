@@ -14,12 +14,11 @@ from datetime import datetime, timedelta
 app = Flask(__name__)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
 
-users = []
 JWT_SECRET = "change-this-in-production"
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
 JWT_EXPIRES_MIN = 60
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///meals.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///workouts.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
@@ -48,61 +47,57 @@ def register():
     if not username or not email or not password:
         return jsonify({"error": "username, email, and password are required"}), 400
 
-    # Check duplicates if any 
-    for u in users:
-        if u["email"] == email:
-            return jsonify({"error": "email already exists"}), 409
-        if u["username"] == username:
-            return jsonify({"error": "username already exists"}), 409
+    #  Check duplicates in new data base
+    if User.query.filter_by(email=email).first():
+        return jsonify({"error": "email already exists"}), 409    
+
+    #same for username
+    if User.query.filter_by(username=username).first():
+        return jsonify({"error": "username already exists"}), 409
+
 
     # Hash password
     password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8") #converts pass into hash ex 1234 = 12$#234"# etc
 
-    # Store user
-    users.append({
-        "username": username,
-        "email": email,
-        "password_hash": password_hash
-    })
+    #stored user in db
+    new_user = User(username=username, email=email, password_hash=password_hash)
+    db.session.add(new_user)
+    db.session.commit()
 
-    return jsonify({"message": "User registered successfully"}), 201
+
+    return jsonify({"Message":"User registered successfully"}), 201
+
 
 @app.route('/api/login', methods=['POST'])
 def login():
 
     data = request.get_json() or {} #takes json with or without the info from user
     email= (data.get("email") or "").strip().lower()  #grabs email data and converts it to lower case and eliminates spaces
-
     password= data.get("password") or "" 
+
 
     if not email or not password:
         return jsonify ({"error": "email and password are required"}), 400 #if it doesnt find any then sends error 
     
-    user = next((u for u in users if u["email"] == email), None) #checks in user array if any coincide and if not returns none
+    #Checks if user exists in db
+    user = User.query.filter_by(email=email).first()
+
 
     if not user:
-        return jsonify({"error": "invalid credentials"}), 401 #if doesnt find user then returns no credentials (invalid)
-    
-    stored_hash = user["password_hash"].encode("utf-8") #if it does it grabs hash pass stored and turns it into bytes for bcrypt
+        return jsonify({"error": "invalid credentials"}), 401
 
-
-#compares password given with stored hashed and if they dont match then gives back invalid credentials 
+     #  compare password and check
+    stored_hash = user.password_hash.encode("utf-8")
     if not bcrypt.checkpw(password.encode("utf-8"), stored_hash):
         return jsonify({"error": "invalid credentials"}), 401
+   
 
 #array of payload holds info
     payload = {
-        # "sub" is the subject owner of the token
-        "sub": user["email"],
-
-        "username": user["username"],
-
-        # issued at the time token was given
+        "sub": user.email,
+        "username": user.username,
         "iat": datetime.utcnow(),
-
-        # "exp" = expiration
         "exp": datetime.utcnow() + timedelta(minutes=JWT_EXPIRES_MIN)
-        
         }
 
 
@@ -112,10 +107,10 @@ def login():
         "message": "Login successful",
          "token": token,
          "user": {     
-            "username": user["username"],
-            "email": user["email"]
-            }
-            }), 200
+             "username": user.username,
+             "email": user.email
+             }
+             }), 200
 
 @app.route("/api/workouts", methods=["GET"])
 def get_workouts():
