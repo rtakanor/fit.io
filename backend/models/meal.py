@@ -11,4 +11,5 @@ class Meal(db.Model):
     carb = db.Column(db.Float, nullable=False)
     fat = db.Column(db.Float, nullable=False)
     date = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
 
