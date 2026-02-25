@@ -1,32 +1,31 @@
-from flask import Flask, jsonify , request
-from flask_cors import CORS # This is the "Key" to the door
-from models import db # Used for our database with SQLite
-import bcrypt
-import jwt
-from datetime import datetime, timedelta 
+from flask import Flask, jsonify, request
+from flask_cors import CORS  # This is the "Key" to the door
+from models import db
 from models.user import User
 from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
-
+from models.meal import Meal
+import bcrypt
+import jwt
+from datetime import datetime, timedelta
 
 
 app = Flask(__name__)
-CORS(app) # This allows React (on port 5173) to talk to Flask (on port 5000)
-users = []
-JWT_SECRET= "change-this-in-production"
-JWT_ALG= "HS256" #algorithm being used, expires token in 60 minutes and changes the pass in production basically
-JWT_EXPIRES_MIN= 60
+CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///workouts.db' # Points to SQLite file
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+users = []
+JWT_SECRET = "change-this-in-production"
+JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
+JWT_EXPIRES_MIN = 60
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///meals.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
 
 with app.app_context():
-    db.create_all() # Will create tables for all of our imported models
-
-
+    db.create_all()
 
 @app.route('/api/status', methods=['GET'])
 def get_status():
