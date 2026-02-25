@@ -76,23 +76,22 @@ def login():
 
     data = request.get_json() or {} #takes json with or without the info from user
     email= (data.get("email") or "").strip().lower()  #grabs email data and converts it to lower case and eliminates spaces
-
     password= data.get("password") or "" 
+
 
     if not email or not password:
         return jsonify ({"error": "email and password are required"}), 400 #if it doesnt find any then sends error 
     
-    user = next((u for u in users if u["email"] == email), None) #checks in user array if any coincide and if not returns none
-
+    #Checks if user exists in db
+    user = User.query.filter_by(email=email).first()
     if not user:
-        return jsonify({"error": "invalid credentials"}), 401 #if doesnt find user then returns no credentials (invalid)
-    
-    stored_hash = user["password_hash"].encode("utf-8") #if it does it grabs hash pass stored and turns it into bytes for bcrypt
+        return jsonify({"error": "invalid credentials"}), 401
 
-
-#compares password given with stored hashed and if they dont match then gives back invalid credentials 
+     #  compare password and check
+    stored_hash = user.password_hash.encode("utf-8")
     if not bcrypt.checkpw(password.encode("utf-8"), stored_hash):
         return jsonify({"error": "invalid credentials"}), 401
+   
 
 #array of payload holds info
     payload = {
