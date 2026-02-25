@@ -13,7 +13,9 @@ from models.set import Set
 
 app = Flask(__name__)
 CORS(app) # This allows React (on port 5173) to talk to Flask (on port 5000)
-users = []
+
+#users = [] past temp array for testing
+
 JWT_SECRET= "change-this-in-production"
 JWT_ALG= "HS256" #algorithm being used, expires token in 60 minutes and changes the pass in production basically
 JWT_EXPIRES_MIN= 60
@@ -49,24 +51,25 @@ def register():
     if not username or not email or not password:
         return jsonify({"error": "username, email, and password are required"}), 400
 
-    # Check duplicates if any 
-    for u in users:
-        if u["email"] == email:
-            return jsonify({"error": "email already exists"}), 409
-        if u["username"] == username:
-            return jsonify({"error": "username already exists"}), 409
+    #  Check duplicates in new data base
+    if User.query.filter_by(email=email).first():
+        return jsonify({"error": "email already exists"}), 409    
+
+    #same for username
+    if User.query.filter_by(username=username).first():
+        return jsonify({"error": "username already exists"}), 409
+
 
     # Hash password
     password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8") #converts pass into hash ex 1234 = 12$#234"# etc
 
-    # Store user
-    users.append({
-        "username": username,
-        "email": email,
-        "password_hash": password_hash
-    })
+    #stored user in db
+    new_user = User(username=username, email=email, password_hash=password_hash)
+    db.session.add(new_user)
+    db.session.commit()
 
-    return jsonify({"message": "User registered successfully"}), 201
+    return jsonify({"Message":"User registered successfully"}), 201
+
 
 @app.route('/api/login', methods=['POST'])
 def login():
