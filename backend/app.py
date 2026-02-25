@@ -68,6 +68,7 @@ def register():
     db.session.add(new_user)
     db.session.commit()
 
+
     return jsonify({"Message":"User registered successfully"}), 201
 
 
@@ -84,6 +85,8 @@ def login():
     
     #Checks if user exists in db
     user = User.query.filter_by(email=email).first()
+
+
     if not user:
         return jsonify({"error": "invalid credentials"}), 401
 
@@ -95,17 +98,10 @@ def login():
 
 #array of payload holds info
     payload = {
-        # "sub" is the subject owner of the token
-        "sub": user["email"],
-
-        "username": user["username"],
-
-        # issued at the time token was given
+        "sub": user.email,
+        "username": user.username,
         "iat": datetime.utcnow(),
-
-        # "exp" = expiration
         "exp": datetime.utcnow() + timedelta(minutes=JWT_EXPIRES_MIN)
-        
         }
 
 
@@ -115,10 +111,10 @@ def login():
         "message": "Login successful",
          "token": token,
          "user": {     
-            "username": user["username"],
-            "email": user["email"]
-            }
-            }), 200
+             "username": user.username,
+             "email": user.email
+             }
+             }), 200
 
 @app.route("/api/workouts", methods=["GET"])
 def get_workouts():
