@@ -8,7 +8,7 @@ from models.user import User
 from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
-
+from routes.meals import meals_bp
 
 app = Flask(__name__)
 CORS(app) # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -25,7 +25,7 @@ db.init_app(app)
 with app.app_context():
     db.create_all() # Will create tables for all of our imported models
 
-
+app.register_blueprint(meals_bp)
 
 @app.route('/api/status', methods=['GET'])
 def get_status():
