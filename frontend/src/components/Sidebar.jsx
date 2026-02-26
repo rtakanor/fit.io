@@ -1,7 +1,16 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink , useNavigate } from 'react-router-dom';
 import { Home, Coffee, Activity, User, LogOut } from 'lucide-react';
 
-const Sidebar = () => {
+
+const Sidebar = ({setIsAuthenticated}) => {
+
+  const navigate = useNavigate();
+  const handleLogout = () => {  //remove item function token from localstorage
+    localStorage.removeItem('authToken');
+    setIsAuthenticated(false);
+    navigate('/login');
+  };
+
   const linkStyle = ({ isActive }) => ({
     display: 'flex',
     alignItems: 'center',
@@ -44,6 +53,7 @@ const Sidebar = () => {
       </nav>
       <div style={{ marginTop: 'auto' }}>
         <button
+          onClick= {handleLogout}
           style={{
             background: 'none',
             border: 'none',

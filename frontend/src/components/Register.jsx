@@ -1,5 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
+
 
 export default function Register() {
   // stores what user types in each field
@@ -60,18 +62,50 @@ export default function Register() {
   };
 
   return (
-   <div>
-      <h2>Create Account</h2>
+  <div style={{ color: "white" }}>
+    <div
+    style={{
+      fontSize: "42px",
+      fontWeight: 900,
+      letterSpacing: "2px",
+      marginBottom: "22px",
+      color: "white",
+      textShadow: "0 0 18px rgba(125,211,252,0.35)",
+      }}
+      >
+        FIT.IO
+        </div>
+    <div
+    style={{
+      width: "420px",
+      background: "#0a0c12",
+      border: "1px solid #2a2f3a",
+      borderRadius: "16px",
+      padding: "32px",
+      boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
+    }}
+    
+    >
+      <h2 style={{ fontSize: "28px", fontWeight: 800, margin: 0 }}>
+        Create Account
+        </h2>
+
+      <p style={{ opacity: 0.75, marginTop: "6px", fontSize: "14px" }}>
+        Create your account to access the dashboard ✨
+      </p>
 
       {/* Show message only if it exists */}
       {message && (
         <div
           style={{
-            padding: "10px",
-            marginBottom: "10px",
-            color: messageType === "error" ? "red" : "green",
-            border: `1px solid ${messageType === "error" ? "red" : "green"}`,
-            borderRadius: "4px",
+            marginTop: "16px",
+            padding: "10px 12px",
+            borderRadius: "10px",
+            border: `1px solid ${
+              messageType === "error" ? "red" : "lightgreen"
+            }`,
+            color: messageType === "error" ? "red" : "lightgreen",
+            fontSize: "14px",
           }}
         >
           {message}
@@ -79,9 +113,21 @@ export default function Register() {
       )}
 
       <form onSubmit={handleRegister}>
-        <div style={{ marginBottom: "10px" }}>
-          <label>Username: </label>
+        <div style={{ marginBottom: "14px" }}>
+          <label style={{ fontSize: "13px", opacity: 0.8 }}>
+            Username
+          </label>          
           <input
+            style={{
+              width: "100%",
+              padding: "12px",
+              marginTop: "6px",
+              borderRadius: "10px",
+              border: "1px solid #2a2f3a",
+              background: "#111521",
+              color: "white",
+              outline: "none",
+            }}
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -89,9 +135,21 @@ export default function Register() {
           />
         </div>
 
-        <div style={{ marginBottom: "10px" }}>
-          <label>Email: </label>
+        <div style={{ marginBottom: "14px" }}>
+          <label style={{ fontSize: "13px", opacity: 0.8 }}>
+            Email
+          </label>
           <input
+            style={{
+              width: "100%",
+              padding: "12px",
+              marginTop: "6px",
+              borderRadius: "10px",
+              border: "1px solid #2a2f3a",
+              background: "#111521",
+              color: "white",
+              outline: "none",
+            }}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -99,9 +157,21 @@ export default function Register() {
           />
         </div>
 
-        <div style={{ marginBottom: "10px" }}>
-          <label>Password: </label>
+        <div style={{ marginBottom: "14px" }}>
+          <label style={{ fontSize: "13px", opacity: 0.8 }}>
+            Password
+          </label>          
           <input
+            style={{
+              width: "100%",
+              padding: "12px",
+              marginTop: "6px",
+              borderRadius: "10px",
+              border: "1px solid #2a2f3a",
+              background: "#111521",
+              color: "white",
+              outline: "none",
+            }}
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -110,8 +180,20 @@ export default function Register() {
         </div>
 
         <div style={{ marginBottom: "10px" }}>
-          <label>Confirm Password: </label>
+          <label style={{ fontSize: "13px", opacity: 0.8 }}>
+            Confirm Password
+          </label>          
           <input
+          style={{
+            width: "100%",
+            padding: "12px",
+            marginTop: "6px",
+            borderRadius: "10px",
+            border: "1px solid #2a2f3a",
+            background: "#111521",
+            color: "white",
+            outline: "none",
+          }}
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -119,10 +201,30 @@ export default function Register() {
           />
         </div>
 
-        <button type="submit" disabled={loading}>
+        <button type="submit" 
+        disabled={loading}
+          style={{
+            width: "100%",
+            marginTop: "14px",
+            padding: "12px",
+            borderRadius: "12px",
+            border: "none",
+            background: "white",
+            color: "#0a0c12",
+            fontWeight: 800,
+            cursor: "pointer",
+          }}
+        >
           {loading ? "Registering..." : "Register"}
-        </button>
+          </button>
       </form>
+      <p style={{ marginTop: "16px", fontSize: "14px", opacity: 0.85 }}>
+        Already have an account?{" "}
+        <Link to="/login" style={{ color: "#7dd3fc", fontWeight: 700 }}>
+          Login
+        </Link>
+        </p>
+    </div>
     </div>
   );
 }
