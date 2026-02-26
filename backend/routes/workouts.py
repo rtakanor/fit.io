@@ -13,13 +13,8 @@ workouts_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/workouts")
 def get_workouts(current_user_email):
     #Retrieve all workouts for the current user
 
-    #Currently will be using 'current_user_email' with decorator
-    #But for the future, when the user is connect to the data base
-    #MUST CHANGE current_user_email with current_user or with the .id (whatever you name it)
-    #This change will move the current system of locally storing information to then be storing in the database
-
     #Finds the user in the database
-    user = User.query.filter_by(email=current_user_email).first() #LINE TO BE UPDATE WHEN WE FIX USER TO THE DB
+    user = User.query.filter_by(email=current_user_email).first() 
     if not user:
         return jsonify({"error": "User not found"}), 404
     
@@ -46,16 +41,11 @@ def get_workouts(current_user_email):
 def create_workouts(current_user_email):
     #Create a new workout for the user
     
-    #Currently will be using 'current_user_email' with decorator
-    #But for the future, when the user is connect to the data base
-    #MUST CHANGE current_user_email with current_user or with the .id (whatever you name it)
-    #This change will move the current system of locally storing information to then be storing in the database
-
     data = request.get_json() or {}
     notes = data.get("notes", "")
 
     #Finds the user in the database
-    user = User.query.filter_by(email=current_user_email).first() #LINE TO BE UPDATE WHEN WE FIX USER TO THE DB
+    user = User.query.filter_by(email=current_user_email).first() 
     if not user:
         return jsonify({"error": "User not found"}), 404
     

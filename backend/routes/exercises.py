@@ -14,13 +14,13 @@ def get_set(current_user_email, workout_id):
     #Retrieve all exercises for a specific workout for the logged-in user
     
     #Finds the user in the database
-    user = User.query.filter_by(email=current_user_email).first() #LINE TO BE UPDATE WHEN WE FIX USER TO THE DB
+    user = User.query.filter_by(email=current_user_email).first()
     if not user:
         return jsonify({"error": "User not found"}), 404
     
     #Find exercise in database and confirms ownership
     workout = Workout.query.get(workout_id)
-    if not workout or workout.user_id != user.id: #LINE TO BE UPDATE WHEN WE FIX USER TO THE DB
+    if not workout or workout.user_id != user.id:
         return jsonify({"error": "Exercise not found"})
     
     #Get all sets for the exercise
@@ -42,7 +42,7 @@ def get_set(current_user_email, workout_id):
 
 @exercises_bp.route("/<int:workout_id>", methods=["POST"])
 @token_required
-def created_set(current_user_email, workout_id): #NEED TO CHANGE current_user_email when user is in DB
+def created_set(current_user_email, workout_id): 
     #Create a new exercise for a specific workout
 
     data = request.get_json() or {}
@@ -53,13 +53,13 @@ def created_set(current_user_email, workout_id): #NEED TO CHANGE current_user_em
         return jsonify({"error": "Exercise name is required"}), 400
 
     #Finds the user in the database
-    user = User.query.filter_by(email=current_user_email).first() #LINE TO BE UPDATE WHEN WE FIX USER TO THE DB
+    user = User.query.filter_by(email=current_user_email).first()
     if not user:
         return jsonify({"error": "User not found"}), 404
     
     #Find workout in database and confirms ownership
     workout = Workout.query.get(workout_id)
-    if not workout or workout.user_id != user.id: #LINE TO BE UPDATE WHEN WE FIX USER TO THE DB
+    if not workout or workout.user_id != user.id:
         return jsonify({"error": "Exercise not found"})
 
     #Create a new exercise
