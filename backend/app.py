@@ -6,9 +6,10 @@ from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
 from models.meal import Meal
+from models.user_stats import UserStats
 import bcrypt
 import jwt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 
 
 app = Flask(__name__)
@@ -17,6 +18,19 @@ CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
 JWT_SECRET = "change-this-in-production"
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
 JWT_EXPIRES_MIN = 60
+
+def decode_token(req):
+    auth = req.headers.get("Authorization", "")
+    if not auth.startswith("Bearer "):
+        return None, "Missing or invalid token"
+    token = auth.split(" ", 1)[1]
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
+        return payload, None
+    except jwt.ExpiredSignatureError:
+        return None, "Token expired"
+    except jwt.InvalidTokenError:
+        return None, "Invalid token"
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///workouts.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -147,7 +161,49 @@ def get_workouts():
 
     return jsonify(results), 200
 
+@app.route("/api/user/streak", methods=["GET"])
+def get_streak():
+    payload, error = decode_token(request)
+    if error:
+        return jsonify({"error": error}), 401
+    
+    user = User.query.filter_by(email=payload["sub"]).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+    
+    stats = UserStats.query.filter_by(user_id=user.id).first()
+    if not stats:
+        stats = UserStats(user_id=user.id)
+        db.session.add(stats)
+        db.session.commit()
 
+    today = date.today()
+
+    # db.func.date() extracts just the date portion from the DateTime column for comparison
+    has_workout = Workout.query.filter(Workout.user_id == user.id, db.func.date(Workout.date) == today).first() is not None
+
+    # Uncomment once SCRUM-19 merged and Meal model has user_id
+    # has_meal = Meal.query.filter(Meal.user_id == user.id, db.func.date(Meal.date) == today).first() is not None
+
+    # has_activity = has_workout or has_meal
+    has_activity = has_workout #temporary: meals not yet checked
+
+    if has_activity:
+        stats.log_activity() # handles streak increment and points in UserStats
+        db.session.commit()
+    elif stats.last_activity_date is not None:
+        # streak is broken if last activity was more than 1 day ago
+        days_since = (today - stats.last_activity_date).days
+        if days_since > 1:
+            stats.current_streak = 0
+            db.session.commit()
+
+    return jsonify({
+        "current_streak": stats.current_streak,
+        "longest_streak": stats.longest_streak,
+        "total_points": stats.total_points,
+        "last_activity_date": stats.last_activity_date.isoformat() if stats.last_activity_date else None
+    }), 200
 
 
 if __name__ == '__main__':
