@@ -54,6 +54,7 @@ function App() {
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Route>
         ) : (
+        <>
         <Route path="/" element={<MainLayout setIsAuthenticated= {setIsAuthenticated}/>}>
           <Route index element={<Home status={status} />} />
           <Route
@@ -70,6 +71,9 @@ function App() {
           <Route path="activity" element={<Activity />} />
           <Route path="profile" element={<Profile />} />
         </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+        </>
         )}
       </Routes>
     </BrowserRouter>
