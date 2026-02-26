@@ -53,6 +53,7 @@ def create_meal(current_user_email):
     
     # Create the meal
     new_meal = Meal(
+        food_name=food_name,
         user_id=user.id,
         calorie=calorie,
         protein=protein,
@@ -68,7 +69,7 @@ def create_meal(current_user_email):
         "message": "Meal created successfully",
         "meal": {
             "id": new_meal.id,
-            "food_name": new_meal.foodname,
+            "food_name": new_meal.food_name,
             "calorie": new_meal.calorie,
             "protein": new_meal.protein,
             "carb": new_meal.carb,
