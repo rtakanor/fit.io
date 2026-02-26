@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from . import db
+from models import db
 
 
 class Meal(db.Model):
