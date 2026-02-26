@@ -10,7 +10,7 @@ from models.user_stats import UserStats
 import bcrypt
 import jwt
 from datetime import datetime, timedelta, date
-
+from routes.meals import meals_bp
 
 app = Flask(__name__)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -39,6 +39,8 @@ db.init_app(app)
 
 with app.app_context():
     db.create_all()
+
+app.register_blueprint(meals_bp)
 
 @app.route('/api/status', methods=['GET'])
 def get_status():
