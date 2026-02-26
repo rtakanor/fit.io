@@ -178,12 +178,15 @@ def get_streak():
         db.session.commit()
 
     today = date.today()
-    
+
     # db.func.date() extracts just the date portion from the DateTime column for comparison
     has_workout = Workout.query.filter(Workout.user_id == user.id, db.func.date(Workout.date) == today).first() is not None
 
-    # TODO: Also check meals once Meal model includes user_id
-    has_activity = has_workout
+    # Uncomment once SCRUM-19 merged and Meal model has user_id
+    # has_meal = Meal.query.filter(Meal.user_id == user.id, db.func.date(Meal.date) == today).first() is not None
+
+    # has_activity = has_workout or has_meal
+    has_activity = has_workout #temporary: meals not yet checked
 
     if has_activity:
         stats.log_activity() # handles streak increment and points in UserStats
