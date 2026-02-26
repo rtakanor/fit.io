@@ -6,9 +6,10 @@ from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
 from models.meal import Meal
+from models.user_stats import UserStats
 import bcrypt
 import jwt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 
 
 app = Flask(__name__)
@@ -17,6 +18,19 @@ CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
 JWT_SECRET = "change-this-in-production"
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
 JWT_EXPIRES_MIN = 60
+
+def decode_token(req):
+    auth = req.headers.get("Authorization", "")
+    if not auth.startswith("Bearer "):
+        return None, "Missing or invalid token"
+    token = auth.split(" ", 1)[1]
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
+        return payload, None
+    except jwt.ExpiredSignatureError:
+        return None, "Token expired"
+    except jwt.InvalidTokenError:
+        return None, "Invalid token"
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///workouts.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
