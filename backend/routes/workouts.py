@@ -44,6 +44,10 @@ def create_workouts(current_user_email):
     data = request.get_json() or {}
     notes = data.get("notes", "")
 
+    #Validate notes type
+    if notes is not None and not isinstance(notes, str):
+        return jsonify({"error": "Notes must be a string"}), 400
+
     #Finds the user in the database
     user = User.query.filter_by(email=current_user_email).first() 
     if not user:

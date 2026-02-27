@@ -8,7 +8,7 @@ exercises_bp = Blueprint("exercises_bp", __name__, url_prefix="/api/exercises")
 # GET all exercises for a specific workout
 # -------------------------------------
 
-@exercises_bp.route("/<int:exercise_id>", methods=["GET"])
+@exercises_bp.route("/<int:workout_id>", methods=["GET"])
 @token_required
 def get_set(current_user_email, workout_id):
     #Retrieve all exercises for a specific workout for the logged-in user
@@ -49,8 +49,13 @@ def created_set(current_user_email, workout_id):
     name = data.get("name")
     tags = data.get("tags", "")
 
-    if not name:
-        return jsonify({"error": "Exercise name is required"}), 400
+    #Validation
+    if not name or not isinstance(name, str) or len(name.strip()) == 0:
+        return jsonify({"error": "Exercise name is required and cannot be empty"}), 400
+    
+    #Tags validation
+    if tags is not None and not isinstance(tags, str):
+        return jsonify({"Tags must be a string"}), 400
 
     #Finds the user in the database
     user = User.query.filter_by(email=current_user_email).first()
@@ -60,7 +65,7 @@ def created_set(current_user_email, workout_id):
     #Find workout in database and confirms ownership
     workout = Workout.query.get(workout_id)
     if not workout or workout.user_id != user.id:
-        return jsonify({"error": "Exercise not found"})
+        return jsonify({"error": "Workout not found"}), 404
 
     #Create a new exercise
     new_exercise = Exercise(
@@ -76,8 +81,8 @@ def created_set(current_user_email, workout_id):
         "message": "Exercise created successfully",
         "exercise": {
             "id": new_exercise.id,
-            "name": new_exercise.reps,
-            "tags": new_exercise.weight
+            "name": new_exercise.name,
+            "tags": new_exercise.tags
         }
     }), 201
 

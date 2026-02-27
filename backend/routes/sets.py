@@ -21,7 +21,7 @@ def get_set(current_user_email, exercise_id):
     #Find exercise in database and confirms ownership
     exercise = Exercise.query.get(exercise_id)
     if not exercise or exercise.workout.user_id != user.id: 
-        return jsonify({"error": "Exercise not found"})
+        return jsonify({"error": "Exercise not found"}), 404
     
     #Get all sets for the exercise
     sets = Set.query.filter_by(exercise_id=exercise_id).all()
@@ -49,9 +49,23 @@ def created_set(current_user_email, exercise_id):
     reps = data.get("reps")
     weight = data.get("weight")
 
-    #Validate input
+    #Required field validation
     if reps is None or weight is None:
         return jsonify({"error": "Reps and weight are required"}), 400
+    
+    #Type validation
+    try:
+        reps = int(reps)
+        weight = float(weight)
+    except (ValueError, TypeError):
+        return jsonify({"error: Reps must be an integer and weight must be a number"}), 400
+    
+    #Logic validation
+    if reps <= 0:
+        return jsonify({"error": "Reps must be greater than 0"}), 400
+    
+    if weight < 0:
+        return jsonify({"error": "Weight cannot be negative"}), 400
     
     #Finds the user in the database
     user = User.query.filter_by(email=current_user_email).first() 
@@ -61,7 +75,7 @@ def created_set(current_user_email, exercise_id):
     #Find exercise in database and confirms ownership
     exercise = Exercise.query.get(exercise_id)
     if not exercise or exercise.workout.user_id != user.id:
-        return jsonify({"error": "Exercise not found"})
+        return jsonify({"error": "Exercise not found"}), 404
 
     #Create a new set
     new_set = Set(
