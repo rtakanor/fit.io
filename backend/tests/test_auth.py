@@ -25,3 +25,16 @@ def test_login_ok(client, seeded_user):
     assert res.status_code == 200          # Login correct = 200
     assert res.get_json().get("token")     # returns token (JWT)
 
+def test_login_wrong_password(client, seeded_user):
+    # we try login with incorrect pass
+
+    res = client.post(
+        "/api/login",
+        json={
+            "email": "test@example.com",
+            "password": "wrong"  # Password incorrect
+        }
+    )
+
+    assert res.status_code == 401  # Invalid credentials = 401
+
