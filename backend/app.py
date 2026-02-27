@@ -163,6 +163,43 @@ def get_workouts():
 
     return jsonify(results), 200
 
+@app.route("/api/workouts/<int:workout_id>", methods=["DELETE"])
+def delete_workout(workout_id):
+    w = Workout.query.get(workout_id)
+    if not w:
+        return jsonify({"error": "workout not found"}), 404
+
+    db.session.delete(w)
+    db.session.commit()
+    return jsonify({"message": "workout deleted"}), 200
+
+@app.route("/api/workouts/<int:workout_id>", methods=["PUT"])
+def update_workout(workout_id):
+    w = Workout.query.get(workout_id)
+    if not w:
+        return jsonify({"error": "workout not found"}), 404
+
+    data = request.get_json() or {}
+
+    # date can be ISO string like "2026-02-26T10:30:00"
+    if "date" in data and data["date"]:
+        try:
+            w.date = datetime.fromisoformat(data["date"])
+        except Exception:
+            return jsonify({"error": "invalid date format (use ISO)"}), 400
+
+    if "notes" in data:
+        w.notes = data["notes"]
+
+    db.session.commit()
+
+    return jsonify({
+        "id": w.id,
+        "date": w.date.isoformat() if w.date else None,
+        "notes": w.notes,
+        "user_id": w.user_id,
+    }), 200
+
 @app.route("/api/user/streak", methods=["GET"])
 def get_streak():
     payload, error = decode_token(request)
