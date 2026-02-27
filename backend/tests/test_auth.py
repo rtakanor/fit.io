@@ -38,3 +38,15 @@ def test_login_wrong_password(client, seeded_user):
 
     assert res.status_code == 401  # Invalid credentials = 401
 
+def test_login_missing_fields(client):
+    # empty cases
+
+    res = client.post(
+        "/api/login",
+        json={
+            "email": "",
+            "password": ""
+        }
+    )
+
+    assert res.status_code == 400  # if empty inputs
