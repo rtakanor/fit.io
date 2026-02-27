@@ -91,7 +91,7 @@ function WorkoutForm({ token }) {
         const workoutID = workoutData.workout.id
 
         // Create Exercise
-        const exerciseRes = await fetch(`/api/exercises/${workoutId}`, {
+        const exerciseRes = await fetch(`/api/exercises/${workoutID}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -106,7 +106,7 @@ function WorkoutForm({ token }) {
 
         // Create Sets
         for (let s of formData.sets) {
-            const setRes = await fetch(`/api/sets/${exerciseId}`, {
+            const setRes = await fetch(`/api/sets/${exerciseID}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
