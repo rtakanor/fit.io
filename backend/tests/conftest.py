@@ -1,9 +1,13 @@
 import os
+import sys
 import pytest
-
-from app import app, db 
-from models.user import User
 import bcrypt
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from app import app         
+from models import db            
+from models.user import User 
 
 @pytest.fixture() #setup
 def client():
