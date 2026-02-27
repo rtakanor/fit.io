@@ -8,6 +8,7 @@ from models.user import User
 from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
+from functools import wraps
 
 
 
@@ -24,9 +25,6 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///workouts.db' # Points to SQLi
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
-
-with app.app_context():
-    db.create_all() # Will create tables for all of our imported models
 
 
 
@@ -116,6 +114,51 @@ def login():
              }
              }), 200
 
+def require_auth(fn):
+
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+
+        auth = request.headers.get("Authorization", "")
+
+        # Check header format
+        if not auth.startswith("Bearer "):
+            return jsonify({"error": "missing or invalid auth header"}), 401
+
+        token = auth.split(" ", 1)[1].strip()
+
+        try:
+            payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
+        except jwt.ExpiredSignatureError:
+            return jsonify({"error": "token expired"}), 401
+        except jwt.InvalidTokenError:
+            return jsonify({"error": "invalid token"}), 401
+
+        # Attach payload to request for later use
+        request.jwt_payload = payload
+
+        return fn(*args, **kwargs)
+
+    return wrapper
+
+@app.route("/api/protected", methods=["GET"])
+@require_auth
+def protected():
+    """
+    🆕 NEW:
+    This route is protected.
+    It only works if a valid JWT token is provided.
+    """
+
+    payload = getattr(request, "jwt_payload", {})
+
+    return jsonify({
+        "message": "ok",
+        "sub": payload.get("sub"),
+        "username": payload.get("username")
+    }), 200
+
+
 @app.route("/api/workouts", methods=["GET"])
 def get_workouts():
     workouts = Workout.query.order_by(Workout.date.desc()).all()
@@ -151,8 +194,11 @@ def get_workouts():
 
     return jsonify(results), 200
 
-
+def init_db():
+    with app.app_context():
+        db.create_all()
 
 
 if __name__ == '__main__':
+    init_db()
     app.run(debug=True, port=5000)
