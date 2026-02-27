@@ -199,6 +199,7 @@ export default function WorkoutHistory() {
                 <th style={th}>Sets</th>
                 <th style={th}>Reps</th>
                 <th style={th}>Weight</th>
+                <th style={th}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -209,6 +210,12 @@ export default function WorkoutHistory() {
                   <td style={td}>{r.setsCount === 0 ? 0 : r.setsCount ?? "—"}</td>
                   <td style={td}>{r.reps}</td>
                   <td style={td}>{formatWeight(r.weight)}</td>
+                  <td style={td}>
+                    <button onClick={() => startEdit(r.workoutId)}>Edit</button>
+                    <button onClick={() => deleteWorkout(r.workoutId)} style={{ marginLeft: 8 }}>
+                      Delete
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -229,6 +236,8 @@ const td = {
   padding: "10px 8px",
   borderBottom: "1px solid #3332",
 };
+
+const labelStyle = { display: "block", fontSize: 12, opacity: 0.8 };
 
 function formatDate(dateStr) {
   if (!dateStr) return "—";
