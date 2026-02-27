@@ -1,4 +1,6 @@
 import { useState } from "react"
+import axios from 'axios'
+import './WorkoutForm.css'
 
 function WorkoutForm({ token }) {
     // Track the values of each input field. Form state
@@ -112,7 +114,7 @@ function WorkoutForm({ token }) {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`
             },
-            body: JSON.stringify({ reps: Numbers(s.reps), weight: Numbers(s.weight) })
+            body: JSON.stringify({ reps: Number(s.reps), weight: Number(s.weight) })
         })
 
         if (!setRes.ok) throw new Error("Failed to create set")
@@ -146,6 +148,7 @@ return (
                     name="notes"
                     value={formData.notes}
                     onChange={handleChange}
+                    className="form-input"
                 />
             </div>
 
@@ -156,6 +159,7 @@ return (
                 name="exercise"
                 value={formData.exercise}
                 onChange={handleChange}
+                className="form-input"
                 />
                 {errors.exercise && <span style={{ color: "red"}}>{errors.exercise}</span>}
             </div>
@@ -167,28 +171,34 @@ return (
                 name="tags"
                 value={formData.tags}
                 onChange={handleChange}
+                className="form-input"
                 />
             </div>
 
             {formData.sets.map((s, idx) => (
-                <div key={idx} style={{ marginTop: "10px" }}>
-                    <label>Reps</label>
-                    <input
-                    type="number"
-                    name="reps"
-                    value={s.reps}
-                    onChange={(e) => handleSetChange(idx, e)}
+                <div key={idx} className="set-container">
+                    <div>
+                        <label>Reps</label>
+                        <input
+                        type="number"
+                        name="reps"
+                        value={s.reps}
+                        onChange={(e) => handleSetChange(idx, e)}
+                        className="form-input"
                     />
-                    {errors[`reps_${idx}`] && <span style ={{ color: "red" }}>{errors[`reps_${idx}`]}</span>}
-
-                    <label>Weight</label>
-                    <input
-                    type="number"
-                    name="weight"
-                    value={s.weight}
-                    onChange={(e) => handleSetChange(idx, e)}
+                    {errors[`reps_${idx}`] && <span className="error-message">{errors[`reps_${idx}`]}</span>}
+                    </div>
+                    <div>
+                        <label>Weight</label>
+                        <input
+                        type="number"
+                        name="weight"
+                        value={s.weight}
+                        onChange={(e) => handleSetChange(idx, e)}
+                        className="form-input"
                     />
-                    {errors[`weight_${idx}`] && <span style={{ color: "red"}}>{errors[`weight_${idx}`]}</span>}
+                    {errors[`weight_${idx}`] && <span className="error-message">{errors[`weight_${idx}`]}</span>}
+                    </div>
 
                     {formData.sets.length > 1 && (
                         <button type="button" onClick={() => removeSet(idx)}>Remove Set</button>
