@@ -113,6 +113,7 @@ export default function WorkoutHistory() {
         if (sets.length === 0) {
           out.push({
             key: `${w.id}-${ex.id}-nosets`,
+            workoutId: w.id,
             date: w.date,
             exercise: ex.name,
             setsCount: 0,
@@ -125,6 +126,7 @@ export default function WorkoutHistory() {
         sets.forEach((s, idx) => {
           out.push({
             key: `${w.id}-${ex.id}-${s.id ?? idx}`,
+            workoutId: w.id,
             date: w.date,
             exercise: ex.name,
             setsCount: sets.length,
@@ -149,6 +151,41 @@ export default function WorkoutHistory() {
           Sort: {sortOrder === "desc" ? "Most Recent" : "Oldest First"}
         </button>
       </div>
+
+      {editingWorkoutId && (
+        <div style={{ marginTop: 12, padding: 12, border: "1px solid #3333", borderRadius: 8 }}>
+          <h3 style={{ marginTop: 0 }}>Edit Workout</h3>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            <div>
+              <label style={labelStyle}>Date/Time</label>
+              <input
+                type="datetime-local"
+                value={editDate}
+                onChange={(e) => setEditDate(e.target.value)}
+              />
+            </div>
+
+            <div style={{ flex: "1 1 260px" }}>
+              <label style={labelStyle}>Notes</label>
+              <input
+                type="text"
+                value={editNotes}
+                onChange={(e) => setEditNotes(e.target.value)}
+                style={{ width: "100%" }}
+                placeholder="Add notes..."
+              />
+            </div>
+          </div>
+
+          <div style={{ marginTop: 12 }}>
+            <button onClick={saveEdit}>Save</button>
+            <button onClick={cancelEdit} style={{ marginLeft: 8 }}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
 
       {rows.length === 0 ? (
         <p style={{ marginTop: 12 }}>No workouts found yet.</p>
