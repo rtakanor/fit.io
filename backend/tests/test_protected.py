@@ -22,5 +22,19 @@ def test_protected_no_token(client, seeded_user):
     res = client.get("/api/protected")  # GET without headers
 
     assert res.status_code == 401  # should get blocked
+
+def test_protected_valid_token(client, seeded_user):
+    # gets valid token (login success)
+    token = get_token(client)
+
+    # calls protected route with token
+    res = client.get(
+        "/api/protected",
+        headers={
+            "Authorization": f"Bearer {token}"  # correct header like when i tested it manually in thunder client
+        }
+    )
+
+    assert res.status_code == 200  # valid token
     
 
