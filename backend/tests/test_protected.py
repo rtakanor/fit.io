@@ -36,5 +36,21 @@ def test_protected_valid_token(client, seeded_user):
     )
 
     assert res.status_code == 200  # valid token
-    
 
+
+def test_protected_invalid_token(client, seeded_user):
+    # gets valid token
+    token = get_token(client)
+
+    # we alterate it to simulate hack or whatever
+    bad_token = token + "abc"
+
+    # calls it
+    res = client.get(
+        "/api/protected",
+        headers={
+            "Authorization": f"Bearer {bad_token}"
+        }
+    )
+
+    assert res.status_code == 401  # gives invalid token cuz we alterated it
