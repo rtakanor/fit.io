@@ -12,5 +12,3 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable= False)
 
     workouts = db.relationship('Workout', backref='user', lazy=True)
-
-

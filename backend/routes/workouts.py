@@ -1,0 +1,73 @@
+from flask import Blueprint, request, jsonify
+from models import db, Workout, User
+from routes.auth import token_required
+
+workouts_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/workouts")
+
+# ---------------------------------------
+# GET all workouts for the logged-in user
+# ---------------------------------------
+
+@workouts_bp.route("/", methods=["GET"])
+@token_required
+def get_workouts(current_user_email):
+    #Retrieve all workouts for the current user
+
+    #Finds the user in the database
+    user = User.query.filter_by(email=current_user_email).first() 
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+    
+    #Gets all workouts for this user
+    workouts = Workout.query.filter_by(user_id=user.id).all()
+    workouts_list = [
+        {
+            "id": w.id,
+            "date": w.date.strftime("%Y-%m-%d %H:%M:%S"),
+            "notes": w.notes
+        }
+        for w in workouts
+    ]
+
+    return jsonify({"workouts": workouts_list}), 200
+
+
+# -----------------------------------------
+# POST a new workout for the logged-in user
+# -----------------------------------------
+
+@workouts_bp.route("/", methods=["POST"])
+@token_required
+def create_workouts(current_user_email):
+    #Create a new workout for the user
+    
+    data = request.get_json() or {}
+    notes = data.get("notes", "")
+
+    #Validate notes type
+    if notes is not None and not isinstance(notes, str):
+        return jsonify({"error": "Notes must be a string"}), 400
+
+    #Finds the user in the database
+    user = User.query.filter_by(email=current_user_email).first() 
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+    
+    #Create the workout linked to the user
+    new_workout = Workout(
+        user_id=user.id,
+        notes=notes
+    )
+
+    #Save to database
+    db.session.add(new_workout)
+    db.session.commit()
+
+    return jsonify({
+        "message": "Workout created successfully",
+        "workout": {
+            "id": new_workout.id,
+            "date": new_workout.date.strftime("%Y-%m-%d %H:%M:%S"),
+            "notes": new_workout.notes
+        }
+    }), 201
