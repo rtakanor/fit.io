@@ -31,3 +31,21 @@ __pycache__/
 # SQLite database
 *.db
 backend/instance/
+
+# Python virtual environment
+backend/venv/
+venv/
+
+# Python build artifacts
+build/
+*.egg-info/
+
+# Pytest cache
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Environment variables
+.env
