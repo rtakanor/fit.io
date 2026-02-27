@@ -10,4 +10,18 @@ def test_register_ok(client):
     )
 
     assert res.status_code == 201  # 201 if created successfully 
-    
+
+def test_login_ok(client, seeded_user):
+    # creates user test before the actual test
+
+    res = client.post(
+        "/api/login",   # Endpoint of login this time
+        json={          # JSON used
+            "email": "test@example.com",
+            "password": "Pass123!"
+        }
+    )
+
+    assert res.status_code == 200          # Login correct = 200
+    assert res.get_json().get("token")     # returns token (JWT)
+
