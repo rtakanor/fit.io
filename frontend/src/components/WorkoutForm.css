@@ -5,16 +5,31 @@
   padding: 0.5rem;
   margin-top: 0.25rem;
   margin-bottom: 0.5rem;
-  color: #fff;
-  background-color: #2a2c34;
+  color: #000;
+  background-color: #fff;
   border: 1px solid #555;
   box-sizing: border-box;
+}
+
+/* Labels for inputs and textarea */
+label {
+    color: #fff;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+/* Form heading */
+h2 {
+    color: #fff;
+    margin-bottom: 1rem;
 }
 
 /* Error messages under inputs */
 .error-message {
   color: red;
   font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: block;
 }
 
 /* Wraps each set for spacing and border */
@@ -31,6 +46,7 @@ button {
   border: none;
   padding: 0.5rem 1rem;
   cursor: pointer;
+  margin-top: 0.5rem;
 }
 
 button:hover {
