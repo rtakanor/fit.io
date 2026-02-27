@@ -161,6 +161,16 @@ def get_workouts():
 
     return jsonify(results), 200
 
+@app.route("/api/workouts/<int:workout_id>", methods=["DELETE"])
+def delete_workout(workout_id):
+    w = Workout.query.get(workout_id)
+    if not w:
+        return jsonify({"error": "workout not found"}), 404
+
+    db.session.delete(w)
+    db.session.commit()
+    return jsonify({"message": "workout deleted"}), 200
+
 @app.route("/api/user/streak", methods=["GET"])
 def get_streak():
     payload, error = decode_token(request)
