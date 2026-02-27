@@ -39,7 +39,7 @@ function WorkoutForm({ token }) {
         })
     }
 
-    //Removes a specific set from the form
+    // Removes a specific set from the form
     const removeSet = (index) => {
         const newSets = [...formData.sets]
         newSets.splice(index, 1)
@@ -48,4 +48,13 @@ function WorkoutForm({ token }) {
             sets: newSets
         })
     }
+
+    // Validation for frontend
+    const newErrors = {}
+    if (!formData.exercise.trim()) newErrors.exercise = "Exercise name is required"
+
+    formData.sets.forEach((s, idx) => {
+        if (!s.reps || Number(s.reps) <=0) newErrors[`reps_${idx}`] = "Reps must be greater than 0"
+        if (s.weight === "" || Number(s.weight) < 0) newErrors[`weight_${idx}`] = "Weight must be greater than or equal to 0"
+    })
 }
