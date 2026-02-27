@@ -17,6 +17,10 @@ def client():
     # in case of sqlalchemy warnings
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+    with app.app_context():
+        db.drop_all()    
+        db.create_all() 
+
     with app.test_client() as client:
         yield client 
 
