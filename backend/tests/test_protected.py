@@ -54,3 +54,24 @@ def test_protected_invalid_token(client, seeded_user):
     )
 
     assert res.status_code == 401  # gives invalid token cuz we alterated it
+
+def test_protected_expired_token(client, seeded_user):
+    # we create a manual token to simulate it was expired 
+
+    payload = {
+        "sub": "test@example.com",                    
+        "username": "testuser",                      
+        "iat": datetime.utcnow(),                    
+        "exp": datetime.utcnow() - timedelta(minutes=1),  
+    }
+
+    expired_token = jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALG)
+
+    res = client.get(
+        "/api/protected",
+        headers={
+            "Authorization": f"Bearer {expired_token}"
+        }
+    )
+
+    assert res.status_code == 401  # expired, so denied
