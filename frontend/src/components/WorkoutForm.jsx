@@ -50,11 +50,89 @@ function WorkoutForm({ token }) {
     }
 
     // Validation for frontend
+    const validate = () => {
     const newErrors = {}
     if (!formData.exercise.trim()) newErrors.exercise = "Exercise name is required"
 
     formData.sets.forEach((s, idx) => {
-        if (!s.reps || Number(s.reps) <=0) newErrors[`reps_${idx}`] = "Reps must be greater than 0"
-        if (s.weight === "" || Number(s.weight) < 0) newErrors[`weight_${idx}`] = "Weight must be greater than or equal to 0"
-    })
+            if (!s.reps || Number(s.reps) <=0) newErrors[`reps_${idx}`] = "Reps must be greater than 0"
+            if (s.weight === "" || Number(s.weight) < 0) newErrors[`weight_${idx}`] = "Weight must be greater than or equal to 0"
+        })
+
+        return newErrors
+    }
+
+    // Prevents page refesh, runs validation, and stops submission if there are errors
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        const newErrors = validate()
+        setErrors(newErrors)
+        if (Object.keys(newErrors).length > 0) return
+
+        // Turns off Loading state (disables button while loading)
+        setLoading(true)
+
+        // Connects with DB
+        try{
+        // create workout
+        const workoutRes = await fetch("/api/workouts/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                // Sends JWT token so backend knows who the user is
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ notes: formData.notes })
+        })
+        
+
+        if(!workoutRes.ok) throw new Error("Failed to create workout")
+        const workoutData = await workoutRes.json()
+        const workoutID = workoutData.workout.id
+
+        // Create Exercise
+        const exerciseRes = await fetch(`/api/exercises/${workoutId}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ name: formData.exercise, tags: formData.tags })
+        })
+
+        if(!exerciseRes.ok) throw new Error("Failed to create exercise")
+        const exerciseData = await exerciseRes.json()
+        const exerciseID = exerciseData.exercise.id
+
+        // Create Sets
+        for (let s of formData.sets) {
+            const setRes = await fetch(`/api/sets/${exerciseId}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ reps: Numbers(s.reps), weight: Numbers(s.weight) })
+        })
+
+        if (!setRes.ok) throw new Error("Failed to create set")
+        }
+        
+        alert("Workout logged successfully!")
+        // Reset form
+        setFormData({
+            notes: "",
+            exercise: "",
+            tags: "",
+            sets: [{ reps: "", weight: ""}]
+        })
+        setErrors({})
+    } catch (err) {
+        console.error(err)
+        alert("Error submitting workout. Check console for details")
+    } finally {
+        setLoading(false)
+    }
+}
+
 }
