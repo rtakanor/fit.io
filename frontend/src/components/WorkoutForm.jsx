@@ -135,4 +135,74 @@ function WorkoutForm({ token }) {
     }
 }
 
+// JSX form
+return (
+    <div>
+        <h2>Log a Workout</h2>
+        <form onSubmit={handleSubmit} noValidate>
+            <div>
+                <label>Notes</label>
+                <textarea
+                    name="notes"
+                    value={formData.notes}
+                    onChange={handleChange}
+                />
+            </div>
+
+            <div>
+                <label>Exercise Name</label>
+                <input
+                type="text"
+                name="exercise"
+                value={formData.exercise}
+                onChange={handleChange}
+                />
+                {errors.exercise && <span style={{ color: "red"}}>{errors.exercise}</span>}
+            </div>
+
+            <div>
+                <label>Tags</label>
+                <input
+                type="text"
+                name="tags"
+                value={formData.tags}
+                onChange={handleChange}
+                />
+            </div>
+
+            {formData.sets.map((s, idx) => (
+                <div key={idx} style={{ marginTop: "10px" }}>
+                    <label>Reps</label>
+                    <input
+                    type="number"
+                    name="reps"
+                    value={s.reps}
+                    onChange={(e) => handleSetChange(idx, e)}
+                    />
+                    {errors[`reps_${idx}`] && <span style ={{ color: "red" }}>{errors[`reps_${idx}`]}</span>}
+
+                    <label>Weight</label>
+                    <input
+                    type="number"
+                    name="weight"
+                    value={s.weight}
+                    onChange={(e) => handleSetChange(idx, e)}
+                    />
+                    {errors[`weight_${idx}`] && <span style={{ color: "red"}}>{errors[`weight_${idx}`]}</span>}
+
+                    {formData.sets.length > 1 && (
+                        <button type="button" onClick={() => removeSet(idx)}>Remove Set</button>
+                    )}
+                </div>
+            ))}
+
+            <button type="button" onClick={addSet}>Add Set</button>
+            <button type="submit" disabled={loading}>
+                {loading ? "Submitting..." : "Log Workout" }
+            </button>
+        </form>
+    </div>
+    )
 }
+
+export default WorkoutForm
