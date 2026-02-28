@@ -395,3 +395,48 @@
   background: var(--fitio-accent-hover);
   border-color: var(--fitio-border-focus);
 }
+
+/************ SCRUM-26 Components below ************/
+.streak-card{
+  background: var(--fitio-surface);
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius);
+  padding: 24px;
+  max-width: 800px;
+  box-sizing: border-box;
+}
+
+.streak-card h2 {                                                                                                     
+  margin: 0 0 20px 0;                                                                                                 
+  font-size: 1.2rem;                                                                                                
+  font-weight: 600;
+  color: var(--fitio-text);
+}
+
+.streak-stats {
+  display: flex;
+  gap: 14px;
+}
+
+.streak-stat {
+  background: var(--fitio-card);
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius-sm);
+  padding: 18px;
+  text-align: center;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.streak-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--fitio-accent);
+  margin: 0;
+}
+
+.streak-stat-label {
+  font-size: 0.85rem;
+  color: var(--fitio-text-muted);
+  margin: 6px 0 0 0;
+}
