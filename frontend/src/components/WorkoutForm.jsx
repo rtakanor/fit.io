@@ -33,24 +33,6 @@ function WorkoutForm({ token }) {
         })
     }
 
-    // Adds a new empty set to the form
-    const addSet = () => {
-        setFormData({
-            ...formData,
-            sets: [...formData.sets, { reps: "", weight: ""}]
-        })
-    }
-
-    // Removes a specific set from the form
-    const removeSet = (index) => {
-        const newSets = [...formData.sets]
-        newSets.splice(index, 1)
-        setFormData({
-            ...formData,
-            sets: newSets
-        })
-    }
-
     // Validation for frontend
     const validate = () => {
     const newErrors = {}
@@ -67,6 +49,13 @@ function WorkoutForm({ token }) {
     // Prevents page refesh, runs validation, and stops submission if there are errors
     const handleSubmit = async (e) => {
         e.preventDefault()
+
+        // Check if token exists
+        if (!token) {
+            alert("You must be logged in to log a workout.")
+            return
+        }
+
         const newErrors = validate()
         setErrors(newErrors)
         if (Object.keys(newErrors).length > 0) return
@@ -77,7 +66,7 @@ function WorkoutForm({ token }) {
         // Connects with DB
         try{
         // create workout
-        const workoutRes = await fetch("/api/workouts/", {
+        const workoutRes = await fetch("http://localhost:5000/api/workouts/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -93,7 +82,7 @@ function WorkoutForm({ token }) {
         const workoutID = workoutData.workout.id
 
         // Create Exercise
-        const exerciseRes = await fetch(`/api/exercises/${workoutID}`, {
+        const exerciseRes = await fetch(`http://localhost:5000/api/exercises/${workoutID}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -108,7 +97,7 @@ function WorkoutForm({ token }) {
 
         // Create Sets
         for (let s of formData.sets) {
-            const setRes = await fetch(`/api/sets/${exerciseID}`, {
+            const setRes = await fetch(`http://localhost:5000/api/sets/${exerciseID}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -175,38 +164,28 @@ return (
                 />
             </div>
 
-            {formData.sets.map((s, idx) => (
-                <div key={idx} className="set-container">
-                    <div>
+                    <div className="set-container">
                         <label>Reps</label>
                         <input
                         type="number"
                         name="reps"
-                        value={s.reps}
-                        onChange={(e) => handleSetChange(idx, e)}
+                        value={formData.sets[0].reps}
+                        onChange={(e) => handleSetChange(0, e)}
                         className="form-input"
                     />
-                    {errors[`reps_${idx}`] && <span className="error-message">{errors[`reps_${idx}`]}</span>}
-                    </div>
-                    <div>
+                    {errors[`reps_${0}`] && <span className="error-message">{errors[`reps_${0}`]}</span>}
+
                         <label>Weight</label>
                         <input
                         type="number"
                         name="weight"
-                        value={s.weight}
-                        onChange={(e) => handleSetChange(idx, e)}
+                        value={formData.sets[0].weight}
+                        onChange={(e) => handleSetChange(0, e)}
                         className="form-input"
                     />
-                    {errors[`weight_${idx}`] && <span className="error-message">{errors[`weight_${idx}`]}</span>}
-                    </div>
-
-                    {formData.sets.length > 1 && (
-                        <button type="button" onClick={() => removeSet(idx)}>Remove Set</button>
-                    )}
+                    {errors[`weight_${0}`] && <span className="error-message">{errors[`weight_${0}`]}</span>}
                 </div>
-            ))}
 
-            <button type="button" onClick={addSet}>Add Set</button>
             <button type="submit" disabled={loading}>
                 {loading ? "Submitting..." : "Log Workout" }
             </button>

@@ -21,7 +21,6 @@ def token_required(f):
         #Uses secret and algorithm with the PyJWT to decode
         try:
             data = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
-            #temporary, change current_user_email to user.id (or whatever names you use) when users are connected to DB
             current_user_email = data["sub"]
         except jwt.ExpiredSignatureError:
             return jsonify({"error": "Token expired"}), 401
