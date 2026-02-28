@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import MealForm from './components/MealForm';
 import NutritionDashboard from './components/NutritionDashboard';
 import Register from './components/Register';
@@ -11,12 +11,12 @@ import Home from './pages/Home';
 import Food from './pages/Food';
 import Activity from './pages/Activity';
 import Profile from './pages/Profile';
+import './App.css';
 
 function App() {
   const [status, setStatus] = useState('Connecting to Flask...');
   const [meals, setMeals] = useState([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-
 
   useEffect(() => {
     // check if token is stored
@@ -47,33 +47,33 @@ function App() {
     <BrowserRouter>
       <Routes>
         {!isAuthenticated ? (
-          <Route element = {<AuthLayout/>}>
+          <Route element={<AuthLayout />}>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<Login setIsAuthenticated={setIsAuthenticated} />} />
             <Route path="/register" element={<Register />} />
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Route>
         ) : (
-        <>
-        <Route path="/" element={<MainLayout setIsAuthenticated= {setIsAuthenticated}/>}>
-          <Route index element={<Home status={status} />} />
-          <Route
-            path="food"
-            element={
-              <Food
-                meals={meals}
-                onAddMeal={addMeal}
-                onDeleteMeal={deleteMeal}
-                onUpdateMeal={updateMeal}
+          <>
+            <Route path="/" element={<MainLayout setIsAuthenticated={setIsAuthenticated} />}>
+              <Route index element={<Home status={status} />} />
+              <Route
+                path="food"
+                element={
+                  <Food
+                    meals={meals}
+                    onAddMeal={addMeal}
+                    onDeleteMeal={deleteMeal}
+                    onUpdateMeal={updateMeal}
+                  />
+                }
               />
-            }
-          />
-          <Route path="activity" element={<Activity />} />
-          <Route path="profile" element={<Profile />} />
-        </Route>
+              <Route path="activity" element={<Activity />} />
+              <Route path="profile" element={<Profile />} />
+            </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-        </>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </>
         )}
       </Routes>
     </BrowserRouter>

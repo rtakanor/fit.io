@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
 function MealForm({ onAddMeal }) {
-    // Tracks the value of each input field as the user types
     const [formData, setFormData] = useState({
         food_name: '',
         calories: '',
@@ -12,7 +11,6 @@ function MealForm({ onAddMeal }) {
 
     const [errors, setErrors] = useState({})
 
-    // Dynamically updates the correct field using the input's name attribute
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -27,48 +25,49 @@ function MealForm({ onAddMeal }) {
         if (!formData.protein || formData.protein < 0) newErrors.protein = 'Protein must be 0 or greater'
         if (!formData.carbs || formData.carbs < 0) newErrors.carbs = 'Carbs must be 0 or greater'
         if (!formData.fats || formData.fats < 0) newErrors.fats = 'Fats must be 0 or greater'
-
         return newErrors
     }
 
-    // Prevents page refesh, runs validation, and stops submission if there are errors
     const handleSubmit = (e) => {
         e.preventDefault()
         const newErrors = validate()
         setErrors(newErrors)
         if (Object.keys(newErrors).length > 0) return
-        // Passes validated meal data up to App.jsx to be added to the meals list
-        onAddMeal(formData)
+        const mealData = { ...formData }
+        onAddMeal(mealData)
+        console.log('Meal logged:', mealData)
+        setFormData({ food_name: '', calories: '', protein: '', carbs: '', fats: '' })
+        setErrors({})
     }
 
     return (
-        <div>
+        <div className="meal-form">
             <h2>Log a Meal</h2>
             <form onSubmit={handleSubmit} noValidate>
-                <div>
+                <div className="field">
                     <label>Food Name</label>
                     <input type="text" name="food_name" value={formData.food_name} onChange={handleChange} />
-                    {errors.food_name && <span style={{color: 'red'}}>{errors.food_name}</span>}
+                    {errors.food_name && <span className="error">{errors.food_name}</span>}
                 </div>
-                <div>
+                <div className="field">
                     <label>Calories</label>
                     <input type="number" name="calories" value={formData.calories} onChange={handleChange} />
-                    {errors.calories && <span style={{color: 'red'}}>{errors.calories}</span>}
+                    {errors.calories && <span className="error">{errors.calories}</span>}
                 </div>
-                <div>
+                <div className="field">
                     <label>Protein (g)</label>
                     <input type="number" name="protein" value={formData.protein} onChange={handleChange} />
-                    {errors.protein && <span style={{color: 'red'}}>{errors.protein}</span>}
+                    {errors.protein && <span className="error">{errors.protein}</span>}
                 </div>
-                <div>
+                <div className="field">
                     <label>Carbs (g)</label>
                     <input type="number" name="carbs" value={formData.carbs} onChange={handleChange} />
-                    {errors.carbs && <span style={{color: 'red'}}>{errors.carbs}</span>}
+                    {errors.carbs && <span className="error">{errors.carbs}</span>}
                 </div>
-                <div>
+                <div className="field">
                     <label>Fats (g)</label>
                     <input type="number" name="fats" value={formData.fats} onChange={handleChange} />
-                    {errors.fats && <span style={{color: 'red'}}>{errors.fats}</span>}
+                    {errors.fats && <span className="error">{errors.fats}</span>}
                 </div>
                 <button type="submit">Log Meal</button>
             </form>
@@ -76,4 +75,4 @@ function MealForm({ onAddMeal }) {
     )
 }
 
-export default MealForm;
+export default MealForm

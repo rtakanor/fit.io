@@ -40,6 +40,10 @@ Thumbs.db
 *.exe
 *.war
 
+# SQLite database (generated when Flask runs)
+backend/instance/workouts.db
+backend/instance/*.db
+
 # Large media files
 *.mp4
 *.tiff
