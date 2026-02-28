@@ -78,3 +78,32 @@ def create_meal(current_user_email):
             "date": new_meal.date.strftime("%Y-%m-%d %H:%M:%S")
         }
     }), 201
+
+@meals_bp.route("/daily-totals", methods=["GET"])
+@token_required
+def daily_totals(current_user_email):
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    today = datetime.now().date()
+
+    calorie, protein, carb, fat = (
+        db.session.query(
+            func.coalesce(func.sum(Meal.calorie), 0.0),
+            func.coalesce(func.sum(Meal.protein), 0.0),
+            func.coalesce(func.sum(Meal.carb), 0.0),
+            func.coalesce(func.sum(Meal.fat), 0.0),
+        )
+        .filter(Meal.user_id == user.id)
+        .filter(func.date(Meal.date) == today.isoformat())
+        .first()
+    )
+
+    return jsonify({
+        "date": today.isoformat(),
+        "calories": float(calorie),
+        "protein": float(protein),
+        "carbs": float(carb),
+        "fat": float(fat),
+    }), 200
