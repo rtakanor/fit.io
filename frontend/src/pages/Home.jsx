@@ -1,3 +1,5 @@
+import StreakCard from '../components/StreakCard';
+
 const Home = ({ status = 'Connecting to Flask...' }) => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -17,6 +19,8 @@ const Home = ({ status = 'Connecting to Flask...' }) => {
           Backend Status: <strong>{status}</strong>
         </p>
       </div>
+      
+      <StreakCard />
 
       <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center' }}>
         <div
