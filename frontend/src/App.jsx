@@ -71,7 +71,7 @@ function App() {
               />
               <Route path="activity" element={<Activity />} />
               <Route path="profile" element={<Profile />} />
-          <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
+              <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
