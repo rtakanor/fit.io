@@ -11,6 +11,7 @@ import Home from './pages/Home';
 import Food from './pages/Food';
 import Activity from './pages/Activity';
 import Profile from './pages/Profile';
+import WorkoutForm from "./components/WorkoutForm";
 import './App.css';
 
 function App() {
@@ -70,6 +71,7 @@ function App() {
               />
               <Route path="activity" element={<Activity />} />
               <Route path="profile" element={<Profile />} />
+              <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

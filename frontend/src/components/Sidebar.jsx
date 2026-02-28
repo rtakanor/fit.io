@@ -1,5 +1,5 @@
 import { NavLink , useNavigate } from 'react-router-dom';
-import { Home, Coffee, Activity, User, LogOut } from 'lucide-react';
+import { Home, Coffee, Activity, User, LogOut, Dumbbell } from 'lucide-react';
 
 
 const Sidebar = ({setIsAuthenticated}) => {
@@ -49,6 +49,9 @@ const Sidebar = ({setIsAuthenticated}) => {
         </NavLink>
         <NavLink to="/profile" style={linkStyle}>
           <User size={20} /> Profile
+        </NavLink>
+        <NavLink to="/workouts" style={linkStyle}>
+          <Dumbbell size={20} /> Workouts
         </NavLink>
       </nav>
       <div style={{ marginTop: 'auto' }}>

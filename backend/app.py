@@ -11,6 +11,10 @@ import bcrypt
 import jwt
 from datetime import datetime, timedelta, date
 from routes.meals import meals_bp
+from routes import auth, workouts
+from routes.workouts import workouts_bp
+from routes.sets import sets_bp
+from routes.exercises import exercises_bp
 
 app = Flask(__name__)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -34,6 +38,10 @@ def decode_token(req):
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///workouts.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+app.register_blueprint(workouts_bp)
+app.register_blueprint(sets_bp)
+app.register_blueprint(exercises_bp)
 
 db.init_app(app)
 
