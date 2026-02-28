@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from models import db, Meal, User
 from routes.auth import token_required
 from datetime import datetime
+from sqlalchemy import func
 
 meals_bp = Blueprint("meals_bp", __name__, url_prefix="/api/meals")
 
