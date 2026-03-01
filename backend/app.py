@@ -222,13 +222,13 @@ def delete_workout(workout_id):
     w = Workout.query.get(workout_id)
     if not w:
         return jsonify({"error": "workout not found"}), 404
-def init_db():
-    with app.app_context():
-        db.create_all()
-
     db.session.delete(w)
     db.session.commit()
     return jsonify({"message": "workout deleted"}), 200
+
+def init_db():
+    with app.app_context():
+        db.create_all()
 
 @app.route("/api/workouts/<int:workout_id>", methods=["PUT"])
 def update_workout(workout_id):
