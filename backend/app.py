@@ -15,6 +15,7 @@ from routes import auth, workouts
 from routes.workouts import workouts_bp
 from routes.sets import sets_bp
 from routes.exercises import exercises_bp
+from functools import wraps
 
 app = Flask(__name__)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -136,6 +137,51 @@ def login():
              }
              }), 200
 
+def require_auth(fn):
+
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+
+        auth = request.headers.get("Authorization", "")
+
+        # Check header format
+        if not auth.startswith("Bearer "):
+            return jsonify({"error": "missing or invalid auth header"}), 401
+
+        token = auth.split(" ", 1)[1].strip()
+
+        try:
+            payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
+        except jwt.ExpiredSignatureError:
+            return jsonify({"error": "token expired"}), 401
+        except jwt.InvalidTokenError:
+            return jsonify({"error": "invalid token"}), 401
+
+        # Attach payload to request for later use
+        request.jwt_payload = payload
+
+        return fn(*args, **kwargs)
+
+    return wrapper
+
+@app.route("/api/protected", methods=["GET"])
+@require_auth
+def protected():
+    """
+    🆕 NEW:
+    This route is protected.
+    It only works if a valid JWT token is provided.
+    """
+
+    payload = getattr(request, "jwt_payload", {})
+
+    return jsonify({
+        "message": "ok",
+        "sub": payload.get("sub"),
+        "username": payload.get("username")
+    }), 200
+
+
 @app.route("/api/workouts", methods=["GET"])
 def get_workouts():
     workouts = Workout.query.order_by(Workout.date.desc()).all()
@@ -176,6 +222,9 @@ def delete_workout(workout_id):
     w = Workout.query.get(workout_id)
     if not w:
         return jsonify({"error": "workout not found"}), 404
+def init_db():
+    with app.app_context():
+        db.create_all()
 
     db.session.delete(w)
     db.session.commit()
@@ -252,4 +301,5 @@ def get_streak():
 
 
 if __name__ == '__main__':
+    init_db()
     app.run(debug=True, port=5000)
