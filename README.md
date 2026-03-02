@@ -11,7 +11,7 @@ A fitness tracking platform that uses **Computer Vision** to make meal logging e
 
 ## General Information
 
-![Fit.io Logo](fitio-logo.png)
+![Fit.io Logo](images/fitio-logo.png)
 
 ### Project Vision
 
@@ -134,7 +134,9 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Shopping list generation from meal plans
 - Used by: Users wanting structured nutrition guidance
 
-## Contributions - Sprint 1
+## Sprint 1 Review
+
+### Contributions - Sprint 1
 
 **Johana**: "Added features that let users create their own meals, track their streaks and points, and navigate the site more easily." 
 
@@ -155,7 +157,11 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-26-task-4.3-display-current-streak) 
 <br />
 
-## Next Steps - Sprint 2
+### Burn-Up
+
+![Sprint 1 Burn-Up Chart](images/Sprint1-BurnUp-Chart.png)
+
+### Next Steps - Sprint 2
 
 ## Project Status
 
