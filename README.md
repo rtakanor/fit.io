@@ -134,6 +134,29 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Shopping list generation from meal plans
 - Used by: Users wanting structured nutrition guidance
 
+## Contributions - Sprint 1
+
+**Johana**: "Added features that let users create their own meals, track their streaks and points, and navigate the site more easily." 
+
+  - `Jira Task 3.3: Build Meal Entry Form UI` 
+    - [SCRUM-20](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-20), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-20-task-3.3-build-meal-entry-form-) 
+  - `Jira Task 3.5b: Add visual indicators and meal list to dashboard` 
+    - [SCRUM-28](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-28), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-28-task-3.5b-add-visual-indicators) 
+  - `Jira Task 4.1: Design streak/points data model` 
+    - [SCRUM-24](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-24), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-24-task-4.1-design-streak-points-data-model) 
+  - `Jira Task 4.2: Implement streak calculation logic (consecutive days)` 
+    - [SCRUM-25](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-25), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-25-task-4.2-implement-streak-calculation) 
+  - `Jira Task 4.3: Display current streak and total points on dashboard` 
+    - [SCRUM-26](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-26),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-26-task-4.3-display-current-streak) 
+<br />
+
+## Next Steps - Sprint 2
+
 ## Project Status
 
 **Project is:** in progress
