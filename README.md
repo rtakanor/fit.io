@@ -157,6 +157,22 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-26-task-4.3-display-current-streak) 
 <br />
 
+**Pace**: "Worked in the backend creating the data base with SQLite. This involved creating the workout data models, API endpoints, and the meal logging API endpoints. I also worked in front end to create a workout react form." 
+
+  - `Jira Task 2.1: Design workout data model (exercise, sets, reps, weight, date)` 
+    - [SCRUM-12]https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-12, 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-12-task-2.1-design-workout-data-mo) 
+  - `Jira Task 2.2: Create workout logging API endpoints` 
+    - [SCRUM-13](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-13), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-13-task-2.2-create-workout-logging) 
+  - `Jira Task 2.3: Build workout entry form UI` 
+    - [SCRUM-14](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-14), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-14-task-2.3-build-workout-entry-form) 
+  - `Jira Task 3.2: Create meal logging API endpoints (POST, GET)` 
+    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-19), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-19-task-3.2-create-meal-logging-ap) 
+<br />
+
 ### Burn-Up
 
 ![Sprint 1 Burn-Up Chart](images/Sprint1-BurnUp-Chart.png)
