@@ -208,6 +208,28 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
   - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-21-task-3.4-calculate-daily-totals)
 <br />
 
+**Rodrigo**: "Built the user authentication system including registration, login with JWT, the login/register UI, authentication testing, and persistent database implementation."
+
+  - `Jira Task 1.2: Implement User Registration` 
+    - [SCRUM-7](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-7), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-7-task-1.2-implement-user-registra) 
+  - `Jira Task 1.3: Implement Login with JWT` 
+    - [SCRUM-8](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-8), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-8-task-1.3-implement-login-with-jw) 
+  - `Jira Task 1.4: Create Login/Register UI` 
+    - [SCRUM-9](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-9), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-9-task-1.4-create-login-register-UI) 
+  - `Jira Task 1.5: Implement Authentication Testing` 
+    - [SCRUM-10](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-10), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-10-task-1.5-implement-authentication-testings) 
+  - `Jira Task 1.5.1: Implement Authentication` 
+    - [SCRUM-37](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-37), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-37-task-1.5.1-implement-authentica) 
+  - `Jira Task 1.5.2: Implement Persistent Database` 
+    - [SCRUM-38](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-38), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-38-1.5.2-implement-persistent-dataBase) 
+<br />
+
 ### Burn-Up
 
 ![Sprint 1 Burn-Up Chart](images/Sprint1-BurnUp-Chart.png)
