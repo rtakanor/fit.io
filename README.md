@@ -189,6 +189,25 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-18-task-3.1-design-meal-data-model) 
 <br />
 
+**Julian**: "Implemented workout history features (view + filters + edit/delete) and added a daily nutrition totals endpoint."
+
+- `Jira Task 2.4a: Build workout history view`
+  - [SCRUM-15](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-15),
+  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-15-task-2.4a-build-workout-history)
+
+- `Jira Task 2.4b: Add filtering functionality to workout history`
+  - [SCRUM-27](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-27),
+  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-27-task-2.4b-add-filtering-functio)
+
+- `Jira Task 2.5: Add edit/delete workout functionality`
+  - [SCRUM-16](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-16),
+  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-16-task-2.5-add-edit-delete-workout-functionality)
+
+- `Jira Task 3.4: Calculate daily totals endpoint (macros, calories)`
+  - [SCRUM-21](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-21),
+  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-21-task-3.4-calculate-daily-totals)
+<br />
+
 ### Burn-Up
 
 ![Sprint 1 Burn-Up Chart](images/Sprint1-BurnUp-Chart.png)
