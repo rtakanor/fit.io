@@ -160,7 +160,7 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 **Pace**: "Worked in the backend creating the data base with SQLite. This involved creating the workout data models, API endpoints, and the meal logging API endpoints. I also worked in front end to create a workout react form." 
 
   - `Jira Task 2.1: Design workout data model (exercise, sets, reps, weight, date)` 
-    - [SCRUM-12]https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-12, 
+    - [SCRUM-12](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-12), 
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-12-task-2.1-design-workout-data-mo) 
   - `Jira Task 2.2: Create workout logging API endpoints` 
     - [SCRUM-13](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-13), 
