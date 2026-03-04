@@ -236,6 +236,13 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ### Next Steps - Sprint 2
 
+For the upcoming sprint, Team Wookies will focus on transitioning from the "Foundation" phase to "Enhanced Gamification and AI Integration." Our primary goals include:
+
+* **Computer Vision Implementation (Story 9):** Developing the photo meal logging system to allow users to log diet data via images ([SCRUM-30](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-30)).
+* **XP & Leveling System (Story 5):** Implementing logic for users to gain experience points and progress through fitness levels ([SCRUM-32](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-32)).
+* **Food/Meal Database (Story 8):** Integrating a searchable database to supplement manual entry and CV logging ([SCRUM-29](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-29)).
+* **Achievement System (Story 6):** Building the badge system to reward users for consistency and reaching milestones ([SCRUM-33](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-33)).
+
 ## Project Status
 
 **Project is:** in progress
