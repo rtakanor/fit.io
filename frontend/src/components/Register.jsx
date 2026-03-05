@@ -28,7 +28,7 @@ export default function Register() {
 
     //verify if the passwords coincide 
     if (password !== confirmPassword) {
-      setMessage("Passwords dont coincide");
+      setMessage("Passwords do not coincide");
       setMessageType("error");
       return;
     }

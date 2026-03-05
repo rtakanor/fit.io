@@ -36,14 +36,14 @@ const handleLogin = async (e) => {
       setIsAuthenticated(true); //update state of authentication
 
       //if successfull
-      setMessage("Login exitoso");
+      setMessage("Login Successful");
       setMessageType("success");
 
 //redirect to dashboard if login success
       setTimeout(() => navigate ("/"), 500);
 
     } catch (err) {
-      const errMsg = err.response?.data?.error || "Credenciales inválidas";
+      const errMsg = err.response?.data?.error || "Invalid Credentials";
       setMessage(errMsg);
       setMessageType("error");
     } finally {
