@@ -59,7 +59,7 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ## Features
 
-**Sprint 1 (Current) - Foundation Features:**
+**Sprint 1 - Foundation Features:**
 
 ### 1. User Authentication
 
@@ -88,37 +88,50 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Visual streak counter displayed on dashboard
 - Used by: All users for motivation and habit building
 
-**Sprint 2 - Enhanced Gamification & Templates:**
+**Sprint 2 (Current) - Enhanced Gamification & Polish:**
 
 ### 5. XP & Leveling System
 
-- Users gain experience points for completed activities
-- Level progression system with milestones
-- Visual level indicators and progress bars
+- Users gain experience points for logging workouts and meals
+- Level progression system with configurable XP thresholds (e.g., Level 1 = 0 XP, Level 2 = 100 XP)
+- Visual progress bar and level-up notifications on dashboard
+- XP history log showing what activities earned points
 - Used by: All users seeking progression-based motivation
 
 ### 6. Achievement/Badge System
 
-- Users unlock badges for reaching milestones
-- Achievement categories (consistency, strength, nutrition)
-- Badge collection display in user profile
+- Users unlock badges for reaching milestones (e.g., "First Workout," "7-Day Streak," "100 Meals Logged")
+- Badge rules and conditions defined per category (workouts, nutrition, streaks)
+- Pop-up notification with animation when a badge is unlocked
+- Badge collection display with name, icon, and description in user profile
+- Each badge awarded only once per user
 - Used by: Users motivated by collecting achievements
 
 ### 7. Workout Template Library
 
-- Pre-built workout routines for different goals
-- Users can save custom workout templates
-- Quick-start workouts from saved templates
+- Pre-built workout routines filtered by body part (Push, Pull, Legs) with difficulty and duration details
+- Users can customize a template without modifying the original library
+- Quick-start workouts directly from saved or library templates
 - Used by: Users wanting structured workout plans
-
-**Sprint 3 - AI & Advanced Features:**
 
 ### 8. Food/Meal Database
 
-- Searchable database of common foods with nutritional info
-- Quick meal logging from database instead of manual entry
-- Barcode scanning for packaged foods (stretch goal)
-- Used by: Users wanting faster meal logging
+- Searchable food database integrated with a free nutrition API
+- Serving size selector with adjusted macro calculations
+- Food categories and filters for quick lookup
+- Error handling with manual entry fallback if the API is down
+- Recent/frequent foods tracking for quick re-logging
+- Used by: Users wanting faster, more accurate meal logging
+
+### 11. UI/UX Polish & Visual Redesign
+
+- Consistent color scheme, typography, and CSS variables applied across all pages
+- Restyled dashboard cards, stat layouts, and navigation
+- Polished forms (login, meal logging, workout tracking) with validation feedback
+- Responsive layout fixes for mobile and desktop with loading states and transitions
+- Used by: All users for an improved, professional experience
+
+**Sprint 3 - AI & Advanced Features:**
 
 ### 9. Computer Vision - Photo Meal Logging
 
@@ -191,21 +204,21 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 **Julian**: "Implemented workout history features (view + filters + edit/delete) and added a daily nutrition totals endpoint."
 
-- `Jira Task 2.4a: Build workout history view`
-  - [SCRUM-15](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-15),
-  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-15-task-2.4a-build-workout-history)
+  - `Jira Task 2.4a: Build workout history view`
+    - [SCRUM-15](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-15),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-15-task-2.4a-build-workout-history)
 
-- `Jira Task 2.4b: Add filtering functionality to workout history`
-  - [SCRUM-27](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-27),
-  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-27-task-2.4b-add-filtering-functio)
+  - `Jira Task 2.4b: Add filtering functionality to workout history`
+    - [SCRUM-27](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-27),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-27-task-2.4b-add-filtering-functio)
 
-- `Jira Task 2.5: Add edit/delete workout functionality`
-  - [SCRUM-16](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-16),
-  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-16-task-2.5-add-edit-delete-workout-functionality)
+  - `Jira Task 2.5: Add edit/delete workout functionality`
+    - [SCRUM-16](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-16),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-16-task-2.5-add-edit-delete-workout-functionality)
 
-- `Jira Task 3.4: Calculate daily totals endpoint (macros, calories)`
-  - [SCRUM-21](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-21),
-  - [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-21-task-3.4-calculate-daily-totals)
+  - `Jira Task 3.4: Calculate daily totals endpoint (macros, calories)`
+    - [SCRUM-21](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-21),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-21-task-3.4-calculate-daily-totals)
 <br />
 
 **Rodrigo**: "Built the user authentication system including registration, login with JWT, the login/register UI, authentication testing, and persistent database implementation."
@@ -236,15 +249,38 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ### Next Steps - Sprint 2
 
-For the upcoming sprint, Team Wookies will focus on transitioning from the "Foundation" phase to "Enhanced Gamification and AI Integration." Our primary goals include:
+**Knowledge:**
 
-* **Computer Vision Implementation (Story 9):** Developing the photo meal logging system to allow users to log diet data via images ([SCRUM-30](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-30)).
-* **XP & Leveling System (Story 5):** Implementing logic for users to gain experience points and progress through fitness levels ([SCRUM-32](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-32)).
-* **Food/Meal Database (Story 8):** Integrating a searchable database to supplement manual entry and CV logging ([SCRUM-29](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-29)).
-* **Achievement System (Story 6):** Building the badge system to reward users for consistency and reaching milestones ([SCRUM-33](https://cs3398-wookies-s26.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-33)).
+- Integrate the free nutrition API and build the food search endpoint
+- Build serving size selector with adjusted macro calculations
+- Add food categories/filters and recent/frequent foods tracking
+
+**Johana:**
+
+- Create the XP database model and build the endpoint to award XP on workout/meal logs
+- Implement level thresholds config and level-up detection logic
+- Build the API endpoint to fetch user's current XP, level, and progress
+
+**Rodrigo:**
+
+- Define and apply a global color scheme, fonts, and CSS variables across all pages
+- Restyle dashboard cards, stat layouts, and navigation
+- Style all forms with validation feedback and fix responsive layout issues
+
+**Pace:**
+
+- Create the workout templates table and seed with initial template data
+- Build API endpoints for browsing, filtering, and customizing templates
+- Build the endpoint to start a workout directly from a template
+
+**Julian:**
+
+- Create badge definitions and badge awards tables with initial badge data
+- Build backend logic to check and award badges on user action triggers
+- Build badge unlock notification logic and the endpoint to fetch earned badges
 
 ## Project Status
 
 **Project is:** in progress
 
-**Current Sprint:** Foundation (Feb 16-27, 2026)
+**Current Sprint:** Enhanced Gamification & Polish (Mar 9-27, 2026)
