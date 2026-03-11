@@ -1,11 +1,24 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); /*Import family font used */
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+:root {
+  /* Typography */
+  --font-main: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --line-height-base: 1.5;
+  --font-weight-base: 400;
+
+    /* Colors that will be used, defining variables*/
+  --color-primary: #4F46E5;
+  --color-secondary: #22C55E;
+  --color-accent: #F59E0B;
+  --color-background: #0F172A;
+  --color-surface: #1E293B;
+  --color-text: #F8FAFC;
+  --color-text-muted: #CBD5E1;
+  --color-border: #334155;
+
+  font-family: var(--font-main);
+  line-height: var(--line-height-base);
+  font-weight: var(--font-weight-base);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
