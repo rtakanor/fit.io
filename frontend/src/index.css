@@ -214,3 +214,29 @@ button:focus-visible {
   margin-top: .4rem;
   /* Small spacing between number and label */
 }
+
+
+/* Main container for sidebar + content */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  /* full screen height */
+}
+
+
+/* Main content area (right side of sidebar where the dashb is) */
+.app-main {
+  flex: 1;
+  /* take remaining width next to sidebar */
+
+  padding: 2rem;
+  /* space around page content */
+
+  overflow-y: auto;
+  /* allows scrolling inside dashboard */
+
+  background:
+    radial-gradient(circle at top, rgba(79,70,229,0.12), transparent 30%),
+    linear-gradient(180deg,#111827 0%, #0F172A 100%);
+  /* nicer and better dashboard background */
+}
