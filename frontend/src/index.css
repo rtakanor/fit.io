@@ -90,3 +90,58 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+
+
+.card {
+  background-color: var(--color-surface);
+  /* Uses the surface color variable so all cards match the theme */
+
+  border: 1px solid var(--color-border);
+  /* Adds a subtle border to separate the card from the background */
+
+  border-radius: 20px;
+  /* Makes corners rounded for a more modern UI */
+
+  padding: 1.5rem;
+  /* Adds internal spacing so content does not stick to the edges */
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  /* Adds depth to make the card feel elevated */
+}
+
+
+.dashboard-panel {
+  background-color: var(--color-surface);
+  /* Same surface color as the other cards for consistency */
+
+  border: 1px solid var(--color-border);
+  /* Keeps all panels visually aligned with the design system */
+
+  border-radius: 24px;
+  /* Slightly larger radius than normal cards */
+
+  padding: 2rem;
+  /* More spacing because this is for larger sections */
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  /* Larger shadow for main dashboard panels */
+}
+
+
+/* Standard section heading style */
+.section-title {
+  font-size: 1.6rem;
+  /* Makes section titles larger and easier to scan */
+
+  font-weight: 700;
+  /* litte bit Stronger emphasis for titles */
+
+  margin-bottom: 1rem;
+  /* Adds space below title before next content */
+}
+
+
+/* Secondary text style */
+.muted-text {
+  color: var(--color-text-muted);
+}
