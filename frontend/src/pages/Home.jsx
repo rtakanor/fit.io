@@ -2,53 +2,36 @@ import StreakCard from '../components/StreakCard';
 
 const Home = ({ status = 'Connecting to Flask...' }) => {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-      <div
-        style={{
-          background: '#fff',
-          borderRadius: '1rem',
-          boxShadow: '0 10px 15px rgba(0,0,0,0.3)',
-          padding: '2rem',
-          maxWidth: '800px',
-          margin: '0 auto',
-          color: '#000',
-        }}
-      >
-        <h1>Welcome to Fit.io</h1>
-        <p style={{ marginTop: '1rem' }}>
+<div
+  style={{
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2rem',
+    padding: '2rem',
+  }}
+  >      
+  <div className="dashboard-panel">
+        <h1 className = "section-title">Welcome to Fit.io</h1>
+        <p className="muted-text"> 
           Backend Status: <strong>{status}</strong>
-        </p>
+          </p>
       </div>
       
       <StreakCard />
-
-      <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center' }}>
-        <div
-          style={{
-            background: '#fff',
-            borderRadius: '1rem',
-            padding: '1.5rem',
-            flex: 1,
-            maxWidth: '400px',
-            textAlign: 'center',
-          }}
-        >
-          <h2>Calories</h2>
-          <p>Coming soon…</p>
-        </div>
-        <div
-          style={{
-            background: '#fff',
-            borderRadius: '1rem',
-            padding: '1.5rem',
-            flex: 1,
-            maxWidth: '400px',
-            textAlign: 'center',
-          }}
-        >
-          <h2>Workouts</h2>
-          <p>Coming soon…</p>
-        </div>
+      <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+        gap: '1.5rem',
+        }}>
+          <div className="card">
+            <h2 className="section-title">Calories</h2>
+            <p className="muted-text">Coming soon…</p>
+            </div>
+        <div className="card">
+          <h2 className="section-title">Workouts</h2>
+          <p className="muted-text">Coming soon…</p>
+          </div>
       </div>
     </div>
   );
