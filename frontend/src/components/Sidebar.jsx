@@ -22,22 +22,11 @@ const Sidebar = ({setIsAuthenticated}) => {
   });
 
   return (
-    <aside
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        width: '16rem',
-        height: '100vh',
-        backgroundColor: '#0a0c12',
-        color: '#fff',
-        padding: '2rem',
-        boxSizing: 'border-box',
-      }}
-    >
-      <div style={{ marginBottom: '2rem', fontSize: '1.5rem', fontWeight: '700' }}>
+    <aside className="sidebar">
+      <div className="sidebar-brand">
         Fit.io
-      </div>
-      <nav style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        </div>
+        <nav className="sidebar-nav">
         <NavLink to="/" style={linkStyle} end>
           <Home size={20} /> Home
         </NavLink>
@@ -54,18 +43,10 @@ const Sidebar = ({setIsAuthenticated}) => {
           <Dumbbell size={20} /> Workouts
         </NavLink>
       </nav>
-      <div style={{ marginTop: 'auto' }}>
+      <div className="sidebar-footer">
         <button
-          onClick= {handleLogout}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            cursor: 'pointer',
-          }}
+        onClick={handleLogout}
+        className="sidebar-logout"
         >
           <LogOut size={20} /> Logout
         </button>
