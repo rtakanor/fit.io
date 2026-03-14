@@ -1,0 +1,50 @@
+import { useState, useEffect } from 'react'
+import axios from 'axios';
+
+const API_BASE = 'http://localhost:5000';
+
+export function useMeals() {
+  const [meals, setMeals] = useState([]);
+
+  const fetchMeals = () => {
+    const token = localStorage.getItem('authToken');
+    axios.get(`${API_BASE}/api/meals/`, {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+    .then(res => setMeals(res.data.meals))
+    .catch(err => console.error('Failed to fetch meals:'))
+  };
+
+  useEffect(() => {
+    fetchMeals();
+  }, []);
+
+  const addMeal = (mealData) => {
+    const token = localStorage.getItem('authToken');
+    axios.post(`${API_BASE}/api/meals/`, mealData, {
+      headers: { Authorization: `Bearer ${token}` } 
+    })
+    .then(() => fetchMeals())
+    .catch(err => console.error('Failed to add meal:', err));
+  };
+  
+  const deleteMeal = (mealId) => {
+    const token = localStorage.getItem('authToken');
+    axios.delete(`${API_BASE}/api/meals/${mealId}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+    .then(() => fetchMeals())
+    .catch(err => console.error('Failed to delete meal:', err));
+  };
+
+  const updateMeal = (mealId, updatedData) => {
+    const token = localStorage.getItem('authToken');
+    axios.put(`${API_BASE}/api/meals/${mealId}`, updatedData, {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+    .then(() => fetchMeals())
+    .catch(err => console.error('Failed to update meal:', err));
+  };
+
+  return { meals, addMeal, deleteMeal, updateMeal };
+}
