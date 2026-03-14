@@ -118,7 +118,7 @@ function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
                                             <input type="number" value={editData.protein} onChange={(e) => setEditData({ ...editData, protein: e.target.value })} />
                                             <input type="number" value={editData.carbs} onChange={(e) => setEditData({ ...editData, carbs: e.target.value })} />
                                             <input type="number" value={editData.fats} onChange={(e) => setEditData({ ...editData, fats: e.target.value })} />
-                                            <button onClick={() => { onUpdateMeal(index, editData); setEditIndex(null)}}>Save</button>
+                                            <button onClick={() => { onUpdateMeal(meal.id, editData); setEditIndex(null)}}>Save</button>
                                             <button onClick={() => setEditIndex(null)}>Cancel</button>
                                         </div>
                                     ) : (
@@ -126,11 +126,11 @@ function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
                                             <div className="meal-info">
                                                 <strong>{meal.food_name}</strong>
                                                 <span className="meal-macros">{meal.calories} cal | P: {meal.protein}g | C: {meal.carbs}g | F: {meal.fats}g</span>
-                                                <span className="meal-time">{meal.timestamp}</span>
+                                                <span className="meal-time">{meal.date}</span>
                                             </div>
                                             <div className="meal-actions">
                                                 <button onClick={() => { setEditIndex(index); setEditData({ ...meal }) }}>Edit</button>
-                                                <button onClick={() => onDeleteMeal(index)}>Delete</button>
+                                                <button onClick={() => onDeleteMeal(meal.id)}>Delete</button>
                                             </div>
                                         </div>
                                     )}
