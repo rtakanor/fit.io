@@ -440,3 +440,15 @@
   color: var(--fitio-text-muted);
   margin: 6px 0 0 0;
 }
+
+.xp-earned {
+  background: var(--fitio-accent-soft);
+  border: 1px solid var(--fitio-accent);
+  border-radius: var(--fitio-radius-sm);
+  color: var(--fitio-accent-hover);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  text-align: center;
+}
