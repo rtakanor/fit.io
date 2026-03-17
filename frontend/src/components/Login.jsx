@@ -133,23 +133,32 @@ const handleLogin = async (e) => {
         <div className="form-group">
           <label className="form-label">Email</label>
           <input
-            className="form-input"
+            className={getInputClass("email")}  // decide if red or green
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => handleBlur("email")} // marks it as touched at this point 
             placeholder="Enter your email"
           />
+          {/*error message*/}
+          {touched.email && errors.email && (
+            <span className="error-text">{errors.email}</span>
+            )}
         </div>
 
         <div className="form-group">
           <label className="form-label">Password</label>
           <input
-          className="form-input"
+          className={getInputClass("password")}
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          onBlur={() => handleBlur("password")}
           placeholder="Enter your password"
           />
+          {touched.password && errors.password && (
+            <span className="error-text">{errors.password}</span>
+            )}
         </div>
 
         <button 
