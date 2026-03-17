@@ -4,6 +4,7 @@ from models import db
 class WorkoutTemplate(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.String(255))
     goal = db.Column(db.String(50), nullable=False) # strength, fat loss, endurance, ect
     difficulty = db.Column(db.String(50), nullable=False) # beginner, intermediate, advance
     duration = db.Column(db.Integer, nullable=False) # duration in minutes
@@ -14,6 +15,7 @@ class WorkoutTemplate(db.Model):
 class TemplateExercise(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.String(255))
     sets = db.Column(db.Integer, nullable=False)
     reps = db.Column(db.Integer, nullable=False)
 
