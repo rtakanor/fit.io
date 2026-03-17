@@ -13,11 +13,59 @@ export default function Login({setIsAuthenticated }) {
   const [loading, setLoading] = useState(false);   
   const navigate = useNavigate();
 
+  // Stores number of validation errors from each input 
+   const [errors, setErrors] = useState({});
+//Tracks if the user touched email or password already
+  const [touched, setTouched] = useState({});
+
+
+
+
+
+// Validates the current form values and returns an object of errors
+const validateForm = () => {
+  const newErrors = {};
+
+  if (!email.trim()) {
+    newErrors.email = "Email is required";
+  }
+
+  if (!password.trim()) {
+    newErrors.password = "Password is required";
+  }
+
+  return newErrors;
+};
+
+
+
+// Marks a field as touched if the user leaves the input
+const handleBlur = (fieldName) => {
+  setTouched((prev) => ({
+    ...prev,
+    [fieldName]: true,
+  }));
+};
+
+  const getInputClass = (fieldName) => {
+    if (!touched[fieldName]) return "form-input";
+    if (errors[fieldName]) return "form-input input-error";
+    return "form-input input-success";
+  };
+
 const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (!email || !password) {
-      setMessage("Email and Password are required");
+    setTouched({
+      email: true,
+      password: true,
+    });
+
+    const newErrors = validateForm();
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
+      setMessage("Please fix the highlighted fields");
       setMessageType("error");
       return;
     }
