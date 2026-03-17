@@ -67,93 +67,47 @@ const handleLogin = async (e) => {
 >
   FIT.IO
 </div>
-    <div
-      style={{
-        width: "420px",
-        background: "#0a0c12",
-        border: "1px solid #2a2f3a",
-        borderRadius: "16px",
-        padding: "28px",
-        boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
-      }}
-    >
+    <div className="form-card">
 
-      <h2 style={{ fontSize: "28px", fontWeight: 800, margin: 0 }}>
-        Login
-      </h2>
-      <p style={{ opacity: 0.85, marginTop: "6px" }}>
-        Welcome back!👋
+      <h2 className="form-title">Login</h2>
+      <p className="form-subtitle">
+        Welcome back! 👋
       </p>
 
       {/* Message if success or error*/}
       {message && (
-        <div
-          style={{
-            padding: "10px",
-            marginBottom: "14px",
-            color: messageType === "error" ? "red" : "lightgreen",
-            border: `1px solid ${messageType === "error" ? "red" : "lightgreen"}`,
-            borderRadius: "10px",
-          }}
-        >
+        <div className={`form-message ${messageType === "error" ? "error" : "success"}`}>
           {message}
         </div>
       )}
 
       <form onSubmit={handleLogin}>
-        <div style={{ marginBottom: "16px" }}>
-          <label>Email: </label>
+        <div className="form-group">
+          <label className="form-label">Email</label>
           <input
-            style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "6px",
-              borderRadius: "10px",
-              border: "1px solid #2a2f3a",
-              background: "#111521",
-              color: "white",
-              outline: "none",
-            }}
+            className="form-input"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
           />
         </div>
 
-        <div style={{ marginBottom: "6px" }}>
-          <label>Password: </label>
+        <div className="form-group">
+          <label className="form-label">Password</label>
           <input
-          style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "6px",
-              borderRadius: "10px",
-              border: "1px solid #2a2f3a",
-              background: "#111521",
-              color: "white",
-              outline: "none",
-
-          }}
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+          className="form-input"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter your password"
           />
         </div>
 
         <button 
         type="submit"
         disabled={loading}
-        style={{
-            width: "100%",
-            marginTop: "14px",
-            padding: "12px",
-            borderRadius: "12px",
-            border: "none",
-            background: "white",
-            color: "#0a0c12",
-            fontWeight: 800,
-            cursor: "pointer",
-        }}
+        className="form-button"
         >
           {loading ? "Initializing..." : "Login"}   {/* if they dont have an account then link it to register  */}
         </button>
@@ -164,7 +118,7 @@ const handleLogin = async (e) => {
           to="/register"
           style={{ color: "#7dd3fc", fontWeight: 700 }}
         >
-          Registrate
+          Register
         </Link>
       </p>
     </div>
