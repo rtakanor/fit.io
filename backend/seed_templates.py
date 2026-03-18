@@ -220,7 +220,7 @@ def seed_data():
                 for e in t["exercises"]
             ]
 
-            db.session.add{template}
+            db.session.add(template)
 
         db.session.commit()
         print("Workout templates seeded successfully!")
