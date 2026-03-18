@@ -103,5 +103,36 @@ def seed_data():
                         "reps" : 12
                     }
                 ]
+            },
+
+            # Full Body Beginner
+            {
+                # Workout
+                "name": "Full Body",
+                "description" : "A simple full-body workout designed for beginners to build foundational strength.",
+                "goal" : "general fitness",
+                "difficulty" : "beginner",
+                "duration" : 30,
+                # Exercise
+                "exercises" : [
+                    {
+                        "name" : "Push-ups",
+                        "description" : "Lower your chest toward the ground while keeping your body straight, then push back up.",
+                        "sets" : 2,
+                        "reps" : 10
+                    },
+                    {
+                        "name" : "Bodyweight Squats",
+                        "description" : "Lower your hips down and back, then stand up while keeping your chest upright.",
+                        "sets" : 2,
+                        "reps" : 12
+                    },
+                    {
+                        "name" : "Plank",
+                        "description" : "Hold your body in a straight line supported by your forearms and toes, engaging your core.",
+                        "sets" : 2,
+                        "reps" : 30
+                    }
+                ]
             }
         ]
