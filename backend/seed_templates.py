@@ -165,5 +165,36 @@ def seed_data():
                         "reps" : 20
                     }
                 ]
-            }
+            },
+
+            # Core Workout
+            {
+                # Workout
+                "name": "Core and Abs Focus",
+                "description" : "Targets abdominal muscles and core stability for improved balance and strength",
+                "goal" : "core-strength",
+                "difficulty" : "beginner",
+                "duration" : 20,
+                # Exercise
+                "exercises" : [
+                    {
+                        "name" : "Sit-ups",
+                        "description" : "Lie on your back and lift your upper body towards your knees, then lower back down.",
+                        "sets" : 3,
+                        "reps" : 15
+                    },
+                    {
+                        "name" : "Leg Raises",
+                        "description" : "Lie flat and raise your legs upward while keeping them straight, then lower slowly.",
+                        "sets" : 3,
+                        "reps" : 12
+                    },
+                    {
+                        "name" : "Russian Twists",
+                        "description" : "Sit with your feet slightly elevated and rotate your torso side to side.",
+                        "sets" : 3,
+                        "reps" : 20
+                    }
+                ]
+            },
         ]
