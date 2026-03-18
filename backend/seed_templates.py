@@ -134,5 +134,36 @@ def seed_data():
                         "reps" : 30
                     }
                 ]
+            },
+
+            # HIIT Fat Loss
+            {
+                # Workout
+                "name": "HIIT Fat Burn",
+                "description" : "A high-intensity interval workout designed to burn calories and improve cardiovascular fitness.",
+                "goal" : "fat loss",
+                "difficulty" : "intermediate",
+                "duration" : 25,
+                # Exercise
+                "exercises" : [
+                    {
+                        "name" : "Burpees",
+                        "description" : "Drop into a squat, kick your feet back into a plank, return to squat, then jump upward.",
+                        "sets" : 4,
+                        "reps" : 10
+                    },
+                    {
+                        "name" : "Jump Squats",
+                        "description" : "Perform a squat and explode upward into a jump, then land softly and repeat.",
+                        "sets" : 4,
+                        "reps" : 12
+                    },
+                    {
+                        "name" : "Moutain Climbers",
+                        "description" : "In a plank position, alternate driving your knees toward your chest quickly.",
+                        "sets" : 4,
+                        "reps" : 20
+                    }
+                ]
             }
         ]
