@@ -84,3 +84,48 @@ def start_workout_from_template(current_user_email):
 
     if not template_id:
         return jsonify({"error:": "template_id is required"}), 400
+    
+    # Find user
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+    
+    # Find template
+    template = WorkoutTemplate.query.get(template_id)
+    if not template:
+        return jsonify({"error": "Template not found"}), 404
+    
+    # Create a workout
+    new_workout = Workout(
+        user_id=user.id,
+        notes=f"Started from template: {template.name}"
+    )
+
+    db.session.add(new_workout)
+    db.session.flush() # get workout.id
+
+    # Copy exercises
+    for te in template.exercises:
+        new_exercise = Exercise(
+            name=te.name,
+            tages=template.goal,
+            workout_id=new_workout.id
+        )
+
+        db.session.add(new_exercise)
+        db.session.flush() # Get exercise.id
+
+        for _ in range(te.sets):
+            new_set = Set(
+                reps=te.reps,
+                weight=0,
+                exercise_id=new_exercise.id
+            )
+            db.session.add(new_set)
+    
+    db.session.commit
+
+    return jsonify({
+        "message": "Workout started from template",
+        "workout_id": new_workout.id
+    }), 201
