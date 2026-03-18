@@ -1,5 +1,6 @@
-from models import db, WorkoutTemplate, TemplateExercise
+from models import db
 from app import app
+from models.template import WorkoutTemplate, TemplateExercise
 
 def seed_data():
     with app.app_context():
@@ -10,7 +11,7 @@ def seed_data():
             print("Templates already seeded. Skipping...")
             return
         
-        template_date = [
+        templates_data = [
             
             # Push Day
             {
@@ -198,3 +199,31 @@ def seed_data():
                 ]
             },
         ]
+
+        # Insert into DB
+        for t in templates_data:
+            template = WorkoutTemplate(
+                name=t["name"],
+                description=t["description"],
+                goal=t["goal"],
+                difficulty=t["difficulty"],
+                duration=t["duration"],
+            )
+
+            template.exercises = [
+                TemplateExercise(
+                    name=e["name"],
+                    description=e["description"],
+                    sets=e["sets"],
+                    reps=e["reps"]
+                )
+                for e in t["exercises"]
+            ]
+
+            db.session.add{template}
+
+        db.session.commit()
+        print("Workout templates seeded successfully!")
+
+if __name__ == "__main__":
+    seed_data()
