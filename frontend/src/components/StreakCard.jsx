@@ -21,25 +21,25 @@ const StreakCard = () => {
         });
     }, []);
 
-    if (loading) return <p style={{ color: 'var(--fitio-text-muted)' }}>Loading streak...</p>;
+    if (loading) return <p style={{ color: 'var(--color-text-muted)' }}>Loading streak...</p>;
     if (error) return <p style={{ color: '#f87171' }}>{error}</p>;
 
     return (
-        <div className="streak-card">
-            <h2>Your Stats</h2>
-            <div className="streak-stats">
-                <div className="streak-stat">
-                    <p className="streak-stat-value">{streakData.current_streak}</p>
-                    <p className="streak-stat-label">Current Streak</p>
-                </div>
-                <div className="streak-stat">
-                    <p className="streak-stat-value">{streakData.longest_streak}</p>
-                    <p className="streak-stat-label">Longest Streak</p>
-                </div>
-                <div className="streak-stat">
-                    <p className="streak-stat-value">{streakData.total_points}</p>
-                    <p className="streak-stat-label">Total Points</p>
-                </div>
+        <div className="dashboard-panel">
+            <h2 className="section-title">Your Stats</h2>
+            <div className="stat-grid">
+                <div className="stat-card">
+                    <p className="stat-number">{streakData.current_streak}</p>
+                    <p className="stat-label">Current Streak</p>
+                    </div>
+                <div className="stat-card">
+                    <p className="stat-number">{streakData.longest_streak}</p>
+                    <p className="stat-label">Longest Streak</p>
+                    </div>
+                <div className="stat-card">
+                    <p className="stat-number">{streakData.total_points}</p>
+                    <p className="stat-label">Total Points</p>
+                    </div>
             </div>
         </div>
     );

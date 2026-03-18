@@ -15,6 +15,7 @@ from routes import auth, workouts
 from routes.workouts import workouts_bp
 from routes.sets import sets_bp
 from routes.exercises import exercises_bp
+from routes.nutrition import nutrition_bp
 from functools import wraps
 
 app = Flask(__name__)
@@ -50,6 +51,7 @@ with app.app_context():
     db.create_all()
 
 app.register_blueprint(meals_bp)
+app.register_blueprint(nutrition_bp)
 
 @app.route('/api/status', methods=['GET'])
 def get_status():
