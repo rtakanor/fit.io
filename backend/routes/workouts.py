@@ -1,5 +1,9 @@
 from flask import Blueprint, request, jsonify
 from models import db, Workout, User
+from models.template import WorkoutTemplate
+from models.exercise import Exercise
+from models.set import Set
+from datetime import datetime
 from routes.auth import token_required
 
 workouts_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/workouts")
@@ -71,3 +75,12 @@ def create_workouts(current_user_email):
             "notes": new_workout.notes
         }
     }), 201
+
+@workouts_bp.route("/start-from-template", methods=["POST"])
+@token_required
+def start_workout_from_template(current_user_email):
+    data = request.get_json() or {}
+    template_id = data.get("tempplate_id")
+
+    if not template_id:
+        return jsonify({"error:": "template_id is required"}), 400
