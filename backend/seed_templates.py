@@ -41,5 +41,36 @@ def seed_data():
                         "reps" : 12
                     }
                 ]
+            },
+
+            # Pull Day
+            {
+                # Workout
+                "name": "Pull Day (Back, Biceps)",
+                "description" : "Targets pulling muscles like the back and biceps to improve posture and upper body strength.",
+                "goal" : "strength",
+                "difficulty" : "intermediate",
+                "duration" : 45,
+                # Exercise
+                "exercises" : [
+                    {
+                        "name" : "Pull-ups",
+                        "description" : "Hang from a bar and pull your body upward until your chin is above the bar, then lower slowly.",
+                        "sets" : 3,
+                        "reps" : 8
+                    },
+                    {
+                        "name" : "Barbell Rows",
+                        "description" : "Bend at the hips, pull the barbell toward your torso, squeezing your back muscles, then lower it.",
+                        "sets" : 3,
+                        "reps" : 10
+                    },
+                    {
+                        "name" : "Bicep Curls",
+                        "description" : "Curl dumbbells or a barbell upward toward your shoulders while keeping elbows stationary.",
+                        "sets" : 3,
+                        "reps" : 12
+                    }
+                ]
             }
         ]
