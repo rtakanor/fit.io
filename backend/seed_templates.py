@@ -72,5 +72,36 @@ def seed_data():
                         "reps" : 12
                     }
                 ]
+            },
+
+            # Leg Day
+            {
+                # Workout
+                "name": "Leg Day (Lower Body)",
+                "description" : "Builds strength and stability in the lower body including quads, hamstrings, and glutes.",
+                "goal" : "strength",
+                "difficulty" : "intermediate",
+                "duration" : 50,
+                # Exercise
+                "exercises" : [
+                    {
+                        "name" : "Squats",
+                        "description" : "Lower your hips back and down while keeping your chest up, then stand back up to starting position",
+                        "sets" : 3,
+                        "reps" : 8
+                    },
+                    {
+                        "name" : "Lunges",
+                        "description" : "Step forward and lower your body until both knees are bent, then push back to standing.",
+                        "sets" : 3,
+                        "reps" : 10
+                    },
+                    {
+                        "name" : "Leg Press",
+                        "description" : "Push weight away using your legs on a leg press machine, then slowly return to starting position.",
+                        "sets" : 3,
+                        "reps" : 12
+                    }
+                ]
             }
         ]
