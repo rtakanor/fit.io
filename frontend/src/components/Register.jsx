@@ -75,149 +75,70 @@ export default function Register() {
       >
         FIT.IO
         </div>
-    <div
-    style={{
-      width: "420px",
-      background: "#0a0c12",
-      border: "1px solid #2a2f3a",
-      borderRadius: "16px",
-      padding: "32px",
-      boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
-    }}
-    
-    >
-      <h2 style={{ fontSize: "28px", fontWeight: 800, margin: 0 }}>
-        Create Account
-        </h2>
+      <div className="form-card"> {/*Uses visuals created in app.css instead of a style manually made before so they all share same  */}
+      <h2 className="form-title">Create Account</h2>
 
-      <p style={{ opacity: 0.75, marginTop: "6px", fontSize: "14px" }}>
+      <p className="form-subtitle">
         Create your account to access the dashboard ✨
       </p>
 
-      {/* Show message only if it exists */}
+      {/* replaced for now used form in app.css*/}
       {message && (
-        <div
-          style={{
-            marginTop: "16px",
-            padding: "10px 12px",
-            borderRadius: "10px",
-            border: `1px solid ${
-              messageType === "error" ? "red" : "lightgreen"
-            }`,
-            color: messageType === "error" ? "red" : "lightgreen",
-            fontSize: "14px",
-          }}
-        >
+        <div className={`form-message ${messageType === "error" ? "error" : "success"}`}>
           {message}
         </div>
       )}
 
       <form onSubmit={handleRegister}>
-        <div style={{ marginBottom: "14px" }}>
-          <label style={{ fontSize: "13px", opacity: 0.8 }}>
-            Username
-          </label>          
+        <div className="form-group">
+          <label className="form-label">Username</label>        
           <input
-            style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "6px",
-              borderRadius: "10px",
-              border: "1px solid #2a2f3a",
-              background: "#111521",
-              color: "white",
-              outline: "none",
-            }}
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Ex: yourusername"
+          className="form-input"
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Ex: yourusername"
+        />
+      </div>
+      
+      <div className="form-group">
+          <label className="form-label">Email</label>
+          <input
+          className="form-input"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Ex: yourusername@example.com"
           />
         </div>
 
-        <div style={{ marginBottom: "14px" }}>
-          <label style={{ fontSize: "13px", opacity: 0.8 }}>
-            Email
-          </label>
+        <div className="form-group">
+          <label className="form-label">Password</label>
           <input
-            style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "6px",
-              borderRadius: "10px",
-              border: "1px solid #2a2f3a",
-              background: "#111521",
-              color: "white",
-              outline: "none",
-            }}
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Ex: yourusername@example.com"
-          />
+          className="form-input"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter your password"
+        />
         </div>
 
-        <div style={{ marginBottom: "14px" }}>
-          <label style={{ fontSize: "13px", opacity: 0.8 }}>
-            Password
-          </label>          
+        <div className="form-group">
+          <label className="form-label">Confirm Password</label>
           <input
-            style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "6px",
-              borderRadius: "10px",
-              border: "1px solid #2a2f3a",
-              background: "#111521",
-              color: "white",
-              outline: "none",
-            }}
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
+          className="form-input"
+          type="password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          placeholder="Repeat your password"
           />
         </div>
-
-        <div style={{ marginBottom: "10px" }}>
-          <label style={{ fontSize: "13px", opacity: 0.8 }}>
-            Confirm Password
-          </label>          
-          <input
-          style={{
-            width: "100%",
-            padding: "12px",
-            marginTop: "6px",
-            borderRadius: "10px",
-            border: "1px solid #2a2f3a",
-            background: "#111521",
-            color: "white",
-            outline: "none",
-          }}
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Repeat your password"
-          />
-        </div>
-
-        <button type="submit" 
-        disabled={loading}
-          style={{
-            width: "100%",
-            marginTop: "14px",
-            padding: "12px",
-            borderRadius: "12px",
-            border: "none",
-            background: "white",
-            color: "#0a0c12",
-            fontWeight: 800,
-            cursor: "pointer",
-          }}
-        >
+        
+        <button type="submit" disabled={loading} className="form-button">
           {loading ? "Registering..." : "Register"}
-          </button>
+        </button>
       </form>
+      
       <p style={{ marginTop: "16px", fontSize: "14px", opacity: 0.85 }}>
         Already have an account?{" "}
         <Link to="/login" style={{ color: "#7dd3fc", fontWeight: 700 }}>
