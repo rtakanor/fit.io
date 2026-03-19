@@ -10,6 +10,12 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
+  // Stores validation errors for each field same as done before por login
+  const [errors, setErrors] = useState({});
+
+// Tracks whether the user already interacted with each field same as done before with login
+  const [touched, setTouched] = useState({});
+
   // to show success or error messages
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState(""); // "success" o "error"
@@ -17,18 +23,61 @@ export default function Register() {
   //shows loading while waiting for registration 
   const [loading, setLoading] = useState(false);
 
-  const handleRegister = async (e) => {
-    e.preventDefault(); // Previene que la página se recargue
-
-    if (!username || !email || !password || !confirmPassword) {
-      setMessage("All fields are required");
-      setMessageType("error");
-      return;
+// Validates all register fields and returns an object with errors when they are found, so it checks all possible errors
+  const validateForm = () => {
+    const newErrors = {};
+    if (!username.trim()) {
+      newErrors.username = "Username is required";
     }
 
-    //verify if the passwords coincide 
-    if (password !== confirmPassword) {
-      setMessage("Passwords do not coincide");
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    }
+
+    if (!password.trim()) {
+      newErrors.password = "Password is required";
+    }
+
+    if (!confirmPassword.trim()) {
+      newErrors.confirmPassword = "Please confirm your password";
+    } else if (password !== confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match";
+    }
+
+    return newErrors;
+  };
+
+// Marks a field as touched when the user leaves the input
+  const handleBlur = (fieldName) => {
+    setTouched((prev) => ({
+      ...prev,
+      [fieldName]: true,
+    }));
+  };
+
+  // Returns the correct CSS class based on the field state that should be used in app.css
+  const getInputClass = (fieldName) => {
+    if (!touched[fieldName]) return "form-input";
+    if (errors[fieldName]) return "form-input input-error";
+    return "form-input input-success";
+  };
+
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    // Mark all fields as touched when submit is attempted
+    setTouched({
+      username: true,
+      email: true,
+      password: true,
+      confirmPassword: true,
+    });
+
+    // Run validation before sending request
+    const newErrors = validateForm();
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      setMessage("Please fix the highlighted fields");
       setMessageType("error");
       return;
     }
@@ -61,6 +110,8 @@ export default function Register() {
     }
   };
 
+
+  //-------------------------------------------------------------------------------------------------------------------------------
   return (
   <div style={{ color: "white" }}>
     <div
@@ -138,7 +189,7 @@ export default function Register() {
           {loading ? "Registering..." : "Register"}
         </button>
       </form>
-      
+
       <p style={{ marginTop: "16px", fontSize: "14px", opacity: 0.85 }}>
         Already have an account?{" "}
         <Link to="/login" style={{ color: "#7dd3fc", fontWeight: 700 }}>
