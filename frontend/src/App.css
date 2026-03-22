@@ -619,3 +619,20 @@
   margin-top: 0.75rem;
   text-align: center;
 }
+
+/* SCRUM-55 */
+.xp-bar-container {
+  width: 100%;
+  background-color: var(--color-surface-alt, #2a2a2a);
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background-color: var(--fitio-teal, #2dd4bf);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
