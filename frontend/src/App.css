@@ -619,3 +619,217 @@
   margin-top: 0.75rem;
   text-align: center;
 }
+
+.food-search-panel {
+  background: var(--fitio-surface);
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius);
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.food-search-panel h2 {
+  margin: 0 0 16px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--fitio-text);
+}
+
+.food-search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.food-search-bar label {
+  font-size: 0.9rem;
+  color: var(--fitio-text-muted);
+}
+
+.food-search-bar input {
+  width: 100%;
+  padding: 10px 12px;
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius-sm);
+  background: var(--fitio-card);
+  color: var(--fitio-text);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.food-search-bar input:focus {
+  outline: none;
+  border: var(--fitio-border-focus);
+}
+
+.food-search-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fitio-text-muted);
+}
+
+.food-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.food-filter-btn {
+  padding: 8px 12px;
+  border: var(--fitio-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fitio-text-muted);
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.food-filter-btn:hover {
+  border-color: var(--fitio-border-accent);
+  color: var(--fitio-text);
+}
+
+.food-filter-btn.selected {
+  background: var(--fitio-accent-soft);
+  border-color: var(--fitio-border-accent);
+  color: var(--fitio-accent-hover);
+}
+
+.food-search-message {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: var(--fitio-radius-sm);
+  border: var(--fitio-border);
+  font-size: 0.9rem;
+}
+
+.food-search-message p {
+  margin: 0;
+}
+
+.food-search-message.error {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.1);
+  color: #fca5a5;
+}
+
+.food-search-message.empty {
+  color: var(--fitio-text-muted);
+}
+
+.food-search-message.loading {
+  border-color: rgba(13, 148, 136, 0.4);
+  background: rgba(13, 148, 136, 0.12);
+  color: #99f6e4;
+}
+
+.food-manual-btn {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--fitio-radius-sm);
+  border: var(--fitio-border-accent);
+  background: var(--fitio-accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.food-results-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.food-result-item {
+  background: var(--fitio-card);
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius-sm);
+  padding: 12px;
+}
+
+.food-result-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.food-result-title-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.food-result-name {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--fitio-text);
+}
+
+.food-result-brand {
+  font-size: 0.78rem;
+  color: var(--fitio-text-muted);
+  margin-top: 3px;
+}
+
+.food-result-chip {
+  border: var(--fitio-border-accent);
+  background: var(--fitio-accent-soft);
+  border-radius: 999px;
+  color: var(--fitio-accent-hover);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.food-result-ingredients {
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(13, 148, 136, 0.08);
+  border-radius: var(--fitio-radius-sm);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.55;
+  max-width: 920px;
+}
+
+.food-ingredients-label {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.food-ingredients-text {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.food-result-macros {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--fitio-text-muted);
+}
+
+.food-add-btn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: var(--fitio-radius-sm);
+  border: var(--fitio-border-accent);
+  background: var(--fitio-accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.food-add-btn:hover {
+  background: var(--fitio-accent-hover);
+  border-color: var(--fitio-border-focus);
+}
