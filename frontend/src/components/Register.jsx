@@ -141,20 +141,20 @@ export default function Register() {
       )}
 
       <form onSubmit={handleRegister}>
-      <div className="form-group">
-        <label className="form-label">Username</label>
-        <input
-        className={getInputClass("username")}
-        type="text"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        onBlur={() => handleBlur("username")}
-        placeholder="Ex: yourusername"
-        />
-        {touched.username && errors.username && (
-          <span className="error-text">{errors.username}</span>
-          )}
-      </div>
+        <div className="form-group">
+          <label className="form-label">Username</label>
+          <input
+          className={getInputClass("username")}
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          onBlur={() => handleBlur("username")}
+          placeholder="Ex: yourusername"
+          />
+          {touched.username && errors.username && (
+            <span className="error-text">{errors.username}</span>
+            )}
+        </div>
       
       <div className="form-group">
         <label className="form-label">Email</label>
@@ -165,36 +165,45 @@ export default function Register() {
         onChange={(e) => setEmail(e.target.value)}
         onBlur={() => handleBlur("email")}
         placeholder="Ex: yourusername@example.com"
-  />
-
-  {touched.email && errors.email && (
-    <span className="error-text">{errors.email}</span>
-  )}
-  
-  </div>
+        />
+        {touched.email && errors.email && (
+          <span className="error-text">{errors.email}</span>
+          )}
+      </div>
 
         <div className="form-group">
           <label className="form-label">Password</label>
           <input
-          className="form-input"
+          className={getInputClass("password")}
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          onBlur={() => handleBlur("password")}
           placeholder="Enter your password"
-        />
+          />
+          
+        {touched.password && errors.password && (
+          <span className="error-text">{errors.password}</span>
+          )}
         </div>
 
         <div className="form-group">
           <label className="form-label">Confirm Password</label>
           <input
-          className="form-input"
+          className={getInputClass("confirmPassword")}
           type="password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
+          onBlur={() => handleBlur("confirmPassword")}
           placeholder="Repeat your password"
           />
+          
+          {touched.confirmPassword && errors.confirmPassword && (
+            <span className="error-text">{errors.confirmPassword}</span>
+            )}
         </div>
         
+
         <button type="submit" disabled={loading} className="form-button">
           {loading ? "Registering..." : "Register"}
         </button>
