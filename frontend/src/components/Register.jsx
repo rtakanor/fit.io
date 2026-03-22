@@ -141,15 +141,19 @@ export default function Register() {
       )}
 
       <form onSubmit={handleRegister}>
-        <div className="form-group">
-          <label className="form-label">Username</label>        
-          <input
-          className="form-input"
-          type="text"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          placeholder="Ex: yourusername"
+      <div className="form-group">
+        <label className="form-label">Username</label>
+        <input
+        className={getInputClass("username")}
+        type="text"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        onBlur={() => handleBlur("username")}
+        placeholder="Ex: yourusername"
         />
+        {touched.username && errors.username && (
+          <span className="error-text">{errors.username}</span>
+          )}
       </div>
       
       <div className="form-group">
