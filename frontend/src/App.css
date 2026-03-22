@@ -441,6 +441,173 @@
   margin: 6px 0 0 0;
 }
 
+
+/* Shared form card used by auth screens like Login/Register */
+.form-card {
+  width: 100%;
+  max-width: 420px;
+  background: #0a0c12;
+  border: 1px solid #2a2f3a;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Shared title for forms */
+.form-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+  color: white;
+}
+
+/* Shared subtitle/description under title */
+.form-subtitle {
+  opacity: 0.85;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  color: white;
+}
+
+/* Wrapper for a label + input + message */
+.form-group {
+  margin-bottom: 16px;
+}
+
+/* Shared label style */
+.form-label {
+  display: block;
+  font-size: 13px;
+  opacity: 0.85;
+  color: white;
+  margin-bottom: 6px;
+}
+
+/* Shared input style */
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #2a2f3a;
+  background: #111521;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Shared textarea style */
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Focus state for inputs and textareas */
+.form-input:focus,
+.form-textarea:focus {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.15);
+}
+
+/* Error state - red border */
+.input-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* Success state - green border */
+.input-success {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+/* Error text shown below invalid fields */
+.error-text {
+  display: block;
+  color: #f87171;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Success/helper text if needed later */
+.success-text {
+  display: block;
+  color: #4ade80;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Global message box above a form */
+.form-message {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Error version of top message */
+.form-message.error {
+  color: #f87171;
+  border: 1px solid #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* Success version of top message */
+.form-message.success {
+  color: #4ade80;
+  border: 1px solid #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+/* Shared submit button */
+.form-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: white;
+  color: #0a0c12;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Subtle hover lift */
+.form-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Disabled state while form is submitting */
+.form-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Shared panel for dashboard forms like meal/workout */
+.form-panel {
+  max-width: 520px;
+  background: var(--fitio-surface);
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius);
+  padding: 24px;
+}
+
+/* Shared section title for forms inside dashboard pages */
+.form-section-title {
+  margin: 0 0 18px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--fitio-text);
+}
+
+/* Shared 2-column row for paired fields like reps/weight */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
 .xp-earned {
   background: var(--fitio-accent-soft);
   border: 1px solid var(--fitio-accent);
