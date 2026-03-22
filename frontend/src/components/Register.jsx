@@ -153,15 +153,21 @@ export default function Register() {
       </div>
       
       <div className="form-group">
-          <label className="form-label">Email</label>
-          <input
-          className="form-input"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Ex: yourusername@example.com"
-          />
-        </div>
+        <label className="form-label">Email</label>
+        <input
+        className={getInputClass("email")}
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        onBlur={() => handleBlur("email")}
+        placeholder="Ex: yourusername@example.com"
+  />
+
+  {touched.email && errors.email && (
+    <span className="error-text">{errors.email}</span>
+  )}
+  
+  </div>
 
         <div className="form-group">
           <label className="form-label">Password</label>
