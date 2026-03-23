@@ -16,8 +16,8 @@ def seed_data():
             # Push Day
             {
                 # Workout
-                "name": "Push Day (Chest, Shoulders, Tricepts)",
-                "description" : "A strength-focused workout targeting pushing muscles including chest, shoulders, and tricepts.",
+                "name": "Push Day (Chest, Shoulders, Triceps)",
+                "description" : "A strength-focused workout targeting pushing muscles including chest, shoulders, and triceps.",
                 "goal" : "strength",
                 "difficulty" : "intermediate",
                 "duration" : 45,
@@ -132,7 +132,7 @@ def seed_data():
                         "name" : "Plank",
                         "description" : "Hold your body in a straight line supported by your forearms and toes, engaging your core.",
                         "sets" : 2,
-                        "reps" : 30
+                        "reps" : 30 # seconds
                     }
                 ]
             },
@@ -160,7 +160,7 @@ def seed_data():
                         "reps" : 12
                     },
                     {
-                        "name" : "Moutain Climbers",
+                        "name" : "Mountain Climbers",
                         "description" : "In a plank position, alternate driving your knees toward your chest quickly.",
                         "sets" : 4,
                         "reps" : 20
