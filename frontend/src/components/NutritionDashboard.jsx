@@ -8,7 +8,7 @@ const DAILY_GOALS = {
 }
 
 function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
-    const todayStr = new Date().toISOString().slice(0, 10)
+    const todayStr = new Date().toLocaleDateString('en-CA')
     const [selectedDate, setSelectedDate] = useState(todayStr)
 
     const [editIndex, setEditIndex] = useState(null)
