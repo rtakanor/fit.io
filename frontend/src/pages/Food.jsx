@@ -1,9 +1,11 @@
 import { useRef } from 'react';
+import { useMeals } from '../hooks/useMeals';
 import FoodSearch from '../components/FoodSearch';
 import MealForm from '../components/MealForm';
 import NutritionDashboard from '../components/NutritionDashboard';
 
-const Food = ({ meals, onAddMeal, onDeleteMeal, onUpdateMeal }) => {
+function Food() {
+  const { meals, addMeal, deleteMeal, updateMeal } = useMeals();
   const manualEntryRef = useRef(null);
 
   const scrollToManualEntry = () => {
@@ -11,7 +13,7 @@ const Food = ({ meals, onAddMeal, onDeleteMeal, onUpdateMeal }) => {
   };
 
   const handleSelectFood = (foodData) => {
-    onAddMeal(foodData);
+    addMeal(foodData);
     setTimeout(() => scrollToManualEntry(), 100);
   };
 
@@ -22,16 +24,16 @@ const Food = ({ meals, onAddMeal, onDeleteMeal, onUpdateMeal }) => {
       <FoodSearch onManualEntryRequested={scrollToManualEntry} onSelectFood={handleSelectFood} />
 
       <div ref={manualEntryRef}>
-        <MealForm onAddMeal={onAddMeal} />
+        <MealForm onAddMeal={addMeal} />
       </div>
 
       <NutritionDashboard
         meals={meals}
-        onDeleteMeal={onDeleteMeal}
-        onUpdateMeal={onUpdateMeal}
+        onDeleteMeal={deleteMeal}
+        onUpdateMeal={updateMeal}
       />
     </div>
   );
-};
+}
 
 export default Food;

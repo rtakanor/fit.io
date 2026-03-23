@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import MealForm from './components/MealForm';
-import NutritionDashboard from './components/NutritionDashboard';
 import Register from './components/Register';
 import Login from './components/Login';
 import MainLayout from './components/MainLayout';
@@ -16,7 +14,6 @@ import './App.css';
 
 function App() {
   const [status, setStatus] = useState('Connecting to Flask...');
-  const [meals, setMeals] = useState([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
@@ -32,18 +29,6 @@ function App() {
       .catch(() => setStatus('Flask is not running or CORS is blocked ❌'));
   }, []);
 
-  const addMeal = (meal) => {
-    setMeals([...meals, { ...meal, timestamp: new Date().toLocaleTimeString() }]);
-  };
-
-  const deleteMeal = (index) => {
-    setMeals(meals.filter((_, i) => i !== index));
-  };
-
-  const updateMeal = (index, updatedMeal) => {
-    setMeals(meals.map((m, i) => (i === index ? { ...m, ...updatedMeal } : m)));
-  };
-
   return (
     <BrowserRouter>
       <Routes>
@@ -58,17 +43,7 @@ function App() {
           <>
             <Route path="/" element={<MainLayout setIsAuthenticated={setIsAuthenticated} />}>
               <Route index element={<Home status={status} />} />
-              <Route
-                path="food"
-                element={
-                  <Food
-                    meals={meals}
-                    onAddMeal={addMeal}
-                    onDeleteMeal={deleteMeal}
-                    onUpdateMeal={updateMeal}
-                  />
-                }
-              />
+              <Route path="food" element={<Food />} />
               <Route path="activity" element={<Activity />} />
               <Route path="profile" element={<Profile />} />
               <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
