@@ -131,7 +131,7 @@ def start_workout_from_template(current_user_email):
             )
             db.session.add(new_set)
     
-    db.session.commit
+    db.session.commit()
 
     return jsonify({
         "message": "Workout started from template",
