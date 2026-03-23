@@ -5,6 +5,7 @@ from models.exercise import Exercise
 from models.set import Set
 from datetime import datetime
 from routes.auth import token_required
+from routes.gamification import award_xp
 
 workouts_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/workouts")
 
@@ -66,6 +67,9 @@ def create_workouts(current_user_email):
     #Save to database
     db.session.add(new_workout)
     db.session.commit()
+
+    # Award XP for creating a workout
+    award_xp(user.id, "workout")
 
     return jsonify({
         "message": "Workout created successfully",

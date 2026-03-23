@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 from models import db, Meal, User
 from routes.auth import token_required
+from routes.gamification import award_xp
 from datetime import datetime
 from sqlalchemy import func
 
@@ -65,6 +66,9 @@ def create_meal(current_user_email):
 
     db.session.add(new_meal)
     db.session.commit()
+
+    # Award XP for creating a meal
+    award_xp(user.id, "meal")
 
     return jsonify({
         "message": "Meal created successfully",

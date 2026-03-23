@@ -16,6 +16,7 @@ from routes.workouts import workouts_bp
 from routes.sets import sets_bp
 from routes.exercises import exercises_bp
 from routes.nutrition import nutrition_bp
+from routes.gamification import xp_bp
 from functools import wraps
 
 app = Flask(__name__)
@@ -44,6 +45,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.register_blueprint(workouts_bp)
 app.register_blueprint(sets_bp)
 app.register_blueprint(exercises_bp)
+app.register_blueprint(xp_bp)
 
 db.init_app(app)
 
