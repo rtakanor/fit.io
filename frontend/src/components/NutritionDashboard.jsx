@@ -1,6 +1,4 @@
-import { useState, useEffect } from 'react'
-
-const API_BASE = 'http://localhost:5000'
+import { useState } from 'react'
 
 const DAILY_GOALS = {
     calories: 2000,
@@ -12,45 +10,21 @@ const DAILY_GOALS = {
 function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
     const todayStr = new Date().toISOString().slice(0, 10)
     const [selectedDate, setSelectedDate] = useState(todayStr)
-    const [apiTotals, setApiTotals] = useState(null)
 
     const [editIndex, setEditIndex] = useState(null)
     const [editData, setEditData] = useState({})
 
-    const isToday = selectedDate === todayStr
+    const filteredMeals = meals.filter(meal => meal.date && meal.date.startsWith(selectedDate))
 
-    useEffect(() => {
-        if (isToday) {
-            setApiTotals(null)
-            return
-        }
-        fetch(`${API_BASE}/api/meals/daily-totals?date=${selectedDate}`)
-            .then((res) => {
-                if (!res.ok) throw new Error('Request failed')
-                return res.json()
-            })
-            .then((data) => {
-                setApiTotals({
-                    calories: Number(data.calories ?? data.total_calories ?? 0),
-                    protein: Number(data.protein ?? 0),
-                    carbs: Number(data.carbs ?? 0),
-                    fats: Number(data.fat ?? data.fats ?? 0)
-                })
-            })
-            .catch(() => setApiTotals({ calories: 0, protein: 0, carbs: 0, fats: 0 }))
-    }, [selectedDate, isToday])
-
-    const totals = isToday
-        ? meals.reduce(
-            (acc, meal) => ({
-                calories: acc.calories + Number(meal.calories),
-                protein: acc.protein + Number(meal.protein),
-                carbs: acc.carbs + Number(meal.carbs),
-                fats: acc.fats + Number(meal.fats)
-            }),
-            { calories: 0, protein: 0, carbs: 0, fats: 0 }
-        )
-        : (apiTotals ?? { calories: 0, protein: 0, carbs: 0, fats: 0 })
+    const totals = filteredMeals.reduce(
+        (acc, meal) => ({
+            calories: acc.calories + Number(meal.calories),
+            protein: acc.protein + Number(meal.protein),
+            carbs: acc.carbs + Number(meal.carbs),
+            fats: acc.fats + Number(meal.fats)
+        }),
+        { calories: 0, protein: 0, carbs: 0, fats: 0 }
+    )
 
     const getPercent = (actual, goal) => Math.min(Math.round((actual / goal) * 100), 100)
 
@@ -102,47 +76,39 @@ function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
                     </div>
                 ))}
             </div>
-            {isToday && (
-                <>
-                    <h3>Meals Logged Today</h3>
-                    {meals.length === 0 ? (
-                        <p>No meals logged yet.</p>
-                    ) : (
-                        <ul className="meal-list">
-                            {meals.map((meal, index) => (
-                                <li key={index} className="meal-item">
-                                    {editIndex === index ? (
-                                        <div className="meal-edit-form">
-                                            <input type="text" value={editData.food_name} onChange={(e) => setEditData({ ...editData, food_name: e.target.value })} />
-                                            <input type="number" value={editData.calories} onChange={(e) => setEditData({ ...editData, calories: e.target.value })} />
-                                            <input type="number" value={editData.protein} onChange={(e) => setEditData({ ...editData, protein: e.target.value })} />
-                                            <input type="number" value={editData.carbs} onChange={(e) => setEditData({ ...editData, carbs: e.target.value })} />
-                                            <input type="number" value={editData.fats} onChange={(e) => setEditData({ ...editData, fats: e.target.value })} />
-                                            <button onClick={() => { onUpdateMeal(meal.id, editData); setEditIndex(null)}}>Save</button>
-                                            <button onClick={() => setEditIndex(null)}>Cancel</button>
-                                        </div>
-                                    ) : (
-                                        <div className="meal-row">
-                                            <div className="meal-info">
-                                                <strong>{meal.food_name}</strong>
-                                                <span className="meal-macros">{meal.calories} cal | P: {meal.protein}g | C: {meal.carbs}g | F: {meal.fats}g</span>
-                                                <span className="meal-time">{meal.date}</span>
-                                            </div>
-                                            <div className="meal-actions">
-                                                <button onClick={() => { setEditIndex(index); setEditData({ ...meal }) }}>Edit</button>
-                                                <button onClick={() => onDeleteMeal(meal.id)}>Delete</button>
-                                            </div>
-                                        </div>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </>
-            )}
-
-            {!isToday && (
-                <p className="past-date-note">Viewing past date — totals fetched from server. Individual meals not available.</p>
+            <h3>Meals Logged on {selectedDate}</h3>
+            {filteredMeals.length === 0 ? (
+                <p>No meals logged for this date.</p>
+            ) : (
+                <ul className="meal-list">
+                    {filteredMeals.map((meal, index) => (
+                        <li key={index} className="meal-item">
+                            {editIndex === index ? (
+                                <div className="meal-edit-form">
+                                    <input type="text" value={editData.food_name} onChange={(e) => setEditData({ ...editData, food_name: e.target.value })} />
+                                    <input type="number" value={editData.calories} onChange={(e) => setEditData({ ...editData, calories: e.target.value })} />
+                                    <input type="number" value={editData.protein} onChange={(e) => setEditData({ ...editData, protein: e.target.value })} />
+                                    <input type="number" value={editData.carbs} onChange={(e) => setEditData({ ...editData, carbs: e.target.value })} />
+                                    <input type="number" value={editData.fats} onChange={(e) => setEditData({ ...editData, fats: e.target.value })} />
+                                    <button onClick={() => { onUpdateMeal(meal.id, editData); setEditIndex(null) }}>Save</button>
+                                    <button onClick={() => setEditIndex(null)}>Cancel</button>
+                                </div>
+                            ) : (
+                                <div className="meal-row">
+                                    <div className="meal-info">
+                                        <strong>{meal.food_name}</strong>
+                                        <span className="meal-macros">{meal.calories} cal | P: {meal.protein}g | C: {meal.carbs}g | F: {meal.fats}g</span>
+                                        <span className="meal-time">{meal.date}</span>
+                                    </div>
+                                    <div className="meal-actions">
+                                        <button onClick={() => { setEditIndex(index); setEditData({ ...meal }) }}>Edit</button>
+                                        <button onClick={() => onDeleteMeal(meal.id)}>Delete</button>
+                                    </div>
+                                </div>
+                            )}
+                        </li>
+                    ))}
+                </ul>
             )}
         </div>
     )
