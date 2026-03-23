@@ -1,4 +1,5 @@
 import StreakCard from '../components/StreakCard';
+import XPWidget from '../components/XPWidget';
 
 const Home = ({ status = 'Connecting to Flask...' }) => {
   return (
@@ -18,6 +19,7 @@ const Home = ({ status = 'Connecting to Flask...' }) => {
       </div>
       
       <StreakCard />
+      <XPWidget />
       <div
       style={{
         display: 'grid',
