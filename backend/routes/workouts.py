@@ -76,14 +76,18 @@ def create_workouts(current_user_email):
         }
     }), 201
 
+# ----------------------------------------------
+# POST templated workouts for the logged-in user
+# ----------------------------------------------
+
 @workouts_bp.route("/start-from-template", methods=["POST"])
 @token_required
 def start_workout_from_template(current_user_email):
     data = request.get_json() or {}
-    template_id = data.get("tempplate_id")
+    template_id = data.get("template_id")
 
     if not template_id:
-        return jsonify({"error:": "template_id is required"}), 400
+        return jsonify({"error": "template_id is required"}), 400
     
     # Find user
     user = User.query.filter_by(email=current_user_email).first()
@@ -108,7 +112,7 @@ def start_workout_from_template(current_user_email):
     for te in template.exercises:
         new_exercise = Exercise(
             name=te.name,
-            tages=template.goal,
+            tags=template.goal,
             workout_id=new_workout.id
         )
 
