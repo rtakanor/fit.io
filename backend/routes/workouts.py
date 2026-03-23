@@ -6,6 +6,7 @@ from models.set import Set
 from datetime import datetime
 from routes.auth import token_required
 from routes.gamification import award_xp
+from services.badges import check_and_award_workout_badges
 
 workouts_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/workouts")
 
@@ -70,13 +71,16 @@ def create_workouts(current_user_email):
 
     # Award XP for creating a workout
     award_xp(user.id, "workout")
+    
+    new_badges = check_and_award_workout_badges(user.id)
 
     return jsonify({
         "message": "Workout created successfully",
         "workout": {
             "id": new_workout.id,
             "date": new_workout.date.strftime("%Y-%m-%d %H:%M:%S"),
-            "notes": new_workout.notes
+            "notes": new_workout.notes,
+            "new_badges": new_badges
         }
     }), 201
 
