@@ -13,11 +13,59 @@ export default function Login({setIsAuthenticated }) {
   const [loading, setLoading] = useState(false);   
   const navigate = useNavigate();
 
+  // Stores number of validation errors from each input 
+   const [errors, setErrors] = useState({});
+//Tracks if the user touched email or password already
+  const [touched, setTouched] = useState({});
+
+
+
+
+
+// Validates the current form values and returns an object of errors
+const validateForm = () => {
+  const newErrors = {};
+
+  if (!email.trim()) {
+    newErrors.email = "Email is required";
+  }
+
+  if (!password.trim()) {
+    newErrors.password = "Password is required";
+  }
+
+  return newErrors;
+};
+
+
+
+// Marks a field as touched if the user leaves the input
+const handleBlur = (fieldName) => {
+  setTouched((prev) => ({
+    ...prev,
+    [fieldName]: true,
+  }));
+};
+
+  const getInputClass = (fieldName) => {
+    if (!touched[fieldName]) return "form-input";
+    if (errors[fieldName]) return "form-input input-error";
+    return "form-input input-success";
+  };
+
 const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (!email || !password) {
-      setMessage("Email and Password are required");
+    setTouched({
+      email: true,
+      password: true,
+    });
+
+    const newErrors = validateForm();
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
+      setMessage("Please fix the highlighted fields");
       setMessageType("error");
       return;
     }
@@ -67,93 +115,56 @@ const handleLogin = async (e) => {
 >
   FIT.IO
 </div>
-    <div
-      style={{
-        width: "420px",
-        background: "#0a0c12",
-        border: "1px solid #2a2f3a",
-        borderRadius: "16px",
-        padding: "28px",
-        boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
-      }}
-    >
+    <div className="form-card">
 
-      <h2 style={{ fontSize: "28px", fontWeight: 800, margin: 0 }}>
-        Login
-      </h2>
-      <p style={{ opacity: 0.85, marginTop: "6px" }}>
-        Welcome back!👋
+      <h2 className="form-title">Login</h2>
+      <p className="form-subtitle">
+        Welcome back! 👋
       </p>
 
       {/* Message if success or error*/}
       {message && (
-        <div
-          style={{
-            padding: "10px",
-            marginBottom: "14px",
-            color: messageType === "error" ? "red" : "lightgreen",
-            border: `1px solid ${messageType === "error" ? "red" : "lightgreen"}`,
-            borderRadius: "10px",
-          }}
-        >
+        <div className={`form-message ${messageType === "error" ? "error" : "success"}`}>
           {message}
         </div>
       )}
 
       <form onSubmit={handleLogin}>
-        <div style={{ marginBottom: "16px" }}>
-          <label>Email: </label>
+        <div className="form-group">
+          <label className="form-label">Email</label>
           <input
-            style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "6px",
-              borderRadius: "10px",
-              border: "1px solid #2a2f3a",
-              background: "#111521",
-              color: "white",
-              outline: "none",
-            }}
+            className={getInputClass("email")}  // decide if red or green
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => handleBlur("email")} // marks it as touched at this point 
+            placeholder="Enter your email"
           />
+          {/*error message*/}
+          {touched.email && errors.email && (
+            <span className="error-text">{errors.email}</span>
+            )}
         </div>
 
-        <div style={{ marginBottom: "6px" }}>
-          <label>Password: </label>
+        <div className="form-group">
+          <label className="form-label">Password</label>
           <input
-          style={{
-              width: "100%",
-              padding: "12px",
-              marginTop: "6px",
-              borderRadius: "10px",
-              border: "1px solid #2a2f3a",
-              background: "#111521",
-              color: "white",
-              outline: "none",
-
-          }}
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+          className={getInputClass("password")}
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          onBlur={() => handleBlur("password")}
+          placeholder="Enter your password"
           />
+          {touched.password && errors.password && (
+            <span className="error-text">{errors.password}</span>
+            )}
         </div>
 
         <button 
         type="submit"
         disabled={loading}
-        style={{
-            width: "100%",
-            marginTop: "14px",
-            padding: "12px",
-            borderRadius: "12px",
-            border: "none",
-            background: "white",
-            color: "#0a0c12",
-            fontWeight: 800,
-            cursor: "pointer",
-        }}
+        className="form-button"
         >
           {loading ? "Initializing..." : "Login"}   {/* if they dont have an account then link it to register  */}
         </button>
@@ -164,7 +175,7 @@ const handleLogin = async (e) => {
           to="/register"
           style={{ color: "#7dd3fc", fontWeight: 700 }}
         >
-          Registrate
+          Register
         </Link>
       </p>
     </div>

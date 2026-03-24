@@ -14,6 +14,7 @@ function WorkoutForm({ token }) {
     // Stores validation errors and then disable submit button as requests load
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
+    const [xpEarned, setXpEarned] = useState(0) // State to track XP earned from logging a workout
 
     // Updates formData with our fields
     const handleChange = (e) => {
@@ -49,6 +50,8 @@ function WorkoutForm({ token }) {
     // Prevents page refesh, runs validation, and stops submission if there are errors
     const handleSubmit = async (e) => {
         e.preventDefault()
+
+        setXpEarned(0) // Reset XP banner on new submission
 
         // Check if token exists
         if (!token) {
@@ -110,6 +113,7 @@ function WorkoutForm({ token }) {
         }
         
         alert("Workout logged successfully!")
+        setXpEarned(25) // Award XP for logging a workout
         // Reset form
         setFormData({
             notes: "",
@@ -190,6 +194,7 @@ return (
                 {loading ? "Submitting..." : "Log Workout" }
             </button>
         </form>
+        {xpEarned > 0 && (<p className="xp-earned">+{xpEarned} XP Earned!</p>)}
     </div>
     )
 }

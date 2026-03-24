@@ -1,38 +1,69 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); /*Import family font used */
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+
+
+:root {
+  /* Typography */
+  --font-main: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --line-height-base: 1.5; /* spacing default between lines*/
+  --font-weight-base: 400; 
+
+    /* Colors that will be used, defining variables*/
+  --color-primary: #4F46E5;
+  --color-secondary: #22C55E;
+  --color-accent: #F59E0B;
+  --color-background: #0F172A;
+  --color-surface: #1E293B;
+  --color-text: #F8FAFC;
+  --color-text-muted: #CBD5E1;
+  --color-border: #334155;
+
+  font-family: var(--font-main);
+  line-height: var(--line-height-base);
+  font-weight: var(--font-weight-base);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* Makes width and height calculations include padding and borders */
+* {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-main);
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin-top: 0;
 }
 
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
+}
+
+a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #6366F1;
 }
 
 button {
@@ -42,27 +73,260 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: var(--color-primary);
+  color: white;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition: 0.25s ease;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+button:hover {
+  background-color: #4338CA;
+  border-color: var(--color-primary);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+
+
+.card {
+  background-color: var(--color-surface);
+  /* Uses the surface color variable so all cards match the theme */
+
+  border: 1px solid var(--color-border);
+  /* Adds a subtle border to separate the card from the background */
+
+  border-radius: 20px;
+  /* Makes corners rounded for a more modern UI */
+
+  padding: 1.5rem;
+  /* Adds internal spacing so content does not stick to the edges */
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  /* Adds depth to make the card feel elevated */
+}
+
+
+.dashboard-panel {
+  background-color: var(--color-surface);
+  /* Same surface color as the other cards for consistency */
+
+  border: 1px solid var(--color-border);
+  /* Keeps all panels visually aligned with the design system */
+
+  border-radius: 24px;
+  /* Slightly larger radius than normal cards */
+
+  padding: 2rem;
+  /* More spacing because this is for larger sections */
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  /* Larger shadow for main dashboard panels */
+}
+
+
+/* Standard section heading style */
+.section-title {
+  font-size: 1.6rem;
+  /* Makes section titles larger and easier to scan */
+
+  font-weight: 700;
+  /* litte bit Stronger emphasis for titles */
+
+  margin-bottom: 1rem;
+  /* Adds space below title before next content */
+}
+
+
+/* Secondary text style */
+.muted-text {
+  color: var(--color-text-muted);
+}
+
+
+
+/* Grid container for the stat cards */
+.stat-grid {
+  display: grid;
+  /* Uses CSS Grid to arrange stat cards in rows and columns */
+
+  grid-template-columns: repeat(3, 1fr);
+  /* Creates 3 equal-width columns */
+
+  gap: 1.5rem;
+  /* Adds spacing between the cards */
+}
+
+
+/* Individual stat card */
+.stat-card {
+  background-color: rgba(255,255,255,0.03);
+  /* Very subtle highlight over the dark background */
+
+  border: 1px solid var(--color-border);
+  /* Keeps it consistent with the design system */
+
+  border-radius: 18px;
+  /* Slightly rounded corners for a modern feel */
+
+  padding: 1.5rem;
+  /* Internal spacing for the content */
+
+  text-align: center;
+  /* Centers the stat number and label */
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  /* Smooth hover animation */
+}
+
+
+/* Hover effect when user moves the mouse over the card */
+.stat-card:hover {
+  transform: translateY(-3px);
+  /* Slight lift effect */
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  /* Adds stronger shadow when hovering */
+}
+
+
+/* Large number in the stat card */
+.stat-number {
+  font-size: 2.4rem;
+  /* Makes the number visually dominant */
+
+  font-weight: 700;
+  /* Bold text for emphasis */
+
+  color: var(--color-secondary);
+  /* Uses the secondary color (green) for positive metrics */
+}
+
+
+/* Label text under the stat number */
+.stat-label {
+  color: var(--color-text-muted);
+  /* Muted color so the number stands out */
+
+  margin-top: .4rem;
+  /* Small spacing between number and label */
+}
+
+
+/* Main container for sidebar + content */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  /* full screen height */
+}
+
+
+/* Main content area (right side of sidebar where the dashb is) */
+.app-main {
+  flex: 1;
+  /* take remaining width next to sidebar */
+
+  padding: 2rem;
+  /* space around page content */
+
+  overflow-y: auto;
+  /* allows scrolling inside dashboard */
+
+  background:
+    radial-gradient(circle at top, rgba(79,70,229,0.12), transparent 30%),
+    linear-gradient(180deg,#111827 0%, #0F172A 100%);
+  /* nicer and better dashboard background */
+}
+
+
+
+/* Main sidebar container */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 16rem;
+  height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+
+  background: linear-gradient(180deg, #050816 0%, #0a0f1f 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Brand/title at the top of the sidebar */
+.sidebar-brand {
+  margin-bottom: 2rem;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+/* Navigation wrapper */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Logout area pinned toward the bottom */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+/* Logout button styling */
+.sidebar-logout {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-logout:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+/* ============================= */
+/* SIDEBAR LINKS */
+/* ============================= */
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--color-text);
+  transform: translateX(3px);
+}
+
+.sidebar-link.active {
+  background: rgba(79,70,229,0.18);
+  color: var(--color-text);
+  font-weight: 600;
 }
