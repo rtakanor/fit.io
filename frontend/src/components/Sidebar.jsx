@@ -8,9 +8,11 @@ const Sidebar = ({setIsAuthenticated}) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navigate = useNavigate();
+
   const handleLogout = () => {  //remove item function token from localstorage
     localStorage.removeItem('authToken');
     setIsAuthenticated(false);
+    setIsOpen(false);
     navigate('/login');
   };
  //function to re use to close the sidebar that will be used later
@@ -67,27 +69,27 @@ const Sidebar = ({setIsAuthenticated}) => {
         </NavLink>
 
         <NavLink to="/food" 
-        className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
-          onClick={closeSidebar} 
+        className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+          onClick={closeSidebar} >
           <Coffee size={20} /> Food
         </NavLink>
 
         <NavLink to="/activity" 
-        className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
-        onClick={closeSidebar}  
+        className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+        onClick={closeSidebar}>
           <Activity size={20} /> Activity
 
         </NavLink>
         <NavLink to="/profile" 
-          className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
-          onClick= {closeSidebar}
+          className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+          onClick= {closeSidebar}>
 
           <User size={20} /> Profile
         </NavLink>
 
         <NavLink to="/workouts" 
-          className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
-          onClick= {closeSidebar}
+          className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+          onClick= {closeSidebar}>
           
           <Dumbbell size={20} /> Workouts
         </NavLink>
