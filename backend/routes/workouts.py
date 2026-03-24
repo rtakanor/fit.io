@@ -137,3 +137,18 @@ def start_workout_from_template(current_user_email):
         "message": "Workout started from template",
         "workout_id": new_workout.id
     }), 201
+
+# ----------------------------------------------
+# POST copy templated workouts to user's account
+# ----------------------------------------------
+
+@workouts_bp.route("/copy-template", methods=["POST"])
+@token_required
+def copy_template(current_user_email):
+    data = request.get_json() or {}
+    template_id = data.get("template_id")
+
+    if not template_id:
+        return jsonify({"error": "template_id is required"}), 400
+    
+    
