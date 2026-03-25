@@ -700,4 +700,20 @@
     z-index: 1150;
     background: rgba(0, 0, 0, 0.45);
   }
+
+  /*change size of dashboard streak stats for mobile better visualisation*/
+  .streak-stats {
+    flex-direction: column;
+    width: 100% ;
+  }
+
+  .streak-card {
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
+  .streak-stat {
+   padding: 14px;
+   width: 100%;
+  }
 }
