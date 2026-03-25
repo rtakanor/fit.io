@@ -629,8 +629,21 @@
   text-align: center;
 }
 
+
+/* SIDEBAR SECTION*/
 .sidebar-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+/*  make the button dissapear for desktop and appear for mobile  */
+
+.mobile-menu-button,
+.sidebar-close-button {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
 }
