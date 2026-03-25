@@ -1,74 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
-
-const API_BASE = 'http://localhost:5000'
-const DEFAULT_CATEGORIES = ['fruits', 'vegetables', 'grains', 'protein', 'dairy']
-const DEBOUNCE_MS = 400
-const TITLE_MAX_CHARS = 40
-const COMMON_TRANSLATIONS = {
-  'blanc de poulet': 'chicken breast',
-  'jambon': 'ham',
-  'yaourt': 'yogurt',
-  'fromage': 'cheese',
-  'lait': 'milk',
-  'boeuf': 'beef',
-  'porc': 'pork',
-  'dinde': 'turkey'
-}
-
-function toTitleCase(value) {
-  return value
-    .toLocaleLowerCase()
-    .split(' ')
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toLocaleUpperCase() + word.slice(1))
-    .join(' ')
-}
-
-function truncateTitle(value, maxLength = TITLE_MAX_CHARS) {
-  if (value.length <= maxLength) return value
-  return `${value.slice(0, maxLength - 3).trimEnd()}...`
-}
-
-function translateCommonTerms(value) {
-  let translated = value
-  for (const [source, target] of Object.entries(COMMON_TRANSLATIONS)) {
-    translated = translated.replace(new RegExp(`\\b${source}\\b`, 'gi'), target)
-  }
-  return translated
-}
-
-function stripLeadingBrand(title, brand) {
-  if (!brand || brand === 'Unknown') return title
-  const escapedBrand = brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return title.replace(new RegExp(`^${escapedBrand}\\s+`, 'i'), '').trim()
-}
-
-function formatMacro(value, unit = '') {
-  if (typeof value === 'number') {
-    return `${value.toFixed(1)}${unit}`
-  }
-  if (value == null) {
-    return `N/A${unit}`
-  }
-  return `${value}${unit}`
-}
-
-function cleanFoodTitle(rawTitle) {
-  if (!rawTitle || typeof rawTitle !== 'string') return ''
-
-  let cleaned = rawTitle
-    .replace(/\bx\s*\d+\b/gi, ' ')
-    .replace(/\b\d+(?:[.,]\d+)?\s?(?:g|kg|mg|ml|l|oz|lb)\b/gi, ' ')
-    .replace(/\b(?:pack|packet|box|bottle|can|jar|tray|sachet|conservation)\b/gi, ' ')
-    .replace(/\b(?:sans\s+nitrite?s?)\b/gi, ' ')
-    .replace(/[–—]/g, '-')
-    .replace(/\s*-\s*/g, ' ')
-    .replace(/\s{2,}/g, ' ')
-    .trim()
-
-  if (!cleaned) cleaned = rawTitle.trim()
-  return toTitleCase(translateCommonTerms(cleaned))
-}
+import { useMemo } from 'react'
+import { useFoodSearch } from '../hooks/useFoodSearch'
+import {
+  cleanFoodTitle,
+  stripLeadingBrand,
+  truncateTitle,
+  formatMacro,
+  getBaseMacros,
+  scaleMacros,
+  normalizeServingSizeOptions,
+  getSelectedServingSize
+} from './foodSearchUtils'
 
 function FoodSearchBar({ value, onChange, isLoading }) {
   return (
@@ -86,115 +27,25 @@ function FoodSearchBar({ value, onChange, isLoading }) {
 }
 
 function FoodSearch({ onManualEntryRequested, onSelectFood }) {
-  const [rawQuery, setRawQuery] = useState('')
-  const [debouncedQuery, setDebouncedQuery] = useState('')
-  const [selectedCategories, setSelectedCategories] = useState([])
-  const [availableCategories, setAvailableCategories] = useState(DEFAULT_CATEGORIES)
-  const [results, setResults] = useState([])
-  const [isLoading, setIsLoading] = useState(false)
-  const [errorMessage, setErrorMessage] = useState('')
-  const [isFallbackSuggested, setIsFallbackSuggested] = useState(false)
-  const [hasSearched, setHasSearched] = useState(false)
-
-  const isValidQuery = (value) => value.length >= 2 && /[a-zA-Z]/.test(value)
-
-  useEffect(() => {
-    const handle = setTimeout(() => {
-      setDebouncedQuery(rawQuery.trim())
-    }, DEBOUNCE_MS)
-
-    return () => clearTimeout(handle)
-  }, [rawQuery])
-
-  useEffect(() => {
-    if (!debouncedQuery) {
-      setResults([])
-      setErrorMessage('')
-      setIsFallbackSuggested(false)
-      setHasSearched(false)
-      return
-    }
-
-    if (!isValidQuery(debouncedQuery)) {
-      setResults([])
-      setErrorMessage('Please enter a valid food name (at least 2 letters).')
-      setIsFallbackSuggested(false)
-      setHasSearched(false)
-      return
-    }
-
-    const controller = new AbortController()
-    const token = localStorage.getItem('authToken')
-    const params = new URLSearchParams({ q: debouncedQuery })
-
-    if (selectedCategories.length > 0) {
-      params.set('category', selectedCategories.join(','))
-    }
-
-    const fetchResults = async () => {
-      setIsLoading(true)
-      setHasSearched(false)
-      setErrorMessage('')
-      setIsFallbackSuggested(false)
-      setResults([])
-      try {
-        const response = await fetch(`${API_BASE}/api/nutrition/search?${params.toString()}`, {
-          method: 'GET',
-          headers: {
-            Authorization: `Bearer ${token}`
-          },
-          signal: controller.signal
-        })
-
-        const payload = await response.json().catch(() => ({}))
-
-        if (!response.ok) {
-          setResults([])
-          setErrorMessage(payload.message || payload.error || 'Unable to search foods right now.')
-          setIsFallbackSuggested(Boolean(payload.fallback))
-          setHasSearched(false)
-          return
-        }
-
-        setAvailableCategories(
-          Array.isArray(payload.available_categories) && payload.available_categories.length > 0
-            ? payload.available_categories
-            : DEFAULT_CATEGORIES
-        )
-        setResults(Array.isArray(payload.results) ? payload.results : [])
-        setErrorMessage('')
-        setIsFallbackSuggested(false)
-        setHasSearched(true)
-      } catch (error) {
-        if (error.name === 'AbortError') return
-
-        setResults([])
-        setErrorMessage('Search is temporarily unavailable. Please use manual meal entry.')
-        setIsFallbackSuggested(true)
-        setHasSearched(false)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    fetchResults()
-
-    return () => controller.abort()
-  }, [debouncedQuery, selectedCategories])
+  const {
+    rawQuery,
+    setRawQuery,
+    selectedCategories,
+    availableCategories,
+    results,
+    isLoading,
+    errorMessage,
+    isFallbackSuggested,
+    hasSearched,
+    servingMultiplierByItem,
+    setServingMultiplierByItem,
+    toggleCategory
+  } = useFoodSearch()
 
   const activeFilterText = useMemo(() => {
     if (selectedCategories.length === 0) return 'all categories'
     return selectedCategories.join(', ')
   }, [selectedCategories])
-
-  const toggleCategory = (category) => {
-    setSelectedCategories((prev) => {
-      if (prev.includes(category)) {
-        return prev.filter((item) => item !== category)
-      }
-      return [...prev, category]
-    })
-  }
 
   return (
     <section className="food-search-panel">
@@ -228,26 +79,32 @@ function FoodSearch({ onManualEntryRequested, onSelectFood }) {
         </div>
       )}
 
-      {!errorMessage && isLoading && debouncedQuery && (
+      {!errorMessage && isLoading && rawQuery && (
         <div className="food-search-message loading">
           Searching foods...
         </div>
       )}
 
-      {!errorMessage && debouncedQuery && !isLoading && hasSearched && results.length === 0 && (
+      {!errorMessage && rawQuery && !isLoading && hasSearched && results.length === 0 && (
         <div className="food-search-message empty">
-          No matches for "{debouncedQuery}" in {activeFilterText}.
+          No matches for "{rawQuery}" in {activeFilterText}.
         </div>
       )}
 
       {results.length > 0 && (
         <ul className="food-results-list">
           {results.map((item, index) => {
+            const itemKey = `${item.name}-${index}`
             const cleanedTitle = stripLeadingBrand(cleanFoodTitle(item.name), item.brand)
             const cardTitle = truncateTitle(cleanedTitle)
+            const servingSizeOptions = normalizeServingSizeOptions(item)
+            const selectedServingSize = getSelectedServingSize(item, servingMultiplierByItem[itemKey])
+            const baseMacros = getBaseMacros(item)
+            const multiplier = selectedServingSize / 100
+            const scaledMacros = scaleMacros(baseMacros, multiplier)
 
             return (
-            <li key={`${item.name}-${index}`} className="food-result-item">
+            <li key={itemKey} className="food-result-item">
               <div className="food-result-title-row">
                 <div className="food-result-title-content">
                   <strong className="food-result-name" title={cleanedTitle}>{cardTitle}</strong>
@@ -257,11 +114,31 @@ function FoodSearch({ onManualEntryRequested, onSelectFood }) {
                 </div>
                 <span className="food-result-chip">{item.category || 'other'}</span>
               </div>
+              <div className="food-serving-row">
+                <label htmlFor={`serving-${index}`} className="food-serving-label">Serving size</label>
+                <select
+                  id={`serving-${index}`}
+                  className="food-serving-select"
+                  value={selectedServingSize}
+                  onChange={(e) =>
+                    setServingMultiplierByItem((prev) => ({
+                      ...prev,
+                      [itemKey]: Number(e.target.value)
+                    }))
+                  }
+                >
+                  {servingSizeOptions.map((option) => (
+                    <option key={`${itemKey}-${option}`} value={option}>
+                      {option}g
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div className="food-result-macros">
-                <span>Calories: {formatMacro(item.calories)}</span>
-                <span>Protein: {formatMacro(item.protein, 'g')}</span>
-                <span>Carbs: {formatMacro(item.carbs, 'g')}</span>
-                <span>Fat: {formatMacro(item.fat, 'g')}</span>
+                <span>Calories: {formatMacro(scaledMacros.calories)}</span>
+                <span>Protein: {formatMacro(scaledMacros.protein, 'g')}</span>
+                <span>Carbs: {formatMacro(scaledMacros.carbs, 'g')}</span>
+                <span>Fat: {formatMacro(scaledMacros.fat, 'g')}</span>
                 {item.fiber != null && (
                   <span>
                     Fiber: {typeof item.fiber === 'number' ? formatMacro(item.fiber, 'g') : item.fiber}
@@ -283,11 +160,11 @@ function FoodSearch({ onManualEntryRequested, onSelectFood }) {
                   className="food-add-btn"
                   onClick={() =>
                     onSelectFood({
-                      food_name: cleanedTitle,
-                      calories: item.calories || 0,
-                      protein: item.protein || 0,
-                      carbs: item.carbs || 0,
-                      fats: item.fat || 0
+                      food_name: `${cleanedTitle} (${selectedServingSize}g)`,
+                      calories: scaledMacros.calories || 0,
+                      protein: scaledMacros.protein || 0,
+                      carbs: scaledMacros.carbs || 0,
+                      fats: scaledMacros.fat || 0
                     })
                   }
                 >
