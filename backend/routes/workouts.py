@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from models import db, Workout, User
-from models.template import WorkoutTemplate
+from models.template import WorkoutTemplate, TemplateExercise
 from models.exercise import Exercise
 from models.set import Set
 from datetime import datetime
@@ -159,7 +159,7 @@ def copy_template(current_user_email):
     # Find template
     template = WorkoutTemplate.query.get(template_id)
     if not template:
-        return jsonify({"error": "User not found"}), 404
+        return jsonify({"error": "Template not found"}), 404
     
     # Create NEW template that is owned by the user
     new_template = WorkoutTemplate(
@@ -167,11 +167,27 @@ def copy_template(current_user_email):
         description=template.description,
         goal=template.goal,
         difficulty=template.difficulty,
-        duration=template.difficulty,
+        duration=template.duration,
         user_id=user.id
     )
 
     db.session.add(new_template)
     db.session.flush()
     
-    
+    # Copy exercises
+    for te in template.exercises:
+        new_exercise = TemplateExercise(
+            name=te.name,
+            description=te.description,
+            sets=te.sets,
+            reps=te.reps,
+            template_id=new_template.id
+        )
+        db.session.add(new_exercise)
+
+    db.session.commit()
+
+    return jsonify({
+        "message": "Template copied successfully",
+        "template_id": new_template.id
+    }), 201
