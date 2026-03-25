@@ -151,4 +151,27 @@ def copy_template(current_user_email):
     if not template_id:
         return jsonify({"error": "template_id is required"}), 400
     
+    # Find user
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify ({"error": "User not found"}), 404
+
+    # Find template
+    template = WorkoutTemplate.query.get(template_id)
+    if not template:
+        return jsonify({"error": "User not found"}), 404
+    
+    # Create NEW template that is owned by the user
+    new_template = WorkoutTemplate(
+        name=f"{template.name} (Custom)",
+        description=template.description,
+        goal=template.goal,
+        difficulty=template.difficulty,
+        duration=template.difficulty,
+        user_id=user.id
+    )
+
+    db.session.add(new_template)
+    db.session.flush()
+    
     
