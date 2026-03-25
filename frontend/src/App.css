@@ -37,6 +37,7 @@
   box-sizing: border-box;
 }
 
+
 /* Sidebar – bordered box */
 .app-sidebar {
   width: 220px;
@@ -93,10 +94,18 @@
 .app-main {
   flex: 1;
   padding: 32px;
+  min-width: 0;
   background: var(--fitio-bg);
   color: var(--fitio-text);
-  overflow: auto;
+  overflow-x: hidden;  /* makes y able to scroll up and down but x hidden means cant scroll to the sides */
+  overflow-y:auto ;
 }
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
 
 /* Home view – bordered box */
 .app-home-box {
@@ -618,4 +627,10 @@
   padding: 0.5rem 1rem;
   margin-top: 0.75rem;
   text-align: center;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
