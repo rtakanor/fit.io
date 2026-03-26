@@ -35,7 +35,22 @@ def get_workouts(current_user_email):
     ]
 
     return jsonify({"workouts": workouts_list}), 200
+ 
+# -----------------------------------------------------------------------
+# GET all template workouts and filter/browse them on specific paramaters
+# -----------------------------------------------------------------------
 
+@workouts_bp.route("/templates", methods=["GET"])
+def get_templates():
+    goal = request.args.get("goal")
+    difficulty = request.args.get("difficulty")
+    max_duration = request.args.get("max_duration")
+    min_duration = request.args.get("min_duration")
+    search = request.args.get("search")
+    sort_by = request.args.get("sort_by", "id") #default sort
+    order = request.args.get("order", "asc") #asc or desc
+
+    query = WorkoutTemplate.query
 
 # -----------------------------------------
 # POST a new workout for the logged-in user
