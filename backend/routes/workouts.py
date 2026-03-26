@@ -91,6 +91,18 @@ def get_templates():
     
     templates = query.all()
 
+    return jsonify([
+        {
+            "id": t.id,
+            "name": t.name,
+            "description": t.description,
+            "goal": t.goal,
+            "difficulty": t.difficulty,
+            "duration": t.duration
+        }
+        for t in templates
+    ]), 200
+
 # -----------------------------------------
 # POST a new workout for the logged-in user
 # -----------------------------------------
