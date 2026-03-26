@@ -35,7 +35,73 @@ def get_workouts(current_user_email):
     ]
 
     return jsonify({"workouts": workouts_list}), 200
+ 
+# -----------------------------------------------------------------------
+# GET all template workouts and filter/browse them on specific paramaters
+# -----------------------------------------------------------------------
 
+@workouts_bp.route("/templates", methods=["GET"])
+def get_templates():
+    goal = request.args.get("goal")
+    difficulty = request.args.get("difficulty")
+    max_duration = request.args.get("max_duration")
+    min_duration = request.args.get("min_duration")
+    search = request.args.get("search")
+    sort_by = request.args.get("sort_by", "id") #default sort
+    order = request.args.get("order", "asc") #asc or desc
+
+    query = WorkoutTemplate.query
+
+    # Currently only filtering through global templates (excluding edited templates).
+    query = query.filter(WorkoutTemplate.user_id == None)
+
+    # Filtering
+    if goal:
+        query = query.filter(WorkoutTemplate.goal.ilike(f"%{goal}%"))
+
+    if difficulty:
+        query = query.filter(WorkoutTemplate.difficulty.ilike(f"%{difficulty}%"))
+
+    if min_duration:
+        try:
+            min_duration = int(min_duration)
+            query = query.filter(WorkoutTemplate.duration >= min_duration)
+        except ValueError:
+            return jsonify({"error": "min_duration must be a number"}), 400
+        
+    if max_duration:
+        try:
+            max_duration = int(max_duration)
+            query = query.filter(WorkoutTemplate.duration <= max_duration)
+        except ValueError:
+            return jsonify ({"error": "max_duration must be a number"}), 400
+        
+    if search:
+        query = query.filter(
+            WorkoutTemplate.name.ilike(f"%{search}%")
+        )
+    
+    # Sorting
+    if sort_by in ["duration", "difficulty", "goal", "name"]:
+        column = getattr(WorkoutTemplate, sort_by)
+        if order == "desc":
+            query = query.order_by(column.desc())
+        else:
+            query = query.order_by(column.asc())
+    
+    templates = query.all()
+
+    return jsonify([
+        {
+            "id": t.id,
+            "name": t.name,
+            "description": t.description,
+            "goal": t.goal,
+            "difficulty": t.difficulty,
+            "duration": t.duration
+        }
+        for t in templates
+    ]), 200
 
 # -----------------------------------------
 # POST a new workout for the logged-in user
