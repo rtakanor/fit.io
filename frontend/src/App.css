@@ -99,6 +99,19 @@
   color: var(--fitio-text);
   overflow-x: hidden;  /* makes y able to scroll up and down but x hidden means cant scroll to the sides */
   overflow-y:auto ;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .app-layout {
