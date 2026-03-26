@@ -46,14 +46,13 @@ app.register_blueprint(workouts_bp)
 app.register_blueprint(sets_bp)
 app.register_blueprint(exercises_bp)
 app.register_blueprint(xp_bp)
+app.register_blueprint(meals_bp)
+app.register_blueprint(nutrition_bp)
 
 db.init_app(app)
 
 with app.app_context():
     db.create_all()
-
-app.register_blueprint(meals_bp)
-app.register_blueprint(nutrition_bp)
 
 @app.route('/api/status', methods=['GET'])
 def get_status():
