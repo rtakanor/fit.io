@@ -80,6 +80,16 @@ def get_templates():
         query = query.filter(
             WorkoutTemplate.name.ilike(f"%{search}%")
         )
+    
+    # Sorting
+    if sort_by in ["duration", "difficulty", "goal", "name"]:
+        column = getattr(WorkoutTemplate, sort_by)
+        if order == "desc":
+            query = query.order_by(column.desc())
+        else:
+            query = query.order_by(column.asc())
+    
+    templates = query.all()
 
 # -----------------------------------------
 # POST a new workout for the logged-in user
