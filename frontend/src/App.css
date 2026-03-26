@@ -450,6 +450,13 @@
   margin: 6px 0 0 0;
 }
 
+.skeleton {
+  height: 80px;
+  opacity: 0.4;
+  border-radius: var(--fitio-radius-sm);
+  background: rgba(255,255,255,0.05);
+}
+
 
 /* Shared form card used by auth screens like Login/Register */
 .form-card {
