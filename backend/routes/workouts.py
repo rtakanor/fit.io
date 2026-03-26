@@ -52,6 +52,35 @@ def get_templates():
 
     query = WorkoutTemplate.query
 
+    # Currently only filtering through global templates (excluding edited templates).
+    query = query.filter(WorkoutTemplate.user_id == None)
+
+    # Filtering
+    if goal:
+        query = query.filter(WorkoutTemplate.goal.ilike(f"%{goal}%"))
+
+    if difficulty:
+        query = query.filter(WorkoutTemplate.difficulty.ilike(f"%{difficulty}%"))
+
+    if min_duration:
+        try:
+            min_duration = int(min_duration)
+            query = query.filter(WorkoutTemplate.duration >= min_duration)
+        except ValueError:
+            return jsonify({"error": "min_duration must be a number"}), 400
+        
+    if max_duration:
+        try:
+            max_duration = int(max_duration)
+            query = query.filter(WorkoutTemplate.duration <= max_duration)
+        except ValueError:
+            return jsonify ({"error": "max_duration must be a number"}), 400
+        
+    if search:
+        query = query.filter(
+            WorkoutTemplate.name.ilike(f"%{search}%")
+        )
+
 # -----------------------------------------
 # POST a new workout for the logged-in user
 # -----------------------------------------
