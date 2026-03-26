@@ -653,6 +653,18 @@
     padding: 1rem; /*reduce space for better fitting in mobile version */
   }
 
+  .section-title {
+  font-size: 1.4rem;
+}
+
+  .dashboard-panel {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
   .mobile-menu-button {  /*we add the menu button in the mobile form with the specified characteristics */
     display: inline-flex;
     align-items: center;
