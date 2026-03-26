@@ -1,0 +1,27 @@
+import { useEffect, useState } from "react";
+
+export default function TemplatesPage() {
+    const [templates, setTemplates] = useState([]);
+    const [myTemplates, setMyTemplates] = useState([]);
+    const [activeTab, setActiveTab] = useState("library");
+    const [filters, setFilters] = useState({ goal: "", difficulty: ""});
+    const [message, setMessage] = useState("");
+
+    const token = localStorage.getItem("token");
+
+    const fetchTemplates = async () => {
+        let url = "http://127.0.0.1:5000/api/workouts/templates";
+
+        const params = [];
+        if (filters.goal) params.push(`goal=${filters.goal}`);
+        if (filters.difficulty) params.push(`difficulty=${filters.difficulty}`);
+
+        if (params.length > 0) {
+            url += "?" + params.join("&");
+        }
+
+        const res = await fetch(url);
+        const data = await res.json();
+        setTemplates(data);
+    };
+};
