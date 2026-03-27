@@ -18,6 +18,7 @@ from routes.exercises import exercises_bp
 from routes.nutrition import nutrition_bp
 from routes.gamification import xp_bp
 from functools import wraps
+from services.badges import check_and_award_streak_badges
 
 app = Flask(__name__)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -294,12 +295,15 @@ def get_streak():
         if days_since > 1:
             stats.current_streak = 0
             db.session.commit()
+            
+    new_badges = check_and_award_streak_badges(user.id)
 
     return jsonify({
         "current_streak": stats.current_streak,
         "longest_streak": stats.longest_streak,
         "total_points": stats.total_points,
-        "last_activity_date": stats.last_activity_date.isoformat() if stats.last_activity_date else None
+        "last_activity_date": stats.last_activity_date.isoformat() if stats.last_activity_date else None,
+        "new_badges": new_badges
     }), 200
 
 
