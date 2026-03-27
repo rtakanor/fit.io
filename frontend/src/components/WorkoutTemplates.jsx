@@ -33,9 +33,6 @@ export default function TemplatesPage() {
         const data = await res.json();
         setMyTemplates(data);
     };
-    const data = await res.json();
-    setMyTemplates(data);
-};
 
 // Run on page load
 useEffect(() => {
@@ -74,7 +71,7 @@ const copyTemplate = async (templateId) => {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`,
             },
-            body: JSON.stringify({ template_id: templateID }),
+            body: JSON.stringify({ template_id: templateId }),
         }
     );
 
@@ -127,7 +124,7 @@ return (
         <h1 className="text-2xl font-bold mb-4">Workout Templates</h1>
 
         {/* Tabs */}
-        <div ClassName="flex gap-4 mb-4">
+        <div className="flex gap-4 mb-4">
             {/* Library tab */}
             <button
                 onClick={() => setActiveTab("library")}
@@ -156,7 +153,7 @@ return (
                     placeholder="Goal"
                     className="border p-2"
                     onChange={(e) => 
-                        setfilters({ ...filters, goal: e.target.value })
+                        setFilters({ ...filters, goal: e.target.value })
                     }
                 />
                 {/* Difficulty input */}
@@ -187,5 +184,6 @@ return (
         {activeTab === "library"
             ? renderTemplates(templates)
             : renderTemplates(myTemplates)}
-    </div>
-);
+        </div>
+    );
+}
