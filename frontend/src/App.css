@@ -705,6 +705,35 @@
   font-weight: 600;
 }
 
+/* SCRUM-56 */                                                                                                        
+.level-up-popup {                                                                                                   
+  position: fixed;                                                                                                    
+  top: 2rem;                                                                                                        
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fitio-accent-soft);
+  border: 1px solid var(--fitio-accent);
+  border-radius: var(--fitio-radius);
+  color: var(--fitio-accent-hover);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  z-index: 9999;
+  box-shadow: 0 8px 30px rgba(13, 148, 136, 0.3);
+  animation: popupFadeIn 0.3s ease;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
 .food-search-panel h2 {
   margin: 0 0 16px 0;
   font-size: 1.2rem;
