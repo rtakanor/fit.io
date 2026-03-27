@@ -63,3 +63,22 @@ const startWorkout = async (templateId) => {
     // Success message
     setMessage(data.message);
 };
+
+// Copy template to user
+const copyTemplate = async (templateId) => {
+    const res = await fetch(
+        "http://127.0.0.1:5000/api/workouts/copy-template",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ template_id: templateID }),
+        }
+    );
+
+    const data = await res.json();
+    setMessage("Template copy complete");
+    fetchMyTemplates(); // Refresh user templates
+};
