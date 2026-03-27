@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 
@@ -6,9 +7,44 @@ const Profile = ( {setIsAuthenticated }) => {
 
 
   const navigate = useNavigate();
-  const handleDeleteAccount =() => {
-    console.log("Clicked delete account"); //test to check if its triggering the function when clicked
-  };
+
+
+const handleDeleteAccount = async () => {
+
+  const confirmed = window.confirm(
+    "Are you sure you want to permanently delete your account?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+
+    const token = localStorage.getItem("authToken");
+
+    await axios.delete(
+      "http://localhost:5000/api/user/delete",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`  //deletes token when confirmed is true, goes to localstorage to find it
+        }
+      }
+    );
+
+    localStorage.removeItem("authToken");
+
+    setIsAuthenticated(false);
+
+    navigate("/login");
+
+  } catch (error) {
+
+    console.error("Error deleting account:", error);
+
+    alert("Could not delete account");
+
+  }
+
+};
 
   return (
   <div style={{ color: "#fff", textAlign: "center" }}>
