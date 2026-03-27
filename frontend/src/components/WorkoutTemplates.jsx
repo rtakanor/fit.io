@@ -24,4 +24,13 @@ export default function TemplatesPage() {
         const data = await res.json();
         setTemplates(data);
     };
+
+    // Fetches user templates
+    const fetchMyTemplates = async () => {
+        const res = await fetch("http://127.0.0.1:5000/api/workouts/templates?mine=true", {
+            headers: { Authorization: `Bearer ${token}`},
+        });
+        const data = await res.json();
+        setMyTemplates(data);
+    };
 };
