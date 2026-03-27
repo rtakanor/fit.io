@@ -19,6 +19,7 @@ from routes.nutrition import nutrition_bp
 from routes.gamification import xp_bp
 from functools import wraps
 from services.badges import check_and_award_streak_badges
+from routes.badges import badges_bp
 
 app = Flask(__name__)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -49,6 +50,7 @@ app.register_blueprint(exercises_bp)
 app.register_blueprint(xp_bp)
 app.register_blueprint(meals_bp)
 app.register_blueprint(nutrition_bp)
+app.register_blueprint(badges_bp)
 
 db.init_app(app)
 
