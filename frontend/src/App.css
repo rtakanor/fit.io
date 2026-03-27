@@ -834,6 +834,33 @@
   text-transform: capitalize;
 }
 
+.food-serving-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.food-serving-label {
+  font-size: 0.82rem;
+  color: var(--fitio-text-muted);
+}
+
+.food-serving-select {
+  min-width: 92px;
+  padding: 6px 10px;
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius-sm);
+  background: var(--fitio-bg);
+  color: var(--fitio-text);
+  font-size: 0.85rem;
+}
+
+.food-serving-select:focus {
+  outline: none;
+  border: var(--fitio-border-focus);
+}
+
 .food-result-ingredients {
   margin-top: 8px;
   padding: 8px;

@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from models import db, Workout, User
-from models.template import WorkoutTemplate
+from models.template import WorkoutTemplate, TemplateExercise
 from models.exercise import Exercise
 from models.set import Set
 from datetime import datetime
@@ -35,7 +35,73 @@ def get_workouts(current_user_email):
     ]
 
     return jsonify({"workouts": workouts_list}), 200
+ 
+# -----------------------------------------------------------------------
+# GET all template workouts and filter/browse them on specific paramaters
+# -----------------------------------------------------------------------
 
+@workouts_bp.route("/templates", methods=["GET"])
+def get_templates():
+    goal = request.args.get("goal")
+    difficulty = request.args.get("difficulty")
+    max_duration = request.args.get("max_duration")
+    min_duration = request.args.get("min_duration")
+    search = request.args.get("search")
+    sort_by = request.args.get("sort_by", "id") #default sort
+    order = request.args.get("order", "asc") #asc or desc
+
+    query = WorkoutTemplate.query
+
+    # Currently only filtering through global templates (excluding edited templates).
+    query = query.filter(WorkoutTemplate.user_id == None)
+
+    # Filtering
+    if goal:
+        query = query.filter(WorkoutTemplate.goal.ilike(f"%{goal}%"))
+
+    if difficulty:
+        query = query.filter(WorkoutTemplate.difficulty.ilike(f"%{difficulty}%"))
+
+    if min_duration:
+        try:
+            min_duration = int(min_duration)
+            query = query.filter(WorkoutTemplate.duration >= min_duration)
+        except ValueError:
+            return jsonify({"error": "min_duration must be a number"}), 400
+        
+    if max_duration:
+        try:
+            max_duration = int(max_duration)
+            query = query.filter(WorkoutTemplate.duration <= max_duration)
+        except ValueError:
+            return jsonify ({"error": "max_duration must be a number"}), 400
+        
+    if search:
+        query = query.filter(
+            WorkoutTemplate.name.ilike(f"%{search}%")
+        )
+    
+    # Sorting
+    if sort_by in ["duration", "difficulty", "goal", "name"]:
+        column = getattr(WorkoutTemplate, sort_by)
+        if order == "desc":
+            query = query.order_by(column.desc())
+        else:
+            query = query.order_by(column.asc())
+    
+    templates = query.all()
+
+    return jsonify([
+        {
+            "id": t.id,
+            "name": t.name,
+            "description": t.description,
+            "goal": t.goal,
+            "difficulty": t.difficulty,
+            "duration": t.duration
+        }
+        for t in templates
+    ]), 200
 
 # -----------------------------------------
 # POST a new workout for the logged-in user
@@ -136,4 +202,58 @@ def start_workout_from_template(current_user_email):
     return jsonify({
         "message": "Workout started from template",
         "workout_id": new_workout.id
+    }), 201
+
+# ----------------------------------------------
+# POST copy templated workouts to user's account
+# ----------------------------------------------
+
+@workouts_bp.route("/copy-template", methods=["POST"])
+@token_required
+def copy_template(current_user_email):
+    data = request.get_json() or {}
+    template_id = data.get("template_id")
+
+    if not template_id:
+        return jsonify({"error": "template_id is required"}), 400
+    
+    # Find user
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify ({"error": "User not found"}), 404
+
+    # Find template
+    template = WorkoutTemplate.query.get(template_id)
+    if not template:
+        return jsonify({"error": "Template not found"}), 404
+    
+    # Create NEW template that is owned by the user
+    new_template = WorkoutTemplate(
+        name=f"{template.name} (Custom)",
+        description=template.description,
+        goal=template.goal,
+        difficulty=template.difficulty,
+        duration=template.duration,
+        user_id=user.id
+    )
+
+    db.session.add(new_template)
+    db.session.flush()
+    
+    # Copy exercises
+    for te in template.exercises:
+        new_exercise = TemplateExercise(
+            name=te.name,
+            description=te.description,
+            sets=te.sets,
+            reps=te.reps,
+            template_id=new_template.id
+        )
+        db.session.add(new_exercise)
+
+    db.session.commit()
+
+    return jsonify({
+        "message": "Template copied successfully",
+        "template_id": new_template.id
     }), 201
