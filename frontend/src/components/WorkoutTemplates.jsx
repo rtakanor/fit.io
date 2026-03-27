@@ -33,4 +33,33 @@ export default function TemplatesPage() {
         const data = await res.json();
         setMyTemplates(data);
     };
+    const data = await res.json();
+    setMyTemplates(data);
+};
+
+// Run on page load
+useEffect(() => {
+    fetchTemplates(); // Load library templates
+    fetchMyTemplates(); // Load user's templates
+}, []);
+// [] means to only run once the page loads
+
+// Start workout from template
+const startWorkout = async (templateId) => {
+    const res = await fetch(
+        "http://127.0.0.1:5000/api/workouts/start-from-template",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            // Send template_id to backend
+            body: JSON.stringify({ template_id: templateId }),
+        }
+    );
+
+    const data = await res.json();
+    // Success message
+    setMessage(data.message);
 };
