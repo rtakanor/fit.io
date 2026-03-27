@@ -674,6 +674,37 @@
   box-sizing: border-box;
 }
 
+.xp_history {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.xp-history-title {
+  font-size: 0.85rem;                                                                                                 
+  text-transform: uppercase;                                                                                        
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.4rem;
+}
+
+.xp-history-item {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.xp-history-amount {
+  color: var(--fitio-teal, #2dd4bf);
+  font-weight: 600;
+}
+
 .food-search-panel h2 {
   margin: 0 0 16px 0;
   font-size: 1.2rem;
