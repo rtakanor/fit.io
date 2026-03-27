@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+const navigate = useNavigate();
 
 export default function TemplatesPage() {
     const [templates, setTemplates] = useState([]);
@@ -59,6 +61,8 @@ const startWorkout = async (templateId) => {
     const data = await res.json();
     // Success message
     setMessage(data.message);
+
+    navigate("/workouts");
 };
 
 // Copy template to user
@@ -92,6 +96,19 @@ const renderTemplates = (list) => (
                 <p>Goal: {t.goal}</p>
                 <p>Difficulty: {t.difficulty}</p>
                 <p>Duration: {t.duration} min</p>
+
+                {t.exercises && (
+                    <div className="mt-2">
+                        <p className="font-semibold">Exercises:</p>
+                        <ul className="list-disc ml-5 text-sm">
+                            {t.exercises.map((ex,i) => (
+                                <li key={i}>
+                                    {ex.name} ({ex.sets}x{ex.reps})
+                                    </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
 
                 <div className="flex gap-2 mt-2">
                     {/* Start workout */}

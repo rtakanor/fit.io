@@ -41,7 +41,8 @@ def get_workouts(current_user_email):
 # -----------------------------------------------------------------------
 
 @workouts_bp.route("/templates", methods=["GET"])
-def get_templates():
+@token_required
+def get_templates(current_user_email):
     goal = request.args.get("goal")
     difficulty = request.args.get("difficulty")
     max_duration = request.args.get("max_duration")
@@ -50,10 +51,17 @@ def get_templates():
     sort_by = request.args.get("sort_by", "id") #default sort
     order = request.args.get("order", "asc") #asc or desc
 
+    mine = request.args.get("mine")
+    user = User.query.filter_by(email=current_user_email).first()
     query = WorkoutTemplate.query
 
-    # Currently only filtering through global templates (excluding edited templates).
-    query = query.filter(WorkoutTemplate.user_id == None)
+    if mine == "true":
+        # RETURN ONLY user's templates
+        query = query.filter(WorkoutTemplate.user_id == user.id)
+    else:
+        # RETURN GLOBAL templates
+        query = query.filter(WorkoutTemplate.user_id == None)
+
 
     # Filtering
     if goal:
@@ -98,7 +106,16 @@ def get_templates():
             "description": t.description,
             "goal": t.goal,
             "difficulty": t.difficulty,
-            "duration": t.duration
+            "duration": t.duration,
+            "exercises": [
+                {
+                    "name": e.name,
+                    "description": e.description,
+                    "sets": e.sets,
+                    "reps": e.reps
+                }
+                for e in t.exercises
+            ]
         }
         for t in templates
     ]), 200

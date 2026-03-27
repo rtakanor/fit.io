@@ -208,6 +208,7 @@ def seed_data():
                 goal=t["goal"],
                 difficulty=t["difficulty"],
                 duration=t["duration"],
+                user_id=None
             )
 
             template.exercises = [
