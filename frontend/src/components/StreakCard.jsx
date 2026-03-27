@@ -57,10 +57,6 @@ const StreakCard = () => {
                     <p className="stat-number">{streakData.longest_streak}</p>
                     <p className="stat-label">Longest Streak</p>
                     </div>
-                <div className="stat-card">
-                    <p className="stat-number">{streakData.total_points}</p>
-                    <p className="stat-label">Total Points</p>
-                    </div>
             </div>
         </div>
     );

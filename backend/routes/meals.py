@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from models import db, Meal, User
 from routes.auth import token_required
-from routes.gamification import award_xp
+from routes.gamification import award_xp, deduct_xp
 from datetime import datetime
 from sqlalchemy import func
 
@@ -69,10 +69,11 @@ def create_meal(current_user_email):
     db.session.commit()
 
     # Award XP for creating a meal
-    award_xp(user.id, "meal")
+    xp_result =award_xp(user.id, "meal")
 
     return jsonify({
         "message": "Meal created successfully",
+        "xp": xp_result,
         "meal": {
             "id": new_meal.id,
             "food_name": new_meal.food_name,
@@ -126,6 +127,7 @@ def delete_meal(current_user_email, meal_id):
 
     db.session.delete(meal)
     db.session.commit()
+    deduct_xp(user.id, "meal") # Deduct XP for deleting a meal
 
     return jsonify({"message": "Meal deleted successfully"}), 200
 
