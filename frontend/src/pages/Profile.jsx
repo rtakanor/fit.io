@@ -20,6 +20,7 @@ const handleDeleteAccount = async () => {
   try {
 
     const token = localStorage.getItem("authToken");
+    console.log("TOKEN:", token);
 
     await axios.delete(
       "http://localhost:5000/api/user/delete",

@@ -185,6 +185,34 @@ def protected():
     }), 200
 
 
+
+# new route endpoint to delete the account of authenticated user
+@app.route("/api/user/delete", methods=["DELETE"])
+@require_auth
+def delete_account():
+
+    payload = getattr(request, "jwt_payload", {})
+    user_email = payload.get("sub")
+
+    if not user_email:
+        return jsonify({"error": "Invalid token payload"}), 401
+
+    user = User.query.filter_by(email=user_email).first()
+
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    try:
+        db.session.delete(user)
+        db.session.commit()
+
+        return jsonify({"message": "Account deleted successfully"}), 200
+
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": f"Failed to delete account: {str(e)}"}), 500
+    
+
 @app.route("/api/workouts", methods=["GET"])
 def get_workouts():
     workouts = Workout.query.order_by(Workout.date.desc()).all()
