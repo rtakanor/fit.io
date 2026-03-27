@@ -10,7 +10,7 @@ import Food from './pages/Food';
 import Activity from './pages/Activity';
 import Profile from './pages/Profile';
 import WorkoutForm from "./components/WorkoutForm";
-import WorkoutTemplates from "./WorkoutTemplates";
+import WorkoutTemplates from "./components/WorkoutTemplates";
 import './App.css';
 
 function App() {
