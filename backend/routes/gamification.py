@@ -1,7 +1,8 @@
 from flask import Blueprint, request, jsonify
 from models import db
 from models.xp import UserXP, XPHistory
-from models.user import User 
+from models.user import User
+from models.user_stats import UserStats
 from routes.auth import token_required
 
 xp_bp = Blueprint("xp_bp", __name__, url_prefix="/api/xp")
@@ -14,18 +15,26 @@ XP_AMOUNTS = {
 
 LEVEL_THRESHOLDS = [
     0,
-    100,
-    250,
+    200,
     500,
     1000,
     2000,
-    5000
+    3500,
+    5500,
+    8000,
+    12000,
+    18000,
 ]
 
 def award_xp(user_id, activity_type):
     xp_amount = XP_AMOUNTS.get(activity_type, 0)
     if xp_amount == 0:
-        return
+        return {"leveled_up": False, "new_level": None, "xp_earned": 0}
+    
+    # Apply streak multiplier (streak >= 3 = 1.5x XP)
+    user_stats = UserStats.query.filter_by(user_id=user_id).first()
+    if user_stats and user_stats.current_streak >= 3:
+        xp_amount = int(xp_amount * 1.5)
     
     # Update user's total XP
     user_xp = UserXP.query.filter_by(user_id=user_id).first()
@@ -34,12 +43,27 @@ def award_xp(user_id, activity_type):
         db.session.add(user_xp)
 
     # Add XP to user's total
+    old_level = user_xp.level
     user_xp.total_xp += xp_amount
+
+    # Check for level up
+    new_level = old_level
+    for i, threshold in enumerate(LEVEL_THRESHOLDS):
+        if user_xp.total_xp >= threshold:
+            new_level = i + 1
+    new_level = min(new_level, len(LEVEL_THRESHOLDS))  # Cap level at max defined
+    user_xp.level = new_level
 
     # Record this event in history 
     history = XPHistory(user_id=user_id, activity_type=activity_type, xp_amount=xp_amount)
     db.session.add(history)
     db.session.commit()
+
+    return {
+        "leveled_up": new_level > old_level,
+        "new_level": new_level,
+        "xp_earned": xp_amount
+    }
 
 @xp_bp.route("/", methods=["GET"])
 @token_required
