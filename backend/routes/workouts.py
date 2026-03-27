@@ -57,6 +57,7 @@ def get_templates(current_user_email):
 
     if mine == "true":
         # RETURN ONLY user's templates
+        user = User.query.filter_by(email=current_user_email).first()
         query = query.filter(WorkoutTemplate.user_id == user.id)
     else:
         # RETURN GLOBAL templates

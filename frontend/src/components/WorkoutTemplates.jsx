@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-const navigate = useNavigate();
 
 export default function TemplatesPage() {
     const [templates, setTemplates] = useState([]);
@@ -8,8 +7,9 @@ export default function TemplatesPage() {
     const [activeTab, setActiveTab] = useState("library");
     const [filters, setFilters] = useState({ goal: "", difficulty: ""});
     const [message, setMessage] = useState("");
+    const navigate = useNavigate();
 
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("authToken");
 
     const fetchTemplates = async () => {
         let url = "http://127.0.0.1:5000/api/workouts/templates";
@@ -22,9 +22,18 @@ export default function TemplatesPage() {
             url += "?" + params.join("&");
         }
 
-        const res = await fetch(url);
+        const res = await fetch(url, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
         const data = await res.json();
-        setTemplates(data);
+        if (Array.isArray(data)) {
+            setTemplates(data);
+        } else {
+            console.error("Unexpected response:", data);
+            setTemplates([]); // prevents crash
+        }
     };
 
     // Fetches user templates
