@@ -69,10 +69,11 @@ def create_meal(current_user_email):
     db.session.commit()
 
     # Award XP for creating a meal
-    award_xp(user.id, "meal")
+    xp_result =award_xp(user.id, "meal")
 
     return jsonify({
         "message": "Meal created successfully",
+        "xp": xp_result,
         "meal": {
             "id": new_meal.id,
             "food_name": new_meal.food_name,

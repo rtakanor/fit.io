@@ -135,10 +135,11 @@ def create_workouts(current_user_email):
     db.session.commit()
 
     # Award XP for creating a workout
-    award_xp(user.id, "workout")
+    xp_result = award_xp(user.id, "workout")
 
     return jsonify({
         "message": "Workout created successfully",
+        "xp": xp_result,
         "workout": {
             "id": new_workout.id,
             "date": new_workout.date.strftime("%Y-%m-%d %H:%M:%S"),
