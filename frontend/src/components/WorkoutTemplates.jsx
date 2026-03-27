@@ -82,3 +82,40 @@ const copyTemplate = async (templateId) => {
     setMessage("Template copy complete");
     fetchMyTemplates(); // Refresh user templates
 };
+
+// Render Template Cards
+const renderTemplates = (list) => (
+    <div className="grid gap-4">
+        {/* Loop through templates */}
+        {list.map((t) => (
+            <div key={t.id} className="border p-4 rounded shadow">
+                {/* Template info */}
+                <h2 className="text-xl font-semibold">{t.name}</h2>
+                <p>{t.description}</p>
+                <p>Goal: {t.goal}</p>
+                <p>Difficulty: {t.difficulty}</p>
+                <p>Duration: {t.duration} min</p>
+
+                <div className="flex gap-2 mt-2">
+                    {/* Start workout */}
+                    <button
+                        onClick={() => startWorkout(t.id)}
+                        className="bg-green-500 text-white px-3 py-1 rounded"
+                        >
+                            Start
+                        </button>
+                        
+                        {/* Only show copy button in lirary tab */}
+                        {activeTab === "library" && (
+                            <button
+                                onClick={() => copyTemplate(t.id)}
+                                className="bg-purple-500 text-white px-3 py-1 rounded"
+                                >
+                                    Copy
+                                </button>
+                        )}
+                </div>
+            </div>
+        ))}
+    </div>
+);
