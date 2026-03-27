@@ -11,6 +11,7 @@ function MealForm({ onAddMeal }) {
 
     const [errors, setErrors] = useState({})
     const [xpEarned, setXpEarned] = useState(0)
+    const [levelUp, setLevelUp] = useState(null)
 
     const handleChange = (e) => {
         setFormData({
@@ -29,16 +30,20 @@ function MealForm({ onAddMeal }) {
         return newErrors
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
         setXpEarned(0) // Reset XP earned on new submission
+        setLevelUp(null)
         const newErrors = validate()
         setErrors(newErrors)
         if (Object.keys(newErrors).length > 0) return
         const mealData = { ...formData }
-        onAddMeal(mealData)
+        const result = await onAddMeal(mealData)
         setXpEarned(10) // Award XP earned for logging a meal
-        console.log('Meal logged:', mealData)
+        if (result?.xp?.leveled_up) {
+            setLevelUp(result.xp.new_level)
+            setTimeout(() => setLevelUp(null), 4000) // Clear level up message after 4 seconds
+        }
         setFormData({ food_name: '', calories: '', protein: '', carbs: '', fats: '' })
         setErrors({})
     }
@@ -75,6 +80,11 @@ function MealForm({ onAddMeal }) {
                 <button type="submit">Log Meal</button>
             </form>
             {xpEarned > 0 && (<p className="xp-earned">+{xpEarned} XP Earned!</p>)}
+            {levelUp && (
+                <div className= "level-up-popup">
+                    Level Up! You reached Level {levelUp}!
+                </div>
+            )}
         </div>
     )
 }
