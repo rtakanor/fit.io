@@ -64,6 +64,31 @@ def award_xp(user_id, activity_type):
         "new_level": new_level,
         "xp_earned": xp_amount
     }
+def deduct_xp(user_id, activity_type):
+    xp_amount = XP_AMOUNTS.get(activity_type, 0)
+    if xp_amount == 0:
+        return
+
+    user_xp = UserXP.query.filter_by(user_id=user_id).first()
+    if not user_xp:
+        return
+
+    user_xp.total_xp = max(0, user_xp.total_xp - xp_amount)
+
+    # Recalculate level based on new total
+    new_level = 1
+    for i, threshold in enumerate(LEVEL_THRESHOLDS):
+        if user_xp.total_xp >= threshold:
+            new_level = i + 1
+    user_xp.level = min(new_level, len(LEVEL_THRESHOLDS))
+
+    # Remove most recent matching history entry
+    history = XPHistory.query.filter_by(user_id=user_id, activity_type=activity_type)\
+        .order_by(XPHistory.earned_at.desc()).first()
+    if history:
+        db.session.delete(history)
+
+    db.session.commit()
 
 @xp_bp.route("/", methods=["GET"])
 @token_required
