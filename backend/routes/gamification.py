@@ -88,9 +88,23 @@ def get_xp(current_user_email):
         xp_to_next_level = 0
         progress_percentage = 100
     
+    recent_history = XPHistory.query.filter_by(user_id=user.id)\
+        .order_by(XPHistory.earned_at.desc())\
+        .limit(3).all()
+    
+    history_list = [
+        {
+            "activity_type": h.activity_type,
+            "xp_amount": h.xp_amount,
+            "earned_at": h.earned_at.strftime("%Y-%m-%d")
+        }
+        for h in recent_history
+    ]
+    
     return jsonify({
         "total_xp": total_xp,
         "level": level,
         "xp_to_next_level": max(xp_to_next_level, 0),
-        "progress_percentage": min(max(progress_percentage, 0), 100)
+        "progress_percentage": min(max(progress_percentage, 0), 100),
+        "recent_history": history_list
     }), 200
