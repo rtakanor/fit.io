@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import RecentFoods from './RecentFoods'
 
 function MealForm({ onAddMeal }) {
     const [formData, setFormData] = useState({
@@ -11,12 +12,28 @@ function MealForm({ onAddMeal }) {
 
     const [errors, setErrors] = useState({})
     const [xpEarned, setXpEarned] = useState(0)
+    const [levelUp, setLevelUp] = useState(null)
 
     const handleChange = (e) => {
         setFormData({
             ...formData,
             [e.target.name]: e.target.value
         })
+    }
+
+    /**
+     * Handle when user clicks a recent food
+     * Populates form with the food's saved macros
+     */
+    const handleSelectFood = (food) => {
+        setFormData({
+            food_name: food.food_name,
+            calories: food.calories.toString(),
+            protein: food.protein.toString(),
+            carbs: food.carbs.toString(),
+            fats: food.fats.toString()
+        })
+        setErrors({})
     }
 
     const validate = () => {
@@ -29,16 +46,20 @@ function MealForm({ onAddMeal }) {
         return newErrors
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
         setXpEarned(0) // Reset XP earned on new submission
+        setLevelUp(null)
         const newErrors = validate()
         setErrors(newErrors)
         if (Object.keys(newErrors).length > 0) return
         const mealData = { ...formData }
-        onAddMeal(mealData)
+        const result = await onAddMeal(mealData)
         setXpEarned(10) // Award XP earned for logging a meal
-        console.log('Meal logged:', mealData)
+        if (result?.xp?.leveled_up) {
+            setLevelUp(result.xp.new_level)
+            setTimeout(() => setLevelUp(null), 4000) // Clear level up message after 4 seconds
+        }
         setFormData({ food_name: '', calories: '', protein: '', carbs: '', fats: '' })
         setErrors({})
     }
@@ -46,6 +67,10 @@ function MealForm({ onAddMeal }) {
     return (
         <div className="meal-form">
             <h2>Log a Meal</h2>
+            
+            {/* Recent Foods Quick Access Section */}
+            <RecentFoods onSelectFood={handleSelectFood} limit={8} />
+            
             <form onSubmit={handleSubmit} noValidate>
                 <div className="field">
                     <label>Food Name</label>
@@ -75,6 +100,11 @@ function MealForm({ onAddMeal }) {
                 <button type="submit">Log Meal</button>
             </form>
             {xpEarned > 0 && (<p className="xp-earned">+{xpEarned} XP Earned!</p>)}
+            {levelUp && (
+                <div className= "level-up-popup">
+                    Level Up! You reached Level {levelUp}!
+                </div>
+            )}
         </div>
     )
 }

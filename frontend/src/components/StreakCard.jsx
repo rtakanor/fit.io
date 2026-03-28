@@ -21,8 +21,29 @@ const StreakCard = () => {
         });
     }, []);
 
-    if (loading) return <p style={{ color: 'var(--color-text-muted)' }}>Loading streak...</p>;
-    if (error) return <p style={{ color: '#f87171' }}>{error}</p>;
+    if (loading) {
+        return (
+        <div className="dashboard-panel">
+            <h2 className="section-title">Your Stats</h2>   {/*returns not only loading text but also section of panel title */}
+            <div className="stat-grid">
+                <div className="stat-card skeleton"></div>
+                <div className="stat-card skeleton"></div> {/* simulation of loading card for better visuals*/}
+                <div className="stat-card skeleton"></div>
+                </div>
+        </div>
+        );
+    }
+
+
+
+    if (error) {
+        return (
+        <div className="dashboard-panel">
+            <h2 className="section-title">Your Stats</h2>
+            <p style={{ color: '#f87171' }}>{error}</p>
+        </div>
+        );
+    }
 
     return (
         <div className="dashboard-panel">
@@ -35,10 +56,6 @@ const StreakCard = () => {
                 <div className="stat-card">
                     <p className="stat-number">{streakData.longest_streak}</p>
                     <p className="stat-label">Longest Streak</p>
-                    </div>
-                <div className="stat-card">
-                    <p className="stat-number">{streakData.total_points}</p>
-                    <p className="stat-label">Total Points</p>
                     </div>
             </div>
         </div>

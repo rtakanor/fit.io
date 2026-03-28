@@ -24,7 +24,10 @@ export function useMeals() {
     axios.post(`${API_BASE}/api/meals/`, mealData, {
       headers: { Authorization: `Bearer ${token}` } 
     })
-    .then(() => fetchMeals())
+    .then(res => {
+      fetchMeals();
+      return res.data;
+    })
     .catch(err => console.error('Failed to add meal:', err));
   };
   

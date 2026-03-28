@@ -1,35 +1,96 @@
+import {useState} from 'react';
 import { NavLink , useNavigate } from 'react-router-dom';
-import { Home, Coffee, Activity, User, LogOut, Dumbbell, BookOpen } from 'lucide-react';
+import { Home, Coffee, Activity, User, LogOut, BookOpen, Dumbbell, Menu, X } from 'lucide-react';
 
 
 const Sidebar = ({setIsAuthenticated}) => {
+ //state to know if the sidebar in the mobile is opened
+  const [isOpen, setIsOpen] = useState(false);
 
   const navigate = useNavigate();
+
   const handleLogout = () => {  //remove item function token from localstorage
     localStorage.removeItem('authToken');
     setIsAuthenticated(false);
+    setIsOpen(false);
     navigate('/login');
+  };
+ //function to re use to close the sidebar that will be used later
+  const closeSidebar = () => {
+    setIsOpen(false);
   };
 
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand">
-        Fit.io
-        </div>
+    <>
+
+    {/* display panel button that will only be shown in mobile with CSS*/}
+    <button
+      className= "mobile-menu-button" 
+      onClick= {() => setIsOpen(true)}
+      aria-label= "Open menu" 
+      >
+        <Menu size= {22} />
+      
+      </button>
+
+    {/* Overlay darker when sidebar is opened*/}
+      {isOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={closeSidebar}
+        ></div>
+      )}
+
+      {/* main Sidebar */}
+    <aside className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
+      <div className= "sidebar-top">
+        <div className="sidebar-brand">Fit.io</div>
+
+        <button
+          className= "sidebar-close-button"
+          onClick= {closeSidebar}
+          aria-label= "Close menu"
+        >
+          <X size= {22} />
+        </button>
+      </div>
+
+        {/* main nav */}
         <nav className="sidebar-nav">
-        <NavLink to="/" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"} end>
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              isActive ? 'sidebar-link active' : 'sidebar-link'
+            }
+            onClick={closeSidebar}
+          >
           <Home size={20} /> Home
         </NavLink>
-        <NavLink to="/food" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
+
+        <NavLink to="/food" 
+        className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+          onClick={closeSidebar} >
           <Coffee size={20} /> Food
         </NavLink>
-        <NavLink to="/activity" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
+
+        <NavLink to="/activity" 
+        className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+        onClick={closeSidebar}>
           <Activity size={20} /> Activity
+
         </NavLink>
-        <NavLink to="/profile" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
+        <NavLink to="/profile" 
+          className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+          onClick= {closeSidebar}>
+
           <User size={20} /> Profile
         </NavLink>
-        <NavLink to="/workouts" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
+
+        <NavLink to="/workouts" 
+          className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
+          onClick= {closeSidebar}>
+          
           <Dumbbell size={20} /> Workouts
         </NavLink>
         <NavLink to="/templates" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
@@ -45,6 +106,7 @@ const Sidebar = ({setIsAuthenticated}) => {
         </button>
       </div>
     </aside>
+    </>
   );
 };
 

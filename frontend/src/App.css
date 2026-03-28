@@ -37,6 +37,7 @@
   box-sizing: border-box;
 }
 
+
 /* Sidebar – bordered box */
 .app-sidebar {
   width: 220px;
@@ -93,10 +94,31 @@
 .app-main {
   flex: 1;
   padding: 32px;
+  min-width: 0;
   background: var(--fitio-bg);
   color: var(--fitio-text);
-  overflow: auto;
+  overflow-x: hidden;  /* makes y able to scroll up and down but x hidden means cant scroll to the sides */
+  overflow-y:auto ;
+  animation: fadeIn 1s ease;
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
 
 /* Home view – bordered box */
 .app-home-box {
@@ -441,6 +463,13 @@
   margin: 6px 0 0 0;
 }
 
+.skeleton {
+  height: 80px;
+  opacity: 0.4;
+  border-radius: var(--fitio-radius-sm);
+  background: rgba(255,255,255,0.05);
+}
+
 
 /* Shared form card used by auth screens like Login/Register */
 .form-card {
@@ -643,6 +672,66 @@
   border-radius: var(--fitio-radius);
   padding: 24px;
   box-sizing: border-box;
+}
+
+.xp_history {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.xp-history-title {
+  font-size: 0.85rem;                                                                                                 
+  text-transform: uppercase;                                                                                        
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.4rem;
+}
+
+.xp-history-item {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.xp-history-amount {
+  color: var(--fitio-teal, #2dd4bf);
+  font-weight: 600;
+}
+
+/* SCRUM-56 */                                                                                                        
+.level-up-popup {                                                                                                   
+  position: fixed;                                                                                                    
+  top: 2rem;                                                                                                        
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fitio-accent-soft);
+  border: 1px solid var(--fitio-accent);
+  border-radius: var(--fitio-radius);
+  color: var(--fitio-accent-hover);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  z-index: 9999;
+  box-shadow: 0 8px 30px rgba(13, 148, 136, 0.3);
+  animation: popupFadeIn 0.3s ease;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 .food-search-panel h2 {
@@ -876,4 +965,105 @@
 .food-add-btn:hover {
   background: var(--fitio-accent-hover);
   border-color: var(--fitio-border-focus);
+}
+
+
+/* SIDEBAR SECTION*/
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/*  make the button dissapear for desktop and appear for mobile  */
+
+.mobile-menu-button,
+.sidebar-close-button {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {   /* when the screen of the divice is max 768px then do that*/
+  .app-main {
+    padding: 1rem; /*reduce space for better fitting in mobile version */
+  }
+
+  .section-title {
+  font-size: 1.4rem;
+}
+
+  .dashboard-panel {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .mobile-menu-button {  /*we add the menu button in the mobile form with the specified characteristics */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1100;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .sidebar-close-button {   /* shows the closing button*/
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1200;
+    width: min(82vw, 320px);
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1150;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  /*change size of dashboard streak stats for mobile better visualisation*/
+  .streak-stats {
+    flex-direction: column;
+    width: 100% ;
+  }
+
+  .streak-card {
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
+  .streak-stat {
+   padding: 14px;
+   width: 100%;
+  }
 }

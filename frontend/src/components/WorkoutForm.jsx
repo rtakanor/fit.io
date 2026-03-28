@@ -15,6 +15,7 @@ function WorkoutForm({ token }) {
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [xpEarned, setXpEarned] = useState(0) // State to track XP earned from logging a workout
+    const [levelUp, setLevelUp] = useState(null) // State to track if user leveled up from logging a workout
 
     // Updates formData with our fields
     const handleChange = (e) => {
@@ -114,6 +115,12 @@ function WorkoutForm({ token }) {
         
         alert("Workout logged successfully!")
         setXpEarned(25) // Award XP for logging a workout
+
+        const xpResult = workoutData?.xp
+        if (xpResult?.leveled_up) {
+            setLevelUp(xpResult.new_level)
+            setTimeout(() => setLevelUp(null), 4000) // Clear level up message after 4 seconds
+        }
         // Reset form
         setFormData({
             notes: "",
@@ -195,6 +202,11 @@ return (
             </button>
         </form>
         {xpEarned > 0 && (<p className="xp-earned">+{xpEarned} XP Earned!</p>)}
+        {levelUp && (
+            <div className="level-up-popup">
+                Level Up! You reached Level {levelUp}!
+            </div>
+        )}
     </div>
     )
 }

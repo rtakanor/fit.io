@@ -153,8 +153,8 @@ button:focus-visible {
   display: grid;
   /* Uses CSS Grid to arrange stat cards in rows and columns */
 
-  grid-template-columns: repeat(3, 1fr);
-  /* Creates 3 equal-width columns */
+  grid-template-columns: repeat(2, 1fr);
+  /* Creates 2 equal-width columns */
 
   gap: 1.5rem;
   /* Adds spacing between the cards */
