@@ -10,6 +10,8 @@ import Food from './pages/Food';
 import Activity from './pages/Activity';
 import Profile from './pages/Profile';
 import WorkoutForm from "./components/WorkoutForm";
+import WorkoutTemplates from "./components/WorkoutTemplates";
+import WorkoutDetails from "./pages/WorkoutDetails";
 import './App.css';
 
 function App() {
@@ -47,6 +49,8 @@ function App() {
               <Route path="activity" element={<Activity />} />
               <Route path="profile" element={<Profile setIsAuthenticated={setIsAuthenticated} />} />
               <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
+              <Route path="templates" element={<WorkoutTemplates />} />
+              <Route path="workouts/:id" element={<WorkoutDetails />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
