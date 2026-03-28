@@ -6,6 +6,29 @@ from models.badge_award import BadgeAward
 from models.workout import Workout
 from models.user_stats import UserStats
 
+def badge_to_dict(badge: BadgeDefinition) -> dict:
+    return {
+        "code": badge.code,
+        "name": badge.name,
+        "description": badge.description,
+    }
+    
+def award_badge_and_get_details(user_id: int, badge_code: str) -> dict | None:
+    """
+    Same as award_badge_if_needed, but returns the badge details dict
+    if awarded now, otherwise returns None.
+    """
+    badge = BadgeDefinition.query.filter_by(code=badge_code, is_active=True).first()
+    if not badge:
+        return None
+
+    db.session.add(BadgeAward(user_id=user_id, badge_id=badge.id))
+    try:
+        db.session.commit()
+        return badge_to_dict(badge)
+    except IntegrityError:
+        db.session.rollback()
+        return None
 
 def award_badge_if_needed(user_id: int, badge_code: str) -> bool:
     """
