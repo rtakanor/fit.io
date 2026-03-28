@@ -148,7 +148,8 @@ def create_workouts(current_user_email):
             "date": new_workout.date.strftime("%Y-%m-%d %H:%M:%S"),
             "notes": new_workout.notes,
             "new_badges": new_badges
-        }
+        },
+        "new_badges": new_badges,
     }), 201
 
 # ----------------------------------------------
