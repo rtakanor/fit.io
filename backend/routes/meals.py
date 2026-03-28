@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from models import db, Meal, User
 from routes.auth import token_required
 from routes.gamification import award_xp, deduct_xp
+from services.food_tracking_service import FoodTrackingService
 from datetime import datetime
 from sqlalchemy import func
 
@@ -67,6 +68,16 @@ def create_meal(current_user_email):
 
     db.session.add(new_meal)
     db.session.commit()
+
+    # Track food frequency for recent/frequent foods feature
+    FoodTrackingService.track_food_entry(
+        user_id=user.id,
+        food_name=food_name,
+        protein=protein,
+        carb=carb,
+        fat=fat,
+        calorie=calorie
+    )
 
     # Award XP for creating a meal
     xp_result =award_xp(user.id, "meal")
@@ -161,4 +172,65 @@ def update_meal(current_user_email, meal_id):
             "fats": meal.fat,
             "date": meal.date.strftime("%Y-%m-%d %H:%M:%S")
         }
+    }), 200
+
+
+@meals_bp.route("/recent-foods", methods=["GET"])
+@token_required
+def get_recent_foods(current_user_email):
+    """
+    Get recently logged foods for quick re-logging.
+    Combines recent and frequent foods with intelligent scoring.
+    
+    Query Parameters:
+        limit: Maximum number of foods to return (default: 8)
+    """
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+    
+    limit = request.args.get("limit", 8, type=int)
+    limit = min(max(limit, 1), 20)  # Enforce bounds: 1-20
+    
+    # Get top foods combining recency and frequency
+    top_foods = FoodTrackingService.get_top_foods(user.id, limit=limit)
+    
+    foods_data = [FoodTrackingService.serialize_food(food) for food in top_foods]
+    
+    return jsonify({
+        "recent_foods": foods_data,
+        "count": len(foods_data)
+    }), 200
+
+
+@meals_bp.route("/frequent-foods", methods=["GET"])
+@token_required
+def get_frequent_foods(current_user_email):
+    """
+    Get most frequently logged foods.
+    
+    Query Parameters:
+        limit: Maximum number of foods to return (default: 5)
+        min_frequency: Minimum number of logs required (default: 2)
+    """
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+    
+    limit = request.args.get("limit", 5, type=int)
+    min_frequency = request.args.get("min_frequency", 2, type=int)
+    limit = min(max(limit, 1), 20)
+    min_frequency = max(min_frequency, 1)
+    
+    frequent_foods = FoodTrackingService.get_frequent_foods(
+        user.id,
+        limit=limit,
+        min_frequency=min_frequency
+    )
+    
+    foods_data = [FoodTrackingService.serialize_food(food) for food in frequent_foods]
+    
+    return jsonify({
+        "frequent_foods": foods_data,
+        "count": len(foods_data)
     }), 200
