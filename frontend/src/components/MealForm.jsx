@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import RecentFoods from './RecentFoods'
 
 function MealForm({ onAddMeal }) {
     const [formData, setFormData] = useState({
@@ -18,6 +19,21 @@ function MealForm({ onAddMeal }) {
             ...formData,
             [e.target.name]: e.target.value
         })
+    }
+
+    /**
+     * Handle when user clicks a recent food
+     * Populates form with the food's saved macros
+     */
+    const handleSelectFood = (food) => {
+        setFormData({
+            food_name: food.food_name,
+            calories: food.calories.toString(),
+            protein: food.protein.toString(),
+            carbs: food.carbs.toString(),
+            fats: food.fats.toString()
+        })
+        setErrors({})
     }
 
     const validate = () => {
@@ -51,6 +67,10 @@ function MealForm({ onAddMeal }) {
     return (
         <div className="meal-form">
             <h2>Log a Meal</h2>
+            
+            {/* Recent Foods Quick Access Section */}
+            <RecentFoods onSelectFood={handleSelectFood} limit={8} />
+            
             <form onSubmit={handleSubmit} noValidate>
                 <div className="field">
                     <label>Food Name</label>
