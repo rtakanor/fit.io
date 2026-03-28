@@ -5,7 +5,15 @@ export default function TemplatesPage() {
     const [templates, setTemplates] = useState([]);
     const [myTemplates, setMyTemplates] = useState([]);
     const [activeTab, setActiveTab] = useState("library");
-    const [filters, setFilters] = useState({ goal: "", difficulty: ""});
+    const [filters, setFilters] = useState({
+        goal: "",
+        difficulty: "",
+        min_duration: "",
+        max_duration: "",
+        search: "",
+        sort_by: "",
+        order: "asc"
+    });
     const [message, setMessage] = useState("");
     const navigate = useNavigate();
 
@@ -17,6 +25,11 @@ export default function TemplatesPage() {
         const params = [];
         if (filters.goal) params.push(`goal=${filters.goal}`);
         if (filters.difficulty) params.push(`difficulty=${filters.difficulty}`);
+        if (filters.min_duration) params.push(`min_duration=${filters.min_duration}`);
+        if (filters.max_duration) params.push(`max_duration=${filters.max_duration}`);
+        if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`);
+        if (filters.sort_by) params.push(`sort_by=${filters.sort_by}`);
+        if (filters.order) params.push(`order=${filters.order}`);
 
         if (params.length > 0) {
             url += "?" + params.join("&");
@@ -71,7 +84,7 @@ const startWorkout = async (templateId) => {
     // Success message
     setMessage(data.message);
 
-    navigate("/workouts");
+    navigate(`/workouts/${data.workout_id}`);
 };
 
 // Copy template to user
@@ -173,32 +186,109 @@ return (
         </div>
         {/* Filters (only lirary) */}
         {activeTab === "library" && (
-            <div className="flex gap-2 mb-4">
-                {/* Goal input */}
+            <div className="flex flex-wrap gap-2 mb-4">
+
+                {/* Search */}
                 <input
-                    placeholder="Goal"
+                    placeholder="Search..."
                     className="border p-2"
-                    onChange={(e) => 
-                        setFilters({ ...filters, goal: e.target.value })
-                    }
+                    onChange={(e) =>
+                    setFilters({ ...filters, search: e.target.value })
+                }
                 />
-                {/* Difficulty input */}
-                <input
-                    placeholder="Difficulty"
-                    className="border p-2"
-                    onChange={(e) => 
-                        setFilters({ ...filters, difficulty: e.target.value})
-                    }
-                />
-                {/* Apply filters */}
-                <button
-                    onClick={fetchTemplates}
-                    className="bg-blue-500 text-white px-4 py-2 rounded"
-                    >
-                        Apply Filters
-                    </button>
-                </div>
-        )}
+
+            {/* Goal */}
+            <input
+                placeholder="Goal"
+                className="border p-2"
+                onChange={(e) =>
+                setFilters({ ...filters, goal: e.target.value })
+            }
+            />
+
+        {/* Difficulty */}
+        <input
+            placeholder="Difficulty"
+            className="border p-2"
+            onChange={(e) =>
+                setFilters({ ...filters, difficulty: e.target.value })
+            }
+        />
+
+        {/* Min Duration */}
+        <input
+            type="number"
+            placeholder="Min Duration"
+            className="border p-2"
+            onChange={(e) =>
+                setFilters({ ...filters, min_duration: e.target.value })
+            }
+        />
+
+        {/* Max Duration */}
+        <input
+            type="number"
+            placeholder="Max Duration"
+            className="border p-2"
+            onChange={(e) =>
+                setFilters({ ...filters, max_duration: e.target.value })
+            }
+        />
+
+        {/* Sort By */}
+        <select
+            className="border p-2"
+            onChange={(e) =>
+                setFilters({ ...filters, sort_by: e.target.value })
+            }
+        >
+            <option value="">Sort By</option>
+            <option value="duration">Duration</option>
+            <option value="difficulty">Difficulty</option>
+            <option value="goal">Goal</option>
+            <option value="name">Name</option>
+        </select>
+
+        {/* Order */}
+        <select
+            className="border p-2"
+            onChange={(e) =>
+                setFilters({ ...filters, order: e.target.value })
+            }
+        >
+            <option value="asc">Asc</option>
+            <option value="desc">Desc</option>
+        </select>
+
+        {/* Apply */}
+        <button
+            onClick={fetchTemplates}
+            className="bg-blue-500 text-white px-4 py-2 rounded"
+        >
+            Apply
+        </button>
+
+        {/* Reset */}
+        <button
+            onClick={() => {
+                setFilters({
+                    goal: "",
+                    difficulty: "",
+                    min_duration: "",
+                    max_duration: "",
+                    search: "",
+                    sort_by: "",
+                    order: "asc"
+                });
+                fetchTemplates();
+            }}
+            className="bg-gray-400 text-white px-4 py-2 rounded"
+        >
+            Reset
+        </button>
+
+    </div>
+)}
         {/* Message */}
         {message && (
             <div className="mb-4 p-2 bg-green-100 text-green-700 rounded">
