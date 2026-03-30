@@ -1,0 +1,142 @@
+/* Home-only: today's nutrition + aggregate counts (moved from Profile) */
+
+.home-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .home-stats-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-stat-card {
+  padding: 1.25rem 1.35rem;
+  text-align: left;
+  background: rgba(30, 41, 59, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.home-stat-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.home-stat-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.home-stat-card__hint {
+  margin: 0 0 0.85rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.home-today-kcal {
+  margin: 0 0 0.85rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.home-today-kcal__unit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.home-macro-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.home-macro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.home-macro-pill__l {
+  opacity: 0.8;
+  font-size: 0.7rem;
+}
+
+.home-macro-pill--p {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fde68a;
+}
+
+.home-macro-pill--c {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
+
+.home-macro-pill--f {
+  background: rgba(167, 139, 250, 0.12);
+  color: #ddd6fe;
+}
+
+.home-inline-link {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #5eead4;
+  text-decoration: none;
+}
+
+.home-inline-link:hover {
+  color: #99f6e4;
+  text-decoration: underline;
+}
+
+.home-glance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.home-glance-cell {
+  padding: 0.85rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.home-glance-cell__label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 0.35rem;
+}
+
+.home-glance-cell__val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+}

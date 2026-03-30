@@ -1,34 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
-import { Link, useNavigate } from 'react-router-dom';
-import {
-  Award,
-  Flame,
-  LogOut,
-  Mail,
-  Sparkles,
-  Target,
-  TrendingUp,
-  User as UserIcon,
-  UtensilsCrossed,
-  Zap,
-} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Award, LogOut, Mail, User as UserIcon } from 'lucide-react';
 import './Profile.css';
 
 const API_BASE = 'http://localhost:5000';
-
-const LEVEL_TITLES = [
-  '',
-  'Starter',
-  'Mover',
-  'Regular',
-  'Active',
-  'Fit',
-  'Strong',
-  'Athletic',
-  'Elite',
-  'Peak',
-];
 
 function initialsFromName(name) {
   if (!name || typeof name !== 'string') return '?';
@@ -46,13 +22,7 @@ const Profile = ({ setIsAuthenticated }) => {
 
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
-  const [xp, setXp] = useState(null);
-  const [streak, setStreak] = useState(null);
   const [badges, setBadges] = useState([]);
-  const [mealCount, setMealCount] = useState(0);
-  const [workoutCount, setWorkoutCount] = useState(0);
-  const [today, setToday] = useState({ calories: 0, protein: 0, carbs: 0, fats: 0 });
-  const [xpBarWidth, setXpBarWidth] = useState(0);
 
   const authHeaders = useCallback(() => {
     const token = localStorage.getItem('authToken');
@@ -61,7 +31,7 @@ const Profile = ({ setIsAuthenticated }) => {
       : {};
   }, []);
 
-  const loadDashboard = useCallback(async () => {
+  const loadProfile = useCallback(async () => {
     const token = localStorage.getItem('authToken');
     if (!token) {
       setLoading(false);
@@ -70,14 +40,9 @@ const Profile = ({ setIsAuthenticated }) => {
     setLoading(true);
     setLoadError('');
     try {
-      const [pRes, xRes, sRes, bRes, mRes, wRes, dRes] = await Promise.all([
+      const [pRes, bRes] = await Promise.all([
         fetch(`${API_BASE}/api/protected`, { headers: authHeaders() }),
-        fetch(`${API_BASE}/api/xp/`, { headers: authHeaders() }),
-        fetch(`${API_BASE}/api/user/streak`, { headers: authHeaders() }),
         fetch(`${API_BASE}/api/badges/`, { headers: authHeaders() }),
-        fetch(`${API_BASE}/api/meals/`, { headers: authHeaders() }),
-        fetch(`${API_BASE}/api/workouts/`, { headers: authHeaders() }),
-        fetch(`${API_BASE}/api/meals/daily-totals`, { headers: authHeaders() }),
       ]);
 
       if (pRes.ok) {
@@ -88,35 +53,11 @@ const Profile = ({ setIsAuthenticated }) => {
         setLoadError('Could not load account.');
       }
 
-      if (xRes.ok) setXp(await xRes.json());
-      else setXp(null);
-
-      if (sRes.ok) setStreak(await sRes.json());
-      else setStreak(null);
-
       if (bRes.ok) {
         const raw = await bRes.json();
         setBadges(Array.isArray(raw) ? raw : []);
-      } else setBadges([]);
-
-      if (mRes.ok) {
-        const m = await mRes.json();
-        setMealCount((m.meals || []).length);
-      } else setMealCount(0);
-
-      if (wRes.ok) {
-        const w = await wRes.json();
-        setWorkoutCount((w.workouts || []).length);
-      } else setWorkoutCount(0);
-
-      if (dRes.ok) {
-        const d = await dRes.json();
-        setToday({
-          calories: Number(d.calories) || 0,
-          protein: Number(d.protein) || 0,
-          carbs: Number(d.carbs) || 0,
-          fats: Number(d.fats) || 0,
-        });
+      } else {
+        setBadges([]);
       }
     } catch {
       setLoadError('Network error loading profile.');
@@ -126,17 +67,8 @@ const Profile = ({ setIsAuthenticated }) => {
   }, [authHeaders]);
 
   useEffect(() => {
-    loadDashboard();
-  }, [loadDashboard]);
-
-  useEffect(() => {
-    if (xp) {
-      const t = setTimeout(() => setXpBarWidth(xp.progress_percentage || 0), 120);
-      return () => clearTimeout(t);
-    }
-    setXpBarWidth(0);
-    return undefined;
-  }, [xp]);
+    loadProfile();
+  }, [loadProfile]);
 
   const handleLogout = () => {
     localStorage.removeItem('authToken');
@@ -160,15 +92,10 @@ const Profile = ({ setIsAuthenticated }) => {
     }
   };
 
-  const level = xp?.level ?? 1;
-  const levelTitle = LEVEL_TITLES[level] || `Level ${level}`;
-  const totalXp = xp?.total_xp ?? 0;
-  const xpToNext = xp?.xp_to_next_level ?? 0;
-
   if (loading) {
     return (
       <div className="profile-page">
-        <p className="profile-loading">Loading your dashboard…</p>
+        <p className="profile-loading">Loading profile…</p>
       </div>
     );
   }
@@ -181,123 +108,17 @@ const Profile = ({ setIsAuthenticated }) => {
           <div className="profile-avatar">{initialsFromName(username)}</div>
         </div>
         <div className="profile-header-text">
-          <h1>{username || 'Athlete'}</h1>
+          <h1>{username || 'Your profile'}</h1>
           <p>
-            {levelTitle} · {totalXp.toLocaleString()} XP
+            Account &amp; rewards
             {loadError ? ` · ${loadError}` : ''}
           </p>
-          <div className="profile-header__chips">
-            <span className="profile-chip">
-              <Flame size={14} />
-              {streak?.current_streak ?? 0}d streak
-            </span>
-            <span className="profile-chip profile-chip--muted">
-              <Award size={14} />
-              {badges.length} badges
-            </span>
-          </div>
+          <p className="profile-header-hint">
+            Streaks and XP stay on <strong>Home</strong> so your dashboard stays the single place for
+            daily progress.
+          </p>
         </div>
       </header>
-
-      <div className="profile-dashboard-grid">
-        <div className="profile-dashboard-col">
-          <section className="profile-glass profile-card-elevated">
-            <div className="profile-section-head">
-              <Zap size={18} className="profile-section-head__icon" />
-              <h2 className="profile-section-head__title">Level &amp; XP</h2>
-            </div>
-            <p className="profile-card-lead">
-              Level <strong>{level}</strong> — {xpToNext > 0 ? `${xpToNext} XP to next level` : 'Max tier reached'}
-            </p>
-            <div className="profile-xp-bar-track">
-              <div
-                className="profile-xp-bar-fill"
-                style={{ width: `${Math.min(100, Math.max(0, xpBarWidth))}%` }}
-              />
-            </div>
-            <ul className="profile-mini-stats">
-              <li>
-                <TrendingUp size={16} />
-                <span>Total XP</span>
-                <strong>{totalXp.toLocaleString()}</strong>
-              </li>
-              <li>
-                <Target size={16} />
-                <span>Workouts logged</span>
-                <strong>{workoutCount}</strong>
-              </li>
-            </ul>
-          </section>
-
-          <section className="profile-glass profile-card-elevated">
-            <div className="profile-section-head">
-              <Flame size={18} className="profile-section-head__icon profile-section-head__icon--fire" />
-              <h2 className="profile-section-head__title">Consistency</h2>
-            </div>
-            <ul className="profile-streak-grid">
-              <li>
-                <span className="profile-streak-grid__label">Current</span>
-                <span className="profile-streak-grid__val">{streak?.current_streak ?? 0}d</span>
-              </li>
-              <li>
-                <span className="profile-streak-grid__label">Best</span>
-                <span className="profile-streak-grid__val">{streak?.longest_streak ?? 0}d</span>
-              </li>
-              <li>
-                <span className="profile-streak-grid__label">Points</span>
-                <span className="profile-streak-grid__val">{streak?.total_points ?? 0}</span>
-              </li>
-            </ul>
-          </section>
-        </div>
-
-        <div className="profile-dashboard-col">
-          <section className="profile-glass profile-card-elevated">
-            <div className="profile-section-head">
-              <UtensilsCrossed size={18} className="profile-section-head__icon" />
-              <h2 className="profile-section-head__title">Today&apos;s fuel</h2>
-            </div>
-            <p className="profile-today-kcal">
-              {Math.round(today.calories)}
-              <span className="profile-today-kcal__unit"> kcal logged</span>
-            </p>
-            <div className="profile-macro-row">
-              <div className="profile-macro-pill profile-macro-pill--p">
-                <span className="profile-macro-pill__l">P</span>
-                <span>{Math.round(today.protein)}g</span>
-              </div>
-              <div className="profile-macro-pill profile-macro-pill--c">
-                <span className="profile-macro-pill__l">C</span>
-                <span>{Math.round(today.carbs)}g</span>
-              </div>
-              <div className="profile-macro-pill profile-macro-pill--f">
-                <span className="profile-macro-pill__l">F</span>
-                <span>{Math.round(today.fats)}g</span>
-              </div>
-            </div>
-            <Link className="profile-inline-link" to="/food">
-              Log another meal →
-            </Link>
-          </section>
-
-          <section className="profile-glass profile-card-elevated">
-            <div className="profile-section-head">
-              <Sparkles size={18} className="profile-section-head__icon profile-section-head__icon--gold" />
-              <h2 className="profile-section-head__title">At a glance</h2>
-            </div>
-            <div className="profile-glance-grid">
-              <div className="profile-glance-cell">
-                <span className="profile-glance-cell__label">Meals tracked</span>
-                <span className="profile-glance-cell__val">{mealCount}</span>
-              </div>
-              <div className="profile-glance-cell">
-                <span className="profile-glance-cell__label">Workouts</span>
-                <span className="profile-glance-cell__val">{workoutCount}</span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
 
       <section className="profile-glass profile-badges-section">
         <div className="profile-section-head">
@@ -311,7 +132,7 @@ const Profile = ({ setIsAuthenticated }) => {
           </p>
         ) : (
           <ul className="profile-badges-list">
-            {badges.slice(0, 8).map((b) => (
+            {badges.slice(0, 12).map((b) => (
               <li key={`${b.code}-${b.awarded_at}`} className="profile-badge-tile">
                 <span className="profile-badge-tile__icon" aria-hidden>
                   🏅
@@ -346,8 +167,8 @@ const Profile = ({ setIsAuthenticated }) => {
           </div>
         </div>
         <p className="profile-account-note">
-          Name and email come from your login. Profile goals and avatars can plug in here when the
-          API grows.
+          Name and email come from your login. Editable profile fields can plug in here when the API
+          supports them.
         </p>
       </section>
 
