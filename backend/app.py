@@ -1,3 +1,9 @@
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
 from flask import Flask, jsonify, request
 from flask_cors import CORS  # This is the "Key" to the door
 from models import db
