@@ -59,10 +59,9 @@ function RecentFoods({ onSelectFood, limit = 8 }) {
     }, [limit])
 
     const handleFoodClick = (food) => {
-        // Format food data to match form field names
         const formattedFood = {
             food_name: food.food_name,
-            calories: food.calories,
+            calories: Math.round(Number(food.calories) || 0),
             protein: food.protein,
             carbs: food.carbs,
             fats: food.fats
@@ -81,12 +80,16 @@ function RecentFoods({ onSelectFood, limit = 8 }) {
 
     if (foods.length === 0) {
         return (
-            <div className="recent-foods">
+            <div
+                className={`recent-foods${error ? '' : ' recent-foods--empty-state'}`}
+            >
                 <h3>Recent Foods</h3>
                 {error ? (
                     <p className="error-message">{error}</p>
                 ) : (
-                    <p className="no-foods">No recent foods yet. Log your first meal!</p>
+                    <p className="no-foods">
+                        No meals logged yet. Search for a food to get started!
+                    </p>
                 )}
             </div>
         )
@@ -97,23 +100,28 @@ function RecentFoods({ onSelectFood, limit = 8 }) {
             <h3>Recent Foods</h3>
             {error && <p className="error-message">{error}</p>}
             <div className="foods-grid">
-                {foods.map((food) => (
+                {foods.map((food) => {
+                    const cal = Math.round(Number(food.calories) || 0)
+                    const p = Math.round(Number(food.protein) || 0)
+                    return (
                     <button
                         key={food.id}
+                        type="button"
                         className="food-item"
                         onClick={() => handleFoodClick(food)}
-                        title={`${food.food_name}\n${food.calories}cal | P: ${food.protein}g | C: ${food.carbs}g | F: ${food.fats}g`}
+                        title={`${food.food_name}\n${cal} cal | P: ${p}g | C: ${food.carbs}g | F: ${food.fats}g`}
                     >
                         <div className="food-name">{food.food_name}</div>
                         <div className="food-macros">
-                            <span className="macro-badge">{Math.round(food.calories)}cal</span>
-                            <span className="macro-badge macro-protein">P: {Math.round(food.protein)}g</span>
+                            <span className="macro-pill macro-pill--calories">{cal} cal</span>
+                            <span className="macro-pill macro-pill--protein">P: {p}g</span>
                         </div>
                         <div className="food-frequency">
                             Logged {food.frequency_count} time{food.frequency_count !== 1 ? 's' : ''}
                         </div>
                     </button>
-                ))}
+                    )
+                })}
             </div>
         </div>
     )
