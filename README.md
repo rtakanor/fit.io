@@ -279,6 +279,103 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Build backend logic to check and award badges on user action triggers
 - Build badge unlock notification logic and the endpoint to fetch earned badges
 
+
+
+## Sprint 1 Review
+
+### Contributions - Sprint 1
+
+**Johana**: "Added features that let users create their own meals, track their streaks and points, and navigate the site more easily." 
+
+  - `Jira Task 3.3: Build Meal Entry Form UI` 
+    - [SCRUM-20](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-20), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-20-task-3.3-build-meal-entry-form-) 
+  - `Jira Task 3.5b: Add visual indicators and meal list to dashboard` 
+    - [SCRUM-28](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-28), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-28-task-3.5b-add-visual-indicators) 
+  - `Jira Task 4.1: Design streak/points data model` 
+    - [SCRUM-24](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-24), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-24-task-4.1-design-streak-points-data-model) 
+  - `Jira Task 4.2: Implement streak calculation logic (consecutive days)` 
+    - [SCRUM-25](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-25), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-25-task-4.2-implement-streak-calculation) 
+  - `Jira Task 4.3: Display current streak and total points on dashboard` 
+    - [SCRUM-26](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-26),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-26-task-4.3-display-current-streak) 
+<br />
+
+**Pace**: "Worked in the backend creating the data base with SQLite. This involved creating the workout data models, API endpoints, and the meal logging API endpoints. I also worked in front end to create a workout react form." 
+
+  - `Jira Task 2.1: Design workout data model (exercise, sets, reps, weight, date)` 
+    - [SCRUM-12](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-12), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-12-task-2.1-design-workout-data-mo) 
+  - `Jira Task 2.2: Create workout logging API endpoints` 
+    - [SCRUM-13](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-13), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-13-task-2.2-create-workout-logging) 
+  - `Jira Task 2.3: Build workout entry form UI` 
+    - [SCRUM-14](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-14), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-14-task-2.3-build-workout-entry-form) 
+  - `Jira Task 3.2: Create meal logging API endpoints (POST, GET)` 
+    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-19), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-19-task-3.2-create-meal-logging-ap) 
+<br />
+
+**Knowledge**: "Set up the project foundation with Flask and React, built the post-login dashboard shell with sidebar navigation, designed the meal data model, and created the nutrition dashboard UI."
+
+  - `Jira Task 1.1: Initialize Flask+React Project Structure` 
+    - [SCRUM-6](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-6), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/76bc261c815e2cd9e6277636b4214cbf34e4b018) 
+  - `Jira Task 1.6: Develop Post-Login Dashboard Shell and Sidebar Navigation` 
+    - [SCRUM-35](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-35), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-35-task-1.6-develop-post-login-das) 
+  - `Jira Task 3.5a: Build Nutrition Dashboard (UI)` 
+    - [SCRUM-22](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-22), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-22-task-3.5a-build-nutrition-dashb) 
+  - `Jira Task 3.1: Design Meal Data Model (food, calories, protein, carbs, fat, date)` 
+    - [SCRUM-18](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-18), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-18-task-3.1-design-meal-data-model) 
+<br />
+
+**Julian**: "Implemented workout history features (view + filters + edit/delete) and added a daily nutrition totals endpoint."
+
+  - `Jira Task 2.4a: Build workout history view`
+    - [SCRUM-15](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-15),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-15-task-2.4a-build-workout-history)
+
+  - `Jira Task 2.4b: Add filtering functionality to workout history`
+    - [SCRUM-27](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-27),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-27-task-2.4b-add-filtering-functio)
+
+  - `Jira Task 2.5: Add edit/delete workout functionality`
+    - [SCRUM-16](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-16),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-16-task-2.5-add-edit-delete-workout-functionality)
+
+  - `Jira Task 3.4: Calculate daily totals endpoint (macros, calories)`
+    - [SCRUM-21](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-21),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-21-task-3.4-calculate-daily-totals)
+<br />
+
+**Rodrigo**: "Worked on UI/UX improvements across the app during Sprint 2. Applied a global color scheme, fonts, and CSS variables to make the design consistent, restyled dashboard cards and navigation, improved validation feedback on login, meal logging, and workout forms, fixed responsive layout issues, added loading states/transitions, and implemented a Delete Account option that removes user data from the database
+
+
+  - `Jira Task 11.1: Define and apply global color scheme, fonts, and CSS variables` 
+    - [SCRUM-49](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-49), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-49-task-11.1-define-and-apply-CSSDesign) 
+  - `Jira Task 11.2: Restyle dashboard cards, stat layouts, and navigation ` 
+    - [SCRUM-50](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-50), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-50-task-11.2-restyle-dashboard-and-components) 
+  - `Jira Task 11.3: Style all forms (login, meal logging, workout tracking) with validation feedback ` 
+    - [SCRUM-51](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-51), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-51-task-11.3-style-all-forms-login) 
+  - `Jira Task 11.4: Fix responsive layout issues and add loading states/transitions ` 
+    - [SCRUM-52](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-52), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-52-task-11.4-fix-responsive-layout) 
+  - `Jira Task 11.5: Add "Delete Account" option in Dashboard settings and deleting actual info in DB` 
+    - [SCRUM-61](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-61), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-61-task-11.5-add-delete-account) 
+<br />
+
+
 ## Project Status
 
 **Project is:** in progress
