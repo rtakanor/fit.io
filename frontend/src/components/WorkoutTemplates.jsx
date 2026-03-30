@@ -108,46 +108,57 @@ const copyTemplate = async (templateId) => {
 
 // Render Template Cards
 const renderTemplates = (list) => (
-    <div className="grid gap-4">
-        {/* Loop through templates */}
+    <div className="templates-grid">
+    {/* Loop through templates */}
         {list.map((t) => (
-            <div key={t.id} className="border p-4 rounded shadow">
+            <div key={t.id} className="template-card">
+                <div className="template-card-header">
                 {/* Template info */}
-                <h2 className="text-xl font-semibold">{t.name}</h2>
-                <p>{t.description}</p>
-                <p>Goal: {t.goal}</p>
-                <p>Difficulty: {t.difficulty}</p>
-                <p>Duration: {t.duration} min</p>
+                    <h2 className="template-name">{t.name}</h2>
+                    <div className="template-badges">
+                        <span className={`template-badge template-badge--${t.difficulty}`}>
+                            {t.difficulty}
+                        </span>
+                        <span className="template-badge template-badge--goal">
+                            {t.goal}
+                        </span>
+                    </div>
+                </div>
 
-                {t.exercises && (
-                    <div className="mt-2">
-                        <p className="font-semibold">Exercises:</p>
-                        <ul className="list-disc ml-5 text-sm">
+            <p className="template-description">{t.description}</p>
+
+            <p className="template-meta">⏱ {t.duration} min</p>
+            
+            {t.exercises && t.exercises.length > 0 && (
+                    <div className="template-exercises">
+                        <p className="template-exercises-label">Exercises</p>
+                        <ul className="template-exercise-list">
                             {t.exercises.map((ex,i) => (
-                                <li key={i}>
-                                    {ex.name} ({ex.sets}x{ex.reps})
-                                    </li>
+                                <li key={i} className="template-exercise-item">
+                                    <span className="template-exercise-name">{ex.name}</span>
+                                    <span className="template-exercise-sets">{ex.sets}×{ex.reps}</span>
+                                </li>
                             ))}
                         </ul>
                     </div>
                 )}
 
-                <div className="flex gap-2 mt-2">
+                <div className="template-actions">
                     {/* Start workout */}
                     <button
+                        className="template-start-btn"
                         onClick={() => startWorkout(t.id)}
-                        className="bg-green-500 text-white px-3 py-1 rounded"
                         >
-                            Start
+                            Start Workout
                         </button>
                         
                         {/* Only show copy button in lirary tab */}
                         {activeTab === "library" && (
                             <button
+                                className="template-copy-btn"
                                 onClick={() => copyTemplate(t.id)}
-                                className="bg-purple-500 text-white px-3 py-1 rounded"
                                 >
-                                    Copy
+                                    Save
                                 </button>
                         )}
                 </div>
@@ -158,17 +169,17 @@ const renderTemplates = (list) => (
 
 // UI returns (what user sees)
 return (
-    <div className="p-6">
+    <div className="templates-page">
         {/* Page title */}
-        <h1 className="text-2xl font-bold mb-4">Workout Templates</h1>
+        <h1 className="templates-heading">Workout Templates</h1>
 
         {/* Tabs */}
-        <div className="flex gap-4 mb-4">
+        <div className="templates-tabs">
             {/* Library tab */}
             <button
                 onClick={() => setActiveTab("library")}
-                className={`px-4 py-2 rounded ${
-                    activeTab === "library" ? "bg-blue-500 text-white" : "border"
+                className={`templates-tab ${
+                    activeTab === "library" ? "active" : ""
                 }`}
                 >
                     Template Library
@@ -177,8 +188,8 @@ return (
                 {/* My templates tab */}
                 <button
                     onClick={() => setActiveTab("mine")}
-                    className={`px-4 py-2 rounded ${
-                        activeTab === "mine" ? "bg-blue-500 text-white" : "border"
+                    className={`templates-tab ${
+                        activeTab === "mine" ? "active" : ""
                     }`}
                     >
                         My Templates
@@ -186,12 +197,13 @@ return (
         </div>
         {/* Filters (only lirary) */}
         {activeTab === "library" && (
-            <div className="flex flex-wrap gap-2 mb-4">
+            <div className="templates-filters">
 
                 {/* Search */}
                 <input
                     placeholder="Search..."
-                    className="border p-2"
+                    className="templates-filter-input"
+                    value={filters.search}
                     onChange={(e) =>
                     setFilters({ ...filters, search: e.target.value })
                 }
@@ -200,7 +212,8 @@ return (
             {/* Goal */}
             <input
                 placeholder="Goal"
-                className="border p-2"
+                className="templates-filter-input"
+                value={filters.goal}
                 onChange={(e) =>
                 setFilters({ ...filters, goal: e.target.value })
             }
@@ -209,7 +222,8 @@ return (
         {/* Difficulty */}
         <input
             placeholder="Difficulty"
-            className="border p-2"
+            className="templates-filter-input"
+            value={filters.difficulty}
             onChange={(e) =>
                 setFilters({ ...filters, difficulty: e.target.value })
             }
@@ -218,8 +232,9 @@ return (
         {/* Min Duration */}
         <input
             type="number"
-            placeholder="Min Duration"
-            className="border p-2"
+            placeholder="Min min"
+            className="templates-filter-input templates-filter-input--short"
+            value={filters.min_duration}
             onChange={(e) =>
                 setFilters({ ...filters, min_duration: e.target.value })
             }
@@ -228,8 +243,9 @@ return (
         {/* Max Duration */}
         <input
             type="number"
-            placeholder="Max Duration"
-            className="border p-2"
+            placeholder="Max min"
+            className="templates-filter-input templates-filter-input--short"
+            value={filters.max_duration}
             onChange={(e) =>
                 setFilters({ ...filters, max_duration: e.target.value })
             }
@@ -237,7 +253,8 @@ return (
 
         {/* Sort By */}
         <select
-            className="border p-2"
+            className="templates-filter-select"
+            value={filters.sort_by}
             onChange={(e) =>
                 setFilters({ ...filters, sort_by: e.target.value })
             }
@@ -251,7 +268,8 @@ return (
 
         {/* Order */}
         <select
-            className="border p-2"
+            className="templates-filter-select"
+            value={filters.order}
             onChange={(e) =>
                 setFilters({ ...filters, order: e.target.value })
             }
@@ -263,7 +281,7 @@ return (
         {/* Apply */}
         <button
             onClick={fetchTemplates}
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="templates-apply-btn"
         >
             Apply
         </button>
@@ -282,7 +300,7 @@ return (
                 });
                 fetchTemplates();
             }}
-            className="bg-gray-400 text-white px-4 py-2 rounded"
+            className="templates-reset-btn"
         >
             Reset
         </button>
@@ -291,7 +309,7 @@ return (
 )}
         {/* Message */}
         {message && (
-            <div className="mb-4 p-2 bg-green-100 text-green-700 rounded">
+            <div className="templates-message">
                 {message}
             </div>
         )}
