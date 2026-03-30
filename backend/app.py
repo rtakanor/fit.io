@@ -267,8 +267,10 @@ def delete_workout(workout_id):
     return jsonify({"message": "workout deleted"}), 200
 
 def init_db():
+    from seed_templates import seed_data # Must be imported inside this function
     with app.app_context():
         db.create_all()
+        seed_data() # Runs seed_template safetly
 
 @app.route("/api/workouts/<int:workout_id>", methods=["PUT"])
 def update_workout(workout_id):
