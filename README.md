@@ -338,20 +338,23 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-63-task-7.5-create-a-react-form-form-for-the-workout-templates) 
 <br />
 
-**Knowledge**: "Set up the project foundation with Flask and React, built the post-login dashboard shell with sidebar navigation, designed the meal data model, and created the nutrition dashboard UI."
+**Knowledge**: "Built the end-to-end Food Search + Meal Tracking enhancements for Sprint 2: integrated a free nutrition search API (later upgraded to USDA FoodData Central), added robust downtime fallback to manual entry, implemented food categories/filters, added serving size scaling for macros, and built recent/frequent foods tracking + UI for one-click re-logging."
 
-  - `Jira Task 1.1: Initialize Flask+React Project Structure` 
-    - [SCRUM-6](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-6), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/76bc261c815e2cd9e6277636b4214cbf34e4b018) 
-  - `Jira Task 1.6: Develop Post-Login Dashboard Shell and Sidebar Navigation` 
-    - [SCRUM-35](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-35), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-35-task-1.6-develop-post-login-das) 
-  - `Jira Task 3.5a: Build Nutrition Dashboard (UI)` 
-    - [SCRUM-22](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-22), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-22-task-3.5a-build-nutrition-dashb) 
-  - `Jira Task 3.1: Design Meal Data Model (food, calories, protein, carbs, fat, date)` 
-    - [SCRUM-18](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-18), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-18-task-3.1-design-meal-data-model) 
+  - `Jira Task 8.1: Integrate free nutrition API and build search endpoint` 
+    - [SCRUM-39](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-39),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-39-task-8.1-integrate-free-nutriti)
+  - `Jira Task 8.2: Build error handling for API downtime with manual entry fallback` 
+    - [SCRUM-41](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-41),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-41-task-8.2-build-error-handling-for-API-downtime-with-manual-entry-fallback)
+  - `Jira Task 8.3: Create food categories/filters backend logic` 
+    - [SCRUM-42](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-42),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-42-task-8.3-create-food-categories)
+  - `Jira Task 8.4: Build serving size selector and macro display logic` 
+    - [SCRUM-43](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-43),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-43-task-8.4-build-serving-size-sel)
+  - `Jira Task 8.5: Build recent/frequent foods tracking and endpoint` 
+    - [SCRUM-44](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-44),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-44-task-8.5-build-recent--frequent)
 <br />
 
 **Julian**: "Implemented workout history features (view + filters + edit/delete) and added a daily nutrition totals endpoint."
@@ -394,7 +397,7 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ### Burn-Up
 
-![Sprint 1 Burn-Up Chart](images/Sprint2-BurnUp-Chart.png)
+![Sprint 2 Burn-Up Chart](images/Sprint2-BurnUp-Chart.png)
 
 ### Next Steps - Sprint 3
 
