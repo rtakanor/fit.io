@@ -372,6 +372,12 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-61-task-11.5-add-delete-account) 
 <br />
 
+### Burn-Up
+
+![Sprint 1 Burn-Up Chart](images/Sprint2-BurnUp-Chart.png)
+
+### Next Steps - Sprint 3
+
 ## Project Status
 
 **Project is:** in progress
