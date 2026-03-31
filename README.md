@@ -100,11 +100,12 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ### 6. Achievement/Badge System
 
-- Users unlock badges for reaching milestones (e.g., "First Workout," "7-Day Streak," "100 Meals Logged")
-- Badge rules and conditions defined per category (workouts, nutrition, streaks)
-- Pop-up notification with animation when a badge is unlocked
-- Badge collection display with name, icon, and description in user profile
-- Each badge awarded only once per user
+- Badge definitions table created with 5 initial badges across workout and streak categories (e.g., "First Workout,"
+  "7-Day Streak," "25 Workouts")
+- Badge awarding logic built per category — badges auto-awarded when milestone conditions are met on workout log or
+  streak update
+- Each badge awarded only once per user, enforced by a unique database constraint
+- API endpoint (`GET /api/badges/`) returns all earned badges with name, description, and timestamp
 - Used by: Users motivated by collecting achievements
 
 ### 7. Workout Template Library
@@ -146,6 +147,22 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Weekly meal suggestions with variety
 - Shopping list generation from meal plans
 - Used by: Users wanting structured nutrition guidance
+
+### 12. Database Migration (SQLite → PostgreSQL)
+- Set up and configure PostgreSQL 
+- Update SQLAlchemy connection and environment variables 
+- Run migrations and migrate existing data 
+- Test all API endpoints with PostgreSQL 
+
+### 13. Achievement / Badge System (Frontend)
+- Create badge notification UI (toast/popup) 
+- Build “Achievements” page (earned + locked badges) 
+- Display badge details (icon, name, description, requirements) 
+- Ensure real-time updates when badges are earned 
+
+### 14. Testing & Bug Fixes
+- Add tests for key features 
+- Fix bugs and improve UI/UX and performance
 
 ## Sprint 1 Review
 
@@ -383,6 +400,6 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ## Project Status
 
-**Project is:** in progress
+**Project is:** In progress
 
-**Current Sprint:** Enhanced Gamification & Polish (Mar 9-27, 2026)
+**Current Sprint:** AI & Advanced Features: (April 6 - 24, 2026)
