@@ -1,120 +1,212 @@
-import { useState } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useState } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+import { Award, LogOut, Mail, User as UserIcon } from 'lucide-react';
+import './Profile.css';
 
+const API_BASE = 'http://localhost:5000';
 
+function initialsFromName(name) {
+  if (!name || typeof name !== 'string') return '?';
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '?';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
 
-const Profile = ( {setIsAuthenticated }) => {
-
-
+const Profile = ({ setIsAuthenticated }) => {
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
+  const [badges, setBadges] = useState([]);
 
-const handleDeleteAccount = async () => {
-  try {
+  const authHeaders = useCallback(() => {
+    const token = localStorage.getItem('authToken');
+    return token
+      ? { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      : {};
+  }, []);
 
-    const token = localStorage.getItem("authToken");
-    console.log("TOKEN:", token);
+  const loadProfile = useCallback(async () => {
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setLoadError('');
+    try {
+      const [pRes, bRes] = await Promise.all([
+        fetch(`${API_BASE}/api/protected`, { headers: authHeaders() }),
+        fetch(`${API_BASE}/api/badges/`, { headers: authHeaders() }),
+      ]);
 
-    await axios.delete(
-      "http://localhost:5000/api/user/delete",
-      {
-        headers: {
-          Authorization: `Bearer ${token}`  //deletes token when confirmed is true, goes to localstorage to find it
-        }
+      if (pRes.ok) {
+        const p = await pRes.json();
+        setUsername(p.username || '');
+        setEmail(p.sub || '');
+      } else {
+        setLoadError('Could not load account.');
       }
-    );
 
-    localStorage.removeItem("authToken");
+      if (bRes.ok) {
+        const raw = await bRes.json();
+        setBadges(Array.isArray(raw) ? raw : []);
+      } else {
+        setBadges([]);
+      }
+    } catch {
+      setLoadError('Network error loading profile.');
+    } finally {
+      setLoading(false);
+    }
+  }, [authHeaders]);
 
+  useEffect(() => {
+    loadProfile();
+  }, [loadProfile]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('authToken');
     setIsAuthenticated(false);
-    setShowDeleteModal(false);
-    navigate("/login");
+    navigate('/login');
+  };
 
-  } catch (error) {
+  const handleDeleteAccount = async () => {
+    try {
+      const token = localStorage.getItem('authToken');
+      await axios.delete(`${API_BASE}/api/user/delete`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      localStorage.removeItem('authToken');
+      setIsAuthenticated(false);
+      setShowDeleteModal(false);
+      navigate('/login');
+    } catch (error) {
+      console.error('Error deleting account:', error);
+      alert('Could not delete account');
+    }
+  };
 
-    console.error("Error deleting account:", error);
-
-    alert("Could not delete account");
-
+  if (loading) {
+    return (
+      <div className="profile-page">
+        <p className="profile-loading">Loading profile…</p>
+      </div>
+    );
   }
 
-};
-
   return (
-  <div style={{ color: "#fff", textAlign: "center" }}>
-    <h2>Profile Settings</h2>
-    <button
-    onClick={() => setShowDeleteModal(true)} // connects the button with the function up there
-        style={{
-          marginTop: "20px",
-          background: "linear-gradient(135deg, #14532d, #166534)",
-          color: "#fff",
-          padding: "12px 18px",
-          border: "1px solid rgba(34,197,94,0.35)",
-          borderRadius: "10px",
-          fontWeight: "600",
-          letterSpacing: "0.4px",
-          cursor: "pointer",
-          transition: "all 0.2s ease",
-          boxShadow: "0 6px 18px rgba(34,197,94,0.18)"
-        }}
-      >
-        Delete Account   {/*   creates delete account button*/}
-    </button>
-    {showDeleteModal && (
-  <div
-    style={{
-      position: "fixed",
-      inset: 0,
-      backgroundColor: "rgba(0,0,0,0.65)",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      zIndex: 9999
-    }}
-  >
-    <div
-      style={{
-        width: "90%",
-        maxWidth: "420px",
-        background: "#0f172a",
-        border: "1px solid rgba(255,255,255,0.08)",
-        borderRadius: "16px",
-        padding: "24px",
-        boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
-        color: "#fff"
-      }}
-    >
-      <h3>Delete Account</h3>
+    <div className="profile-page">
+      <header className="profile-header profile-header--hero">
+        <div className="profile-avatar-wrap">
+          <div className="profile-avatar-glow" aria-hidden />
+          <div className="profile-avatar">{initialsFromName(username)}</div>
+        </div>
+        <div className="profile-header-text">
+          <h1>{username || 'Your profile'}</h1>
+          <p>
+            Account &amp; rewards
+            {loadError ? ` · ${loadError}` : ''}
+          </p>
+          <p className="profile-header-hint">
+            Streaks and XP stay on <strong>Home</strong> so your dashboard stays the single place for
+            daily progress.
+          </p>
+        </div>
+      </header>
 
-      <p style={{ marginBottom: "20px" }}>
-        Are you sure you want to permanently delete your account?
-      </p>
+      <section className="profile-glass profile-badges-section">
+        <div className="profile-section-head">
+          <Award size={18} className="profile-section-head__icon" />
+          <h2 className="profile-section-head__title">Badges</h2>
+          <span className="profile-badges-count">{badges.length} earned</span>
+        </div>
+        {badges.length === 0 ? (
+          <p className="profile-badges-empty">
+            Complete workouts and log meals to unlock badges — your case starts empty.
+          </p>
+        ) : (
+          <ul className="profile-badges-list">
+            {badges.slice(0, 12).map((b) => (
+              <li key={`${b.code}-${b.awarded_at}`} className="profile-badge-tile">
+                <span className="profile-badge-tile__icon" aria-hidden>
+                  🏅
+                </span>
+                <div className="profile-badge-tile__body">
+                  <span className="profile-badge-tile__name">{b.name}</span>
+                  <span className="profile-badge-tile__desc">{b.description}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: "12px" }}>
+      <section className="profile-glass profile-account-panel">
+        <div className="profile-section-head">
+          <UserIcon size={18} className="profile-section-head__icon" />
+          <h2 className="profile-section-head__title">Account</h2>
+        </div>
+        <div className="profile-info-grid profile-info-grid--tight">
+          <div className="profile-info-card profile-info-card--inline">
+            <span className="profile-info-card__label">
+              <UserIcon size={14} /> Display name
+            </span>
+            <p className="profile-info-card__value">{username || '—'}</p>
+          </div>
+          <div className="profile-info-card profile-info-card--inline">
+            <span className="profile-info-card__label">
+              <Mail size={14} /> Email
+            </span>
+            <p className="profile-info-card__value">{email || '—'}</p>
+          </div>
+        </div>
+        <p className="profile-account-note">
+          Name and email come from your login. Editable profile fields can plug in here when the API
+          supports them.
+        </p>
+      </section>
 
-        <button
-          onClick={() => setShowDeleteModal(false)}
-        >
-          Cancel
+      <div className="profile-footer-actions">
+        <button type="button" className="profile-btn-logout" onClick={handleLogout}>
+          <LogOut size={18} strokeWidth={2} />
+          Logout
         </button>
-
-        <button
-          onClick={handleDeleteAccount}
-        >
-          Confirm Delete
+        <button type="button" className="profile-btn-delete" onClick={() => setShowDeleteModal(true)}>
+          Delete account…
         </button>
-
       </div>
 
+      {showDeleteModal && (
+        <div
+          className="profile-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-modal-title"
+        >
+          <div className="profile-modal">
+            <h3 id="delete-modal-title">Delete account</h3>
+            <p>
+              Are you sure you want to permanently delete your account? This cannot be undone.
+            </p>
+            <div className="profile-modal-actions">
+              <button type="button" className="profile-btn-ghost" onClick={() => setShowDeleteModal(false)}>
+                Cancel
+              </button>
+              <button type="button" className="profile-btn-danger-solid" onClick={handleDeleteAccount}>
+                Confirm delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
-  </div>
-)}
-  </div>
   );
-
 };
 
 export default Profile;

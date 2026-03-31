@@ -1,3 +1,9 @@
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
 from flask import Flask, jsonify, request
 from flask_cors import CORS  # This is the "Key" to the door
 from models import db
@@ -21,8 +27,9 @@ from functools import wraps
 from services.badges import check_and_award_streak_badges
 from routes.badges import badges_bp
 
-app = Flask(__name__)
+app = Flask(__name__, instance_relative_config=True)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
+import os
 
 JWT_SECRET = "change-this-in-production"
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
@@ -41,7 +48,13 @@ def decode_token(req):
     except jwt.InvalidTokenError:
         return None, "Invalid token"
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///workouts.db"
+# Ensure instance folder exists
+os.makedirs(app.instance_path, exist_ok=True)
+
+# Define database path inside instance folder
+db_path = os.path.join(app.instance_path, "workouts.db")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + db_path
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.register_blueprint(workouts_bp)
@@ -261,8 +274,10 @@ def delete_workout(workout_id):
     return jsonify({"message": "workout deleted"}), 200
 
 def init_db():
+    from seed_templates import seed_data # Must be imported inside this function
     with app.app_context():
         db.create_all()
+        seed_data() # Runs seed_template safetly
 
 @app.route("/api/workouts/<int:workout_id>", methods=["PUT"])
 def update_workout(workout_id):

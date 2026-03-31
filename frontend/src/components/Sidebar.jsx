@@ -74,12 +74,12 @@ const Sidebar = ({setIsAuthenticated}) => {
           <Coffee size={20} /> Food
         </NavLink>
 
-        <NavLink to="/activity" 
+        {/*<NavLink to="/activity" 
         className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
         onClick={closeSidebar}>
           <Activity size={20} /> Activity
 
-        </NavLink>
+        </NavLink> */}
         <NavLink to="/profile" 
           className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
           onClick= {closeSidebar}>

@@ -139,63 +139,64 @@ function WorkoutForm({ token }) {
 
 // JSX form
 return (
-    <div>
-        <h2>Log a Workout</h2>
-        <form onSubmit={handleSubmit} noValidate>
-            <div>
+    <div className="form-panel">
+        <h2 className="form-section-title">Log a Workout</h2>
+        <form onSubmit={handleSubmit} noValidate className="workout-form">
+            <div className="field">
                 <label>Notes</label>
                 <textarea
                     name="notes"
                     value={formData.notes}
                     onChange={handleChange}
-                    className="form-input"
                 />
             </div>
 
-            <div>
+            <div className="field">
                 <label>Exercise Name</label>
                 <input
                 type="text"
                 name="exercise"
                 value={formData.exercise}
                 onChange={handleChange}
-                className="form-input"
                 />
-                {errors.exercise && <span style={{ color: "red"}}>{errors.exercise}</span>}
+                {errors.exercise && <span className="workout-form-error">{errors.exercise}</span>}
             </div>
 
-            <div>
+            <div className="field">
                 <label>Tags</label>
                 <input
                 type="text"
                 name="tags"
                 value={formData.tags}
                 onChange={handleChange}
-                className="form-input"
                 />
             </div>
 
-                    <div className="set-container">
+            <div className="workout-sets">
+                <p className="workout-sets-label">Set 1</p>
+                <div className="form-row">
+                    <div className="field">
                         <label>Reps</label>
                         <input
                         type="number"
                         name="reps"
                         value={formData.sets[0].reps}
                         onChange={(e) => handleSetChange(0, e)}
-                        className="form-input"
-                    />
-                    {errors[`reps_${0}`] && <span className="error-message">{errors[`reps_${0}`]}</span>}
-
-                        <label>Weight</label>
+                        />
+                        {errors[`reps_0`] && <span className="workout-form-error">{errors[`reps_0`]}</span>}
+                    </div>
+                    <div className="field">
+                        <label>Weight (lb)</label>
                         <input
                         type="number"
                         name="weight"
                         value={formData.sets[0].weight}
                         onChange={(e) => handleSetChange(0, e)}
-                        className="form-input"
-                    />
-                    {errors[`weight_${0}`] && <span className="error-message">{errors[`weight_${0}`]}</span>}
+                        />
+                        {errors[`weight_0`] && <span className="workout-form-error">{errors[`weight_0`]}</span>}
+                    </div>
                 </div>
+            </div>
 
             <button type="submit" disabled={loading}>
                 {loading ? "Submitting..." : "Log Workout" }

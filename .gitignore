@@ -31,6 +31,7 @@ __pycache__/
 # SQLite database (generated when Flask runs)
 backend/instance/workouts.db
 backend/instance/*.db
+instance/workout.db
 
 # Large media files
 *.mp4

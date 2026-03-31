@@ -3,7 +3,39 @@ Nutrition service module for food search and macro calculations.
 Handles data fetching, parsing, categorization, and macro scaling.
 """
 
-OPEN_FOOD_FACTS_URL = "https://world.openfoodfacts.org/cgi/search.pl"
+import os
+
+import requests
+from flask import jsonify
+
+USDA_FDC_SEARCH_URL = "https://api.nal.usda.gov/fdc/v1/foods/search"
+
+_USDA_NUTRIENT_KCAL = 1008
+_USDA_NUTRIENT_PROTEIN = 1003
+_USDA_NUTRIENT_CARBS = 1005
+_USDA_NUTRIENT_FAT = 1004
+_USDA_NUTRIENT_FIBER = 1079
+_USDA_NUTRIENT_SUGARS = 2000
+_USDA_NUTRIENT_SODIUM_MG = 1093
+_USDA_NUTRIENT_ENERGY_KJ = 1062
+
+
+def _get_usda_fdc_api_key():
+    k = (os.environ.get("USDA_FDC_API_KEY") or os.environ.get("FDC_API_KEY") or "").strip()
+    if not k or k == "your_key_here":
+        return ""
+    return k
+
+
+def _upstream_error_payload(response):
+    text = (response.text or "").strip()
+    try:
+        parsed = response.json()
+    except ValueError:
+        parsed = None
+    if parsed is not None:
+        return parsed
+    return {"raw": text[:4000] if text else "(empty body)"}
 DEFAULT_SERVING_SIZE_GRAMS = 100
 SERVING_SIZE_OPTIONS_GRAMS = [50, 100, 200]
 
@@ -30,41 +62,6 @@ CATEGORY_KEYWORDS = {
 }
 
 VALID_CATEGORIES = set(CATEGORY_KEYWORDS.keys())
-
-PNNS_CATEGORY_MAP = {
-    "milk and dairy products": "dairy",
-    "fruits and vegetables": "vegetables",
-    "cereals and potatoes": "grains",
-    "fish meat eggs": "protein",
-    "legumes": "protein"
-}
-
-
-def extract_category_source_text(product):
-    """Extract text from various category fields for categorization."""
-    text_parts = []
-
-    for list_field in ("categories_tags", "categories_hierarchy"):
-        values = product.get(list_field, [])
-        if isinstance(values, list):
-            text_parts.extend([str(value).lower() for value in values if value])
-
-    for field in ("categories", "product_name", "generic_name", "ingredients_text"):
-        value = product.get(field, "")
-        if isinstance(value, str) and value.strip():
-            text_parts.append(value.lower())
-
-    return " ".join(text_parts)
-
-
-def round_nutrient(value):
-    """Round nutrient values to 1 decimal place."""
-    if value is None:
-        return None
-    try:
-        return round(float(value), 1)
-    except (TypeError, ValueError):
-        return None
 
 
 def to_clean_string(value):
@@ -123,32 +120,6 @@ def is_valid_food_query(query):
     return len(query) >= 2 and any(ch.isalpha() for ch in query)
 
 
-def categorize_product(product):
-    """Determine category for a product using multiple strategies."""
-    # Strategy 1: Use PNNS primary group mapping
-    pnns_group = str(product.get("pnns_groups_1", "")).strip().lower()
-    if pnns_group in PNNS_CATEGORY_MAP:
-        mapped = PNNS_CATEGORY_MAP[pnns_group]
-        if mapped in VALID_CATEGORIES:
-            return mapped
-
-    # Strategy 2: Check categories_tags against keywords
-    categories_tags = product.get("categories_tags", [])
-    if isinstance(categories_tags, list) and categories_tags:
-        categories_str = " ".join(str(t).lower() for t in categories_tags)
-        for category, keywords in CATEGORY_KEYWORDS.items():
-            if any(keyword in categories_str for keyword in keywords):
-                return category
-
-    # Strategy 3: Check various text fields against keywords
-    source_text = extract_category_source_text(product)
-    for category, keywords in CATEGORY_KEYWORDS.items():
-        if any(keyword in source_text for keyword in keywords):
-            return category
-
-    return "other"
-
-
 def parse_category_filters(raw_category_params):
     """Parse and validate category filter parameters."""
     selected = []
@@ -168,80 +139,71 @@ def parse_category_filters(raw_category_params):
     return selected, invalid
 
 
-def clean_ingredient_tag(tag):
-    """Clean and format an ingredient tag."""
-    cleaned = str(tag).strip().lower()
-    if not cleaned:
-        return ""
-
-    if ":" in cleaned:
-        cleaned = cleaned.split(":", 1)[1]
-
-    cleaned = cleaned.replace("-", " ").replace("_", " ").strip()
-    return " ".join(word.capitalize() for word in cleaned.split())
+def categorize_from_text(text):
+    blob = str(text or "").lower()
+    for category, keywords in CATEGORY_KEYWORDS.items():
+        if any(keyword in blob for keyword in keywords):
+            return category
+    return "other"
 
 
-def extract_ingredients(product):
-    """Extract ingredients from product data."""
-    ingredients_text = product.get("ingredients_text", "")
-    if isinstance(ingredients_text, str) and ingredients_text.strip():
-        normalized = " ".join(ingredients_text.strip().split())
-        return normalized[:220], []
+def _usda_parse_food_nutrients(food):
+    by_id = {}
+    for entry in food.get("foodNutrients") or []:
+        if not isinstance(entry, dict):
+            continue
+        nid = entry.get("nutrientId")
+        if nid is None:
+            continue
+        try:
+            by_id[int(nid)] = entry.get("value")
+        except (TypeError, ValueError):
+            continue
 
-    ingredients_tags = product.get("ingredients_tags", [])
-    if not isinstance(ingredients_tags, list):
-        ingredients_tags = []
+    def num(*ids):
+        for i in ids:
+            if i in by_id and by_id[i] is not None:
+                try:
+                    return round(float(by_id[i]), 1)
+                except (TypeError, ValueError):
+                    continue
+        return None
 
-    cleaned_tags = []
-    for tag in ingredients_tags:
-        cleaned = clean_ingredient_tag(tag)
-        if cleaned:
-            cleaned_tags.append(cleaned)
-        if len(cleaned_tags) == 5:
-            break
+    kcal = num(_USDA_NUTRIENT_KCAL)
+    if kcal is None:
+        kj = num(_USDA_NUTRIENT_ENERGY_KJ)
+        if kj is not None:
+            kcal = round(kj / 4.184, 1)
 
-    if cleaned_tags:
-        return ", ".join(cleaned_tags), cleaned_tags
+    return {
+        "calories": kcal,
+        "protein": num(_USDA_NUTRIENT_PROTEIN),
+        "carbs": num(_USDA_NUTRIENT_CARBS),
+        "fat": num(_USDA_NUTRIENT_FAT),
+        "fiber": num(_USDA_NUTRIENT_FIBER),
+        "sugar": num(_USDA_NUTRIENT_SUGARS),
+        "sodium": num(_USDA_NUTRIENT_SODIUM_MG),
+    }
 
-    return "Not available", []
 
-
-def build_result_item(product, selected_serving_size_grams):
-    """Build a single food result item from API product data."""
-    name = (
-        to_clean_string(product.get("product_name_en"))
-        or to_clean_string(product.get("product_name"))
-    )
+def build_result_item_from_usda(food, selected_serving_size_grams):
+    name = to_clean_string(food.get("description"))
     if not name:
         return None
 
-    nutriments = product.get("nutriments", {})
-    if not isinstance(nutriments, dict):
-        nutriments = {}
-    
-    category = categorize_product(product)
-
-    # Extract brand
-    brand = to_clean_string(product.get("brands"))
-    if not brand:
-        brands_tags = product.get("brands_tags", [])
-        if isinstance(brands_tags, list) and brands_tags:
-            brand = brands_tags[0]
-
-    ingredients_display, ingredients_list = extract_ingredients(product)
-
-    base_macros = {
-        "calories": round_nutrient(nutriments.get("energy-kcal_100g")),
-        "protein": round_nutrient(nutriments.get("proteins_100g")),
-        "carbs": round_nutrient(nutriments.get("carbohydrates_100g")),
-        "fat": round_nutrient(nutriments.get("fat_100g")),
-        "fiber": round_nutrient(nutriments.get("fiber_100g")),
-        "sodium": round_nutrient(nutriments.get("sodium_100g")),
-        "sugar": round_nutrient(nutriments.get("sugars_100g"))
-    }
+    base_macros = _usda_parse_food_nutrients(food)
+    category = categorize_from_text(name)
+    if food.get("foodCategory"):
+        blob = str(food.get("foodCategory", "")).lower()
+        for cat, keywords in CATEGORY_KEYWORDS.items():
+            if any(kw in blob for kw in keywords):
+                category = cat
+                break
 
     adjusted_macros = build_adjusted_macros(base_macros, selected_serving_size_grams)
     serving_macros = build_serving_macros(base_macros)
+    fiber_val = adjusted_macros.get("fiber")
+    brand = to_clean_string(food.get("brandOwner")) or "USDA FoodData Central"
 
     return {
         "name": name,
@@ -250,14 +212,162 @@ def build_result_item(product, selected_serving_size_grams):
         "carbs": adjusted_macros.get("carbs"),
         "fat": adjusted_macros.get("fat"),
         "category": category,
-        "brand": brand or "Unknown",
-        "ingredients": ingredients_list,
-        "ingredients_display": ingredients_display,
-        "fiber": adjusted_macros.get("fiber") if adjusted_macros.get("fiber") is not None else "Not available",
+        "brand": brand,
+        "ingredients": [],
+        "ingredients_display": (
+            to_clean_string(food.get("ingredients"))[:220]
+            if food.get("ingredients")
+            else ""
+        ),
+        "fiber": fiber_val if fiber_val is not None else "Not available",
         "sodium": adjusted_macros.get("sodium"),
         "sugar": adjusted_macros.get("sugar"),
         "base_macros": base_macros,
         "selected_serving_size_grams": selected_serving_size_grams,
         "serving_size_options_grams": SERVING_SIZE_OPTIONS_GRAMS,
-        "serving_macros": serving_macros
+        "serving_macros": serving_macros,
+        "fdc_id": food.get("fdcId"),
+        "data_source": "usda_fdc",
     }
+
+
+def handle_nutrition_search(request):
+    query = request.args.get("q", "").strip()
+    selected_serving_size_grams = parse_serving_size_grams(
+        request.args.get("serving_size")
+    )
+    requested_categories = request.args.getlist("category")
+    selected_categories, invalid_categories = parse_category_filters(
+        requested_categories
+    )
+
+    if not query:
+        return jsonify({"error": "Search query 'q' is required"}), 400
+
+    if not is_valid_food_query(query):
+        return jsonify(
+            {"error": "Please enter a valid food name (at least 2 letters)."}
+        ), 400
+
+    api_key = _get_usda_fdc_api_key()
+    if not api_key:
+        return jsonify(
+            {
+                "error": "Nutrition API not configured",
+                "fallback": True,
+                "message": (
+                    "Set USDA_FDC_API_KEY in backend/.env from "
+                    "https://fdc.nal.usda.gov/api-key-signup"
+                ),
+            }
+        ), 503
+
+    try:
+        response = requests.get(
+            USDA_FDC_SEARCH_URL,
+            params={
+                "api_key": api_key,
+                "query": query,
+                "pageSize": 15,
+                "pageNumber": 1,
+            },
+            timeout=(5, 30),
+        )
+
+        if response.status_code != 200:
+            return (
+                jsonify(
+                    {
+                        "error": "upstream_nutrition_api_error",
+                        "upstream_status": response.status_code,
+                        "upstream_url": USDA_FDC_SEARCH_URL,
+                        "upstream_response": _upstream_error_payload(response),
+                        "fallback": True,
+                    }
+                ),
+                response.status_code,
+            )
+
+        try:
+            data = response.json()
+        except ValueError:
+            return (
+                jsonify(
+                    {
+                        "error": "invalid_upstream_json",
+                        "upstream_status": response.status_code,
+                        "upstream_url": USDA_FDC_SEARCH_URL,
+                        "upstream_response": _upstream_error_payload(response),
+                        "fallback": True,
+                    }
+                ),
+                502,
+            )
+
+        foods = data.get("foods") if isinstance(data, dict) else None
+        if not isinstance(foods, list):
+            return (
+                jsonify(
+                    {
+                        "error": "unexpected_upstream_shape",
+                        "upstream_status": response.status_code,
+                        "upstream_url": USDA_FDC_SEARCH_URL,
+                        "upstream_response": _upstream_error_payload(response),
+                        "fallback": True,
+                    }
+                ),
+                response.status_code,
+            )
+
+        results = []
+        for food in foods:
+            if not isinstance(food, dict):
+                continue
+            result_item = build_result_item_from_usda(food, selected_serving_size_grams)
+            if result_item is None:
+                continue
+            cat = result_item.get("category")
+            if selected_categories and cat not in selected_categories:
+                continue
+            results.append(result_item)
+
+        return jsonify(
+            {
+                "query": query,
+                "selected_serving_size_grams": selected_serving_size_grams,
+                "filters": {
+                    "categories": selected_categories,
+                    "invalid_categories": invalid_categories,
+                },
+                "available_categories": sorted(list(VALID_CATEGORIES)),
+                "results": results,
+                "count": len(results),
+            }
+        ), 200
+
+    except requests.Timeout:
+        return jsonify(
+            {
+                "error": "Nutrition API request timed out",
+                "fallback": True,
+                "message": "Please use manual meal entry instead",
+            }
+        ), 503
+
+    except requests.ConnectionError:
+        return jsonify(
+            {
+                "error": "Could not connect to nutrition API",
+                "fallback": True,
+                "message": "Please use manual meal entry instead",
+            }
+        ), 503
+
+    except (ValueError, TypeError):
+        return jsonify(
+            {
+                "error": "Error processing nutrition data",
+                "fallback": True,
+                "message": "Please use manual meal entry instead",
+            }
+        ), 502

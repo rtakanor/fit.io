@@ -1,54 +1,87 @@
-/* Each input and textarea style */
-.form-input {
-  display: block;
-  width: 100%;
-  padding: 0.5rem;
-  margin-top: 0.25rem;
-  margin-bottom: 0.5rem;
-  color: #000;
-  background-color: #fff;
-  border: 1px solid #555;
-  box-sizing: border-box;
-}
+ /* SCRUM-63 – Workout Form */
+  .workout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 
-/* Labels for inputs and textarea */
-label {
+  .workout-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .workout-form label {
+    font-size: 0.9rem;
+    color: var(--fitio-text-muted);
+  }
+
+  .workout-form input,
+  .workout-form textarea {
+    padding: 10px 12px;
+    border: var(--fitio-border);
+    border-radius: var(--fitio-radius-sm);
+    background: var(--fitio-card);
+    color: var(--fitio-text);
+    font-size: 1rem;
+    box-sizing: border-box;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  .workout-form textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  .workout-form input:focus,
+  .workout-form textarea:focus {
+    outline: none;
+    border: var(--fitio-border-focus);
+  }
+
+  .workout-form-error {
+    font-size: 0.85rem;
+    color: #f87171;
+  }
+
+  .workout-sets {
+    background: var(--fitio-card);
+    border: var(--fitio-border);
+    border-radius: var(--fitio-radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .workout-sets-label {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fitio-text-muted);
+  }
+
+  .workout-form button[type="submit"] {
+    margin-top: 4px;
+    padding: 12px 20px;
+    border: var(--fitio-border-accent);
+    border-radius: var(--fitio-radius-sm);
+    background: var(--fitio-accent);
     color: #fff;
-    display: block;
-    margin-bottom: 0.25rem;
-}
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
 
-/* Form heading */
-h2 {
-    color: #fff;
-    margin-bottom: 1rem;
-}
+  .workout-form button[type="submit"]:hover:not(:disabled) {
+    background: var(--fitio-accent-hover);
+  }
 
-/* Error messages under inputs */
-.error-message {
-  color: red;
-  font-size: 0.85rem;
-  margin-top: 0.25rem;
-  display: block;
-}
-
-/* Wraps each set for spacing and border */
-.set-container {
-  margin-top: 1rem;
-  padding: 0.5rem;
-  border-bottom: 1px solid #444;
-}
-
-/* Buttons styling */
-button {
-  background-color: #444;
-  color: #fff;
-  border: none;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  margin-top: 0.5rem;
-}
-
-button:hover {
-  background-color: #666;
-}
+  .workout-form button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
