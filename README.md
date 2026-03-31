@@ -302,20 +302,23 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-56-task-5.4-build-level-thresholds) 
 <br />
 
-**Pace**: "Worked in the backend creating the data base with SQLite. This involved creating the workout data models, API endpoints, and the meal logging API endpoints. I also worked in front end to create a workout react form." 
+**Pace**: "Added workout templates page that is seeded with 6 workout templates we created. I added the API endpoints to be able to start a workout, copy,customize a template, and browse/filter the templates. I then also created a frontend react form so the user can click the workout templates tab, see the templates and their own templates. Also added a landing page when pressing start a workout." 
 
-  - `Jira Task 2.1: Design workout data model (exercise, sets, reps, weight, date)` 
-    - [SCRUM-12](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-12), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-12-task-2.1-design-workout-data-mo) 
-  - `Jira Task 2.2: Create workout logging API endpoints` 
-    - [SCRUM-13](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-13), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-13-task-2.2-create-workout-logging) 
-  - `Jira Task 2.3: Build workout entry form UI` 
-    - [SCRUM-14](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-14), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-14-task-2.3-build-workout-entry-form) 
-  - `Jira Task 3.2: Create meal logging API endpoints (POST, GET)` 
-    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-19), 
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-19-task-3.2-create-meal-logging-ap) 
+  - `Jira Task 7.1: Create workout templates table and seed with initial template data` 
+    - [SCRUM-12](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-45), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-45-task-7.1-create-workout-template) 
+  - `Jira Task 7.2: Build API endpoints for browsing and filtering templates` 
+    - [SCRUM-13](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-46), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-46-task-7.2-build-api-endpoints-for-browsing-and-filtering-templates) 
+  - `Jira Task 7.3: build API Endpoints to copy/customize a Template for a User` 
+    - [SCRUM-14](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-47), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-47-task-7.3-build-api-endpoints-to) 
+  - `Jira Task 7.4: Build API Endpoints to Start a workout from a Template` 
+    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-48), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-48-task-7.4-build-api-endpoints-to) 
+  - `Jira Task 7.5: Create a react form for the workout templates` 
+    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-63), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-63-task-7.5-create-a-react-form-form-for-the-workout-templates) 
 <br />
 
 **Knowledge**: "Set up the project foundation with Flask and React, built the post-login dashboard shell with sidebar navigation, designed the meal data model, and created the nutrition dashboard UI."
