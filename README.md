@@ -398,6 +398,12 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ### Next Steps - Sprint 3
 
+**Johana:** 
+
+- Integrate the AI API and build the backend endpoint to generate personalized meal plans from user macro goals
+- Design the meal plan data model and build the shopping list generation logic                                        
+- Build the React UI to request, display, and browse AI-generated weekly meal plans with a shopping list view 
+
 ## Project Status
 
 **Project is:** In progress
