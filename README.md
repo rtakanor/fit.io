@@ -334,23 +334,23 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-18-task-3.1-design-meal-data-model) 
 <br />
 
-**Julian**: "Implemented workout history features (view + filters + edit/delete) and added a daily nutrition totals endpoint."
+**Julian**: "Implemented the backend achievement badge system (tables + auto-awarding triggers), added an endpoint to fetch earned badges, and standardized new_badges as the notification payload for badge unlocks."
 
-  - `Jira Task 2.4a: Build workout history view`
-    - [SCRUM-15](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-15),
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-15-task-2.4a-build-workout-history)
+  - `Jira Task 6.1: Create Badge Definitions and Badge Awards Tables`
+    - [SCRUM-57](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-57),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-57-task-6.1-create-badge-definitio)
 
-  - `Jira Task 2.4b: Add filtering functionality to workout history`
-    - [SCRUM-27](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-27),
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-27-task-2.4b-add-filtering-functio)
+  - `Jira Task 6.2: Build Backend Logic to Check and Award badges on Triggers`
+    - [SCRUM-58](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-58),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-58-task-6.2-build-backend-logic-to)
 
-  - `Jira Task 2.5: Add edit/delete workout functionality`
-    - [SCRUM-16](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-16),
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-16-task-2.5-add-edit-delete-workout-functionality)
+  - `Jira Task 6.3: Create API endpoints to fetch User's earned badges`
+    - [SCRUM-59](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-59),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-59-task-6.3-create-api-endpoints-t)
 
-  - `Jira Task 3.4: Calculate daily totals endpoint (macros, calories)`
-    - [SCRUM-21](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-21),
-    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-21-task-3.4-calculate-daily-totals)
+  - `Jira Task 6.4: Build Badge Unlock Notification Logic in Backend`
+    - [SCRUM-60](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-60),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-60-task-6.4-build-badge-unlock-not)
 <br />
 
 **Rodrigo**: "Worked on UI/UX improvements across the app during Sprint 2. Applied a global color scheme, fonts, and CSS variables to make the design consistent, restyled dashboard cards and navigation, improved validation feedback on login, meal logging, and workout forms, fixed responsive layout issues, added loading states/transitions, and implemented a Delete Account option that removes user data from the database
