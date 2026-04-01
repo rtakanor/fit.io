@@ -88,7 +88,7 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Visual streak counter displayed on dashboard
 - Used by: All users for motivation and habit building
 
-**Sprint 2 (Current) - Enhanced Gamification & Polish:**
+**Sprint 2  - Enhanced Gamification & Polish:**
 
 ### 5. XP & Leveling System
 
@@ -376,7 +376,7 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-60-task-6.4-build-badge-unlock-not)
 <br />
 
-**Rodrigo**: "Worked on UI/UX improvements across the app during Sprint 2. Applied a global color scheme, fonts, and CSS variables to make the design consistent, restyled dashboard cards and navigation, improved validation feedback on login, meal logging, and workout forms, fixed responsive layout issues, added loading states/transitions, and implemented a Delete Account option that removes user data from the database
+**Rodrigo**: "Worked on UI/UX improvements across the app during Sprint 2. Applied a global color scheme, fonts, and CSS variables to make the design consistent, restyled dashboard cards and navigation, improved validation feedback on login, meal logging, and workout forms, fixed responsive layout issues, added loading states/transitions, and implemented a Delete Account option that removes user data from the database"
 
   - `Jira Task 11.1: Define and apply global color scheme, fonts, and CSS variables` 
     - [SCRUM-49](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-49), 
@@ -412,6 +412,9 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Integrate the API for user login and registration for higher security and better user experience.
 - Improve UI design to create a more polished, professional interface and enhance overall user experience and reliability.                                     
 - Add login and registration UI enhancements, including email authentication and automatic redirection to the login page after successful registration.
+
+
+
 
 **Knowledge:**
 
