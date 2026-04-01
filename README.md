@@ -407,6 +407,15 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Design the meal plan data model and build the shopping list generation logic                                        
 - Build the React UI to request, display, and browse AI-generated weekly meal plans with a shopping list view 
 
+**Rodrigo:** 
+
+- Integrate the API for user login and registration for higher security and better user experience.
+- Improve UI design to create a more polished, professional interface and enhance overall user experience and reliability.                                     
+- Add login and registration UI enhancements, including email authentication and automatic redirection to the login page after successful registration.
+
+
+
+
 ## Project Status
 
 **Project is:** In progress
