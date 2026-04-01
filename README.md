@@ -88,7 +88,7 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Visual streak counter displayed on dashboard
 - Used by: All users for motivation and habit building
 
-**Sprint 2 (Current) - Enhanced Gamification & Polish:**
+**Sprint 2  - Enhanced Gamification & Polish:**
 
 ### 5. XP & Leveling System
 
@@ -100,11 +100,12 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 
 ### 6. Achievement/Badge System
 
-- Users unlock badges for reaching milestones (e.g., "First Workout," "7-Day Streak," "100 Meals Logged")
-- Badge rules and conditions defined per category (workouts, nutrition, streaks)
-- Pop-up notification with animation when a badge is unlocked
-- Badge collection display with name, icon, and description in user profile
-- Each badge awarded only once per user
+- Badge definitions table created with 5 initial badges across workout and streak categories (e.g., "First Workout,"
+  "7-Day Streak," "25 Workouts")
+- Badge awarding logic built per category — badges auto-awarded when milestone conditions are met on workout log or
+  streak update
+- Each badge awarded only once per user, enforced by a unique database constraint
+- API endpoint (`GET /api/badges/`) returns all earned badges with name, description, and timestamp
 - Used by: Users motivated by collecting achievements
 
 ### 7. Workout Template Library
@@ -146,6 +147,22 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Weekly meal suggestions with variety
 - Shopping list generation from meal plans
 - Used by: Users wanting structured nutrition guidance
+
+### 12. Database Migration (SQLite → PostgreSQL)
+- Set up and configure PostgreSQL 
+- Update SQLAlchemy connection and environment variables 
+- Run migrations and migrate existing data 
+- Test all API endpoints with PostgreSQL 
+
+### 13. Achievement / Badge System (Frontend)
+- Create badge notification UI (toast/popup) 
+- Build “Achievements” page (earned + locked badges) 
+- Display badge details (icon, name, description, requirements) 
+- Ensure real-time updates when badges are earned 
+
+### 14. Testing & Bug Fixes
+- Add tests for key features 
+- Fix bugs and improve UI/UX and performance
 
 ## Sprint 1 Review
 
@@ -279,8 +296,146 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Build backend logic to check and award badges on user action triggers
 - Build badge unlock notification logic and the endpoint to fetch earned badges
 
+## Sprint 2 Review
+
+### Contributions - Sprint 2
+
+**Johana**: "Added an XP and leveling system that rewards user activities with real-time progress updates and level-up feedback, and moved meal state management out of App.jsx to a persistent layer for improved data reliability and cleaner architecture." 
+
+  - `Jira Task 3.6: Refactor meal state management and connect meal CRUD to backend API` 
+    - [SCRUM-62](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-62), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-62-task-3.6-refactor-meal-state-ma) 
+  - `Jira Task 5.1: Create XP database model (user_xp table, xp_history table)` 
+    - [SCRUM-53](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-53), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-53-task-5.1-create-xp-database-model) 
+  - `Jira Task 5.2: Build backend API endpoint to award XP on workout/meal log` 
+    - [SCRUM-54](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-54), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-54-task-5.2-build-backend-api-endp) 
+  - `Jira Task 5.3: Create API endpoint to fetch user's current XP, level, and progress` 
+    - [SCRUM-55](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-55), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-55-task-5.3-create-api-endpoint-to) 
+  - `Jira Task 5.4: Build level thresholds config and level-up detection logic` 
+    - [SCRUM-56](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-56),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-56-task-5.4-build-level-thresholds) 
+<br />
+
+**Pace**: "Added workout templates page that is seeded with 6 workout templates we created. I added the API endpoints to be able to start a workout, copy,customize a template, and browse/filter the templates. I then also created a frontend react form so the user can click the workout templates tab, see the templates and their own templates. Also added a landing page when pressing start a workout." 
+
+  - `Jira Task 7.1: Create workout templates table and seed with initial template data` 
+    - [SCRUM-12](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-45), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-45-task-7.1-create-workout-template) 
+  - `Jira Task 7.2: Build API endpoints for browsing and filtering templates` 
+    - [SCRUM-13](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-46), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-46-task-7.2-build-api-endpoints-for-browsing-and-filtering-templates) 
+  - `Jira Task 7.3: build API Endpoints to copy/customize a Template for a User` 
+    - [SCRUM-14](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-47), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-47-task-7.3-build-api-endpoints-to) 
+  - `Jira Task 7.4: Build API Endpoints to Start a workout from a Template` 
+    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-48), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-48-task-7.4-build-api-endpoints-to) 
+  - `Jira Task 7.5: Create a react form for the workout templates` 
+    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-63), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-63-task-7.5-create-a-react-form-form-for-the-workout-templates) 
+<br />
+
+**Knowledge**: "Built the end-to-end Food Search + Meal Tracking enhancements for Sprint 2: integrated a free nutrition search API (later upgraded to USDA FoodData Central), added robust downtime fallback to manual entry, implemented food categories/filters, added serving size scaling for macros, and built recent/frequent foods tracking + UI for one-click re-logging."
+
+  - `Jira Task 8.1: Integrate free nutrition API and build search endpoint` 
+    - [SCRUM-39](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-39),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-39-task-8.1-integrate-free-nutriti)
+  - `Jira Task 8.2: Build error handling for API downtime with manual entry fallback` 
+    - [SCRUM-41](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-41),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-41-task-8.2-build-error-handling-for-API-downtime-with-manual-entry-fallback)
+  - `Jira Task 8.3: Create food categories/filters backend logic` 
+    - [SCRUM-42](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-42),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-42-task-8.3-create-food-categories)
+  - `Jira Task 8.4: Build serving size selector and macro display logic` 
+    - [SCRUM-43](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-43),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-43-task-8.4-build-serving-size-sel)
+  - `Jira Task 8.5: Build recent/frequent foods tracking and endpoint` 
+    - [SCRUM-44](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-44),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-44-task-8.5-build-recent--frequent)
+<br />
+
+**Julian**: "Implemented the backend achievement badge system (tables + auto-awarding triggers), added an endpoint to fetch earned badges, and standardized new_badges as the notification payload for badge unlocks."
+
+  - `Jira Task 6.1: Create Badge Definitions and Badge Awards Tables`
+    - [SCRUM-57](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-57),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-57-task-6.1-create-badge-definitio)
+
+  - `Jira Task 6.2: Build Backend Logic to Check and Award badges on Triggers`
+    - [SCRUM-58](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-58),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-58-task-6.2-build-backend-logic-to)
+
+  - `Jira Task 6.3: Create API endpoints to fetch User's earned badges`
+    - [SCRUM-59](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-59),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-59-task-6.3-create-api-endpoints-t)
+
+  - `Jira Task 6.4: Build Badge Unlock Notification Logic in Backend`
+    - [SCRUM-60](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-60),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-60-task-6.4-build-badge-unlock-not)
+<br />
+
+**Rodrigo**: "Worked on UI/UX improvements across the app during Sprint 2. Applied a global color scheme, fonts, and CSS variables to make the design consistent, restyled dashboard cards and navigation, improved validation feedback on login, meal logging, and workout forms, fixed responsive layout issues, added loading states/transitions, and implemented a Delete Account option that removes user data from the database"
+
+  - `Jira Task 11.1: Define and apply global color scheme, fonts, and CSS variables` 
+    - [SCRUM-49](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-49), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-49-task-11.1-define-and-apply-CSSDesign) 
+  - `Jira Task 11.2: Restyle dashboard cards, stat layouts, and navigation ` 
+    - [SCRUM-50](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-50), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-50-task-11.2-restyle-dashboard-and-components) 
+  - `Jira Task 11.3: Style all forms (login, meal logging, workout tracking) with validation feedback ` 
+    - [SCRUM-51](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-51), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-51-task-11.3-style-all-forms-login) 
+  - `Jira Task 11.4: Fix responsive layout issues and add loading states/transitions ` 
+    - [SCRUM-52](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-52), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-52-task-11.4-fix-responsive-layout) 
+  - `Jira Task 11.5: Add "Delete Account" option in Dashboard settings and deleting actual info in DB` 
+    - [SCRUM-61](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-61), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/branch/SCRUM-61-task-11.5-add-delete-account) 
+<br />
+
+### Burn-Up
+
+![Sprint 2 Burn-Up Chart](images/Sprint2-BurnUp-Chart.png)
+
+### Next Steps - Sprint 3
+
+**Johana:** 
+
+- Integrate the AI API and build the backend endpoint to generate personalized meal plans from user macro goals
+- Design the meal plan data model and build the shopping list generation logic                                        
+- Build the React UI to request, display, and browse AI-generated weekly meal plans with a shopping list view 
+
+**Rodrigo:** 
+
+- Integrate the API for user login and registration for higher security and better user experience.
+- Improve UI design to create a more polished, professional interface and enhance overall user experience and reliability.                                     
+- Add login and registration UI enhancements, including email authentication and automatic redirection to the login page after successful registration.
+
+
+
+
+**Knowledge:**
+
+- Support computer-vision meal logging on the frontend (upload flow, tie results into existing meal logging APIs, and align fields with what the CV service returns).
+- Document an API contract and demo checklist for food search and meal logging (endpoints, auth headers, example payloads, and nutrition API fallback behavior) so the team can test and integrate consistently.
+- Group reusable frontend styles under a clear folder layout (e.g. shared `styles` or components pattern) to match course repo expectations and reduce duplicate UI code before Sprint 3 UI work lands.
+
+**Pace:**
+
+- Validate and adjust workout-template and workout-start/copy APIs for the SQLite → PostgreSQL migration (connection string, migrations, smoke tests on browse/filter/customize flows).
+- Expand or refine the template library and landing flow as new Sprint 3 features land (e.g. tie-ins to planned activity/workout UX) so quick-start workouts stay consistent with the rest of the app.
+- Add targeted backend tests or manual test notes for template CRUD and “start from template” paths to cut regressions during cross-team merges.
+
+**Julian:**
+
+- Ship the Achievements frontend: dedicated page for earned vs locked badges using existing `/api/badges/` data, with clear labels for requirements where the API exposes them.
+- Wire badge unlock feedback in the UI (toast or inline banner) using the backend `new_badges` payload after workouts and meals so users see awards immediately.
+- Cover badge awarding and badge API responses with automated or documented manual tests, and close any Sprint 2 edge cases found during demos.
+
 ## Project Status
 
-**Project is:** in progress
+**Project is:** In progress
 
-**Current Sprint:** Enhanced Gamification & Polish (Mar 9-27, 2026)
+**Current Sprint:** AI & Advanced Features: (April 6 - 24, 2026)
