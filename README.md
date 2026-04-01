@@ -422,6 +422,18 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Document an API contract and demo checklist for food search and meal logging (endpoints, auth headers, example payloads, and nutrition API fallback behavior) so the team can test and integrate consistently.
 - Group reusable frontend styles under a clear folder layout (e.g. shared `styles` or components pattern) to match course repo expectations and reduce duplicate UI code before Sprint 3 UI work lands.
 
+**Pace:**
+
+- Validate and adjust workout-template and workout-start/copy APIs for the SQLite → PostgreSQL migration (connection string, migrations, smoke tests on browse/filter/customize flows).
+- Expand or refine the template library and landing flow as new Sprint 3 features land (e.g. tie-ins to planned activity/workout UX) so quick-start workouts stay consistent with the rest of the app.
+- Add targeted backend tests or manual test notes for template CRUD and “start from template” paths to cut regressions during cross-team merges.
+
+**Julian:**
+
+- Ship the Achievements frontend: dedicated page for earned vs locked badges using existing `/api/badges/` data, with clear labels for requirements where the API exposes them.
+- Wire badge unlock feedback in the UI (toast or inline banner) using the backend `new_badges` payload after workouts and meals so users see awards immediately.
+- Cover badge awarding and badge API responses with automated or documented manual tests, and close any Sprint 2 edge cases found during demos.
+
 ## Project Status
 
 **Project is:** In progress
