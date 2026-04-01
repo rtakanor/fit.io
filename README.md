@@ -413,9 +413,6 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Improve UI design to create a more polished, professional interface and enhance overall user experience and reliability.                                     
 - Add login and registration UI enhancements, including email authentication and automatic redirection to the login page after successful registration.
 
-
-
-
 **Knowledge:**
 
 - Support computer-vision meal logging on the frontend (upload flow, tie results into existing meal logging APIs, and align fields with what the CV service returns).
