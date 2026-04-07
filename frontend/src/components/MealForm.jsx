@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import RecentFoods from './RecentFoods'
+import './MealForm.css'
 
 function MealForm({ onAddMeal }) {
     const [formData, setFormData] = useState({

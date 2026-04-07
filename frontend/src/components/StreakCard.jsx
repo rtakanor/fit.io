@@ -1,25 +1,8 @@
-import { useState, useEffect } from 'react';
-import axios from 'axios';
+import useStreak from '../hooks/useStreak';
+import './StreakCard.css';
 
 const StreakCard = () => {
-    const [streakData, setStreakData] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const token = localStorage.getItem('authToken');
-        axios.get("http://localhost:5000/api/user/streak", {
-            headers: { Authorization: `Bearer ${token}` }
-        })
-        .then(res => {
-            setStreakData(res.data);
-            setLoading(false);
-        })
-        .catch(() => {
-            setError('Could not load streak data.');
-            setLoading(false);
-        });
-    }, []);
+    const { streakData, loading, error } = useStreak()
 
     if (loading) {
         return (

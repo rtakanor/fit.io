@@ -1,0 +1,48 @@
+/* SRP — Styles owned by XPWidget only. Extracted from App.css so this component manages its own XP bar and history
+  styles. */
+.xp-bar-container {
+  width: 100%;
+  background-color: var(--color-surface-alt, #2a2a2a);
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background-color: var(--fitio-teal, #2dd4bf);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.xp-history {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.xp-history-title {
+  font-size: 0.85rem;                                                                                                 
+  text-transform: uppercase;                                                                                        
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.4rem;
+}
+
+.xp-history-item {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.xp-history-amount {
+  color: var(--fitio-teal, #2dd4bf);
+  font-weight: 600;
+}

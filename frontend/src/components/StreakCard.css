@@ -1,0 +1,70 @@
+/* SRP — Styles owned by StreakCard, including its own responsive overrides. Extracted from App.css so this component
+  manages its own presentation. */
+.streak-card{
+  background: var(--fitio-surface);
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius);
+  padding: 24px;
+  max-width: 800px;
+  box-sizing: border-box;
+}
+
+.streak-card h2 {                                                                                                     
+  margin: 0 0 20px 0;                                                                                                 
+  font-size: 1.2rem;                                                                                                
+  font-weight: 600;
+  color: var(--fitio-text);
+}
+
+.streak-stats {
+  display: flex;
+  gap: 14px;
+}
+
+.streak-stat {
+  background: var(--fitio-card);
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius-sm);
+  padding: 18px;
+  text-align: center;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.streak-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--fitio-accent);
+  margin: 0;
+}
+
+.streak-stat-label {
+  font-size: 0.85rem;
+  color: var(--fitio-text-muted);
+  margin: 6px 0 0 0;
+}
+
+.skeleton {
+  height: 80px;
+  opacity: 0.4;
+  border-radius: var(--fitio-radius-sm);
+  background: rgba(255,255,255,0.05);
+}
+
+@media (max-width: 768px) {
+  /*change size of dashboard streak stats for mobile better visualisation*/
+  .streak-stats {
+    flex-direction: column;
+    width: 100% ;
+  }
+
+  .streak-card {
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
+  .streak-stat {
+   padding: 14px;
+   width: 100%;
+  }
+}

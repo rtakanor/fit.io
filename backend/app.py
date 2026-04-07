@@ -11,11 +11,9 @@ from models.user import User
 from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
-from models.meal import Meal
-from models.user_stats import UserStats
 import bcrypt
 import jwt
-from datetime import datetime, timedelta, date
+from datetime import datetime, timedelta
 from routes.meals import meals_bp
 from routes import auth, workouts
 from routes.workouts import workouts_bp
@@ -24,8 +22,8 @@ from routes.exercises import exercises_bp
 from routes.nutrition import nutrition_bp
 from routes.gamification import xp_bp
 from functools import wraps
-from services.badges import check_and_award_streak_badges
 from routes.badges import badges_bp
+from routes.streak import streak_bp
 
 app = Flask(__name__, instance_relative_config=True)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -34,19 +32,6 @@ import os
 JWT_SECRET = "change-this-in-production"
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
 JWT_EXPIRES_MIN = 60
-
-def decode_token(req):
-    auth = req.headers.get("Authorization", "")
-    if not auth.startswith("Bearer "):
-        return None, "Missing or invalid token"
-    token = auth.split(" ", 1)[1]
-    try:
-        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
-        return payload, None
-    except jwt.ExpiredSignatureError:
-        return None, "Token expired"
-    except jwt.InvalidTokenError:
-        return None, "Invalid token"
 
 # Ensure instance folder exists
 os.makedirs(app.instance_path, exist_ok=True)
@@ -64,6 +49,7 @@ app.register_blueprint(xp_bp)
 app.register_blueprint(meals_bp)
 app.register_blueprint(nutrition_bp)
 app.register_blueprint(badges_bp)
+app.register_blueprint(streak_bp)
 
 db.init_app(app)
 
@@ -305,52 +291,6 @@ def update_workout(workout_id):
         "notes": w.notes,
         "user_id": w.user_id,
     }), 200
-
-@app.route("/api/user/streak", methods=["GET"])
-def get_streak():
-    payload, error = decode_token(request)
-    if error:
-        return jsonify({"error": error}), 401
-    
-    user = User.query.filter_by(email=payload["sub"]).first()
-    if not user:
-        return jsonify({"error": "User not found"}), 404
-    
-    stats = UserStats.query.filter_by(user_id=user.id).first()
-    if not stats:
-        stats = UserStats(user_id=user.id)
-        db.session.add(stats)
-        db.session.commit()
-
-    today = date.today()
-
-    # db.func.date() extracts just the date portion from the DateTime column for comparison
-    has_workout = Workout.query.filter(Workout.user_id == user.id, db.func.date(Workout.date) == today).first() is not None
-
-    has_meal = Meal.query.filter(Meal.user_id == user.id, db.func.date(Meal.date) == today).first() is not None
-
-    has_activity = has_workout or has_meal
-
-    if has_activity:
-        stats.log_activity() # handles streak increment and points in UserStats
-        db.session.commit()
-    elif stats.last_activity_date is not None:
-        # streak is broken if last activity was more than 1 day ago
-        days_since = (today - stats.last_activity_date).days
-        if days_since > 1:
-            stats.current_streak = 0
-            db.session.commit()
-            
-    new_badges = check_and_award_streak_badges(user.id)
-
-    return jsonify({
-        "current_streak": stats.current_streak,
-        "longest_streak": stats.longest_streak,
-        "total_points": stats.total_points,
-        "last_activity_date": stats.last_activity_date.isoformat() if stats.last_activity_date else None,
-        "new_badges": new_badges
-    }), 200
-
 
 if __name__ == '__main__':
     init_db()

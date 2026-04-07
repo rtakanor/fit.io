@@ -1,7 +1,8 @@
 from flask import Blueprint, request, jsonify
 from models import db, Meal, User
 from routes.auth import token_required
-from routes.gamification import award_xp, deduct_xp
+# DIP — Depend on the service abstraction, not the route module.
+from services.xp_service import award_xp, deduct_xp
 from services.food_tracking_service import FoodTrackingService
 from datetime import datetime
 from sqlalchemy import func

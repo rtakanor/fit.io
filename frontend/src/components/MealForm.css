@@ -1,0 +1,63 @@
+/* SRP — Styles owned by MealForm. Extracted from App.css so each component is responsible for its own styles. */
+
+.meal-form h2 {
+  margin: 0 0 20px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--fitio-text);
+}
+
+.meal-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.meal-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meal-form label {
+  font-size: 0.9rem;
+  color: var(--fitio-text-muted);
+}
+
+.meal-form input {
+  padding: 10px 12px;
+  border: var(--fitio-border);
+  border-radius: var(--fitio-radius-sm);
+  background: var(--fitio-card);
+  color: var(--fitio-text);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.meal-form input:focus {
+  outline: none;
+  border: var(--fitio-border-focus);
+}
+
+.meal-form .error {
+  font-size: 0.85rem;
+  color: #f87171;
+}
+
+.meal-form button[type="submit"] {
+  margin-top: 8px;
+  padding: 12px 20px;
+  border: var(--fitio-border-accent);
+  border-radius: var(--fitio-radius-sm);
+  background: var(--fitio-accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.meal-form button[type="submit"]:hover {
+  background: var(--fitio-accent-hover);
+  border-color: var(--fitio-border-focus);
+}

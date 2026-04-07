@@ -1,5 +1,6 @@
-import {useState, useEffect} from 'react';
-import axios from 'axios';
+import { useState, useEffect } from 'react';
+import useXP from '../hooks/useXP';
+import './XPWidget.css';
 
 const LEVEL_TITLES = [
     "", "Starter", "Mover", "Regular", "Active", "Fit", "Strong", "Athletic", "Elite", "Peak"
@@ -25,25 +26,8 @@ const hashDate = (dateStr) =>
       dateStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0); 
 
 const XPWidget = () => {
-    const [xpData, setXpData] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const { xpData, loading, error } = useXP();
     const [barWidth, setBarWidth] = useState(0);
-
-    useEffect(() => {
-        const token = localStorage.getItem('authToken');
-        axios.get("http://localhost:5000/api/xp/", {
-            headers: { Authorization: `Bearer ${token}`}
-        })
-        .then(res => {
-            setXpData(res.data);
-            setLoading(false);
-        })
-        .catch(() => {
-            setError('Failed to load XP data');
-            setLoading(false);
-        })
-    }, []);
 
     useEffect(() => {
         if (xpData) {
@@ -74,8 +58,8 @@ const XPWidget = () => {
                     {xpData.recent_history.map((entry, index) => (
                         <div key={index} className="xp-history-item">                                                                         
                             <span className="xp-history-amount">+{entry.xp_amount} XP</span>                                                  
-                            <span>· {ACTIVITY_LABELS[entry.activity_type] || entry.activity_type} · {APPENDS[Math.floor(Math.random() *           
-                                    APPENDS.length)]}</span>                                     
+                            <span>· {ACTIVITY_LABELS[entry.activity_type] || entry.activity_type} · {APPENDS[(hashDate(entry.earned_at) + index) %
+                                APPENDS.length]}</span>                                    
                         </div>
                     ))}
                 </div>

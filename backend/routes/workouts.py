@@ -5,7 +5,8 @@ from models.exercise import Exercise
 from models.set import Set
 from datetime import datetime
 from routes.auth import token_required
-from routes.gamification import award_xp
+# DIP — Depend on the service abstraction, not the route module.
+from services.xp_service import award_xp
 from services.badges import check_and_award_workout_badges
 
 workouts_bp = Blueprint("workouts_bp", __name__, url_prefix="/api/workouts")

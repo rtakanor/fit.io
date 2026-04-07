@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import './WorkoutTemplates.css';
 
 export default function TemplatesPage() {
     const [templates, setTemplates] = useState([]);

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './NutritionDashboard.css'
 
 const DAILY_GOALS = {
     calories: 2000,
