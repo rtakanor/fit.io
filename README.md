@@ -322,19 +322,19 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 **Pace**: "Added workout templates page that is seeded with 6 workout templates we created. I added the API endpoints to be able to start a workout, copy,customize a template, and browse/filter the templates. I then also created a frontend react form so the user can click the workout templates tab, see the templates and their own templates. Also added a landing page when pressing start a workout." 
 
   - `Jira Task 7.1: Create workout templates table and seed with initial template data` 
-    - [SCRUM-12](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-45), 
+    - [SCRUM-45](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-45), 
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-45-task-7.1-create-workout-template) 
   - `Jira Task 7.2: Build API endpoints for browsing and filtering templates` 
-    - [SCRUM-13](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-46), 
+    - [SCRUM-46](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-46), 
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-46-task-7.2-build-api-endpoints-for-browsing-and-filtering-templates) 
   - `Jira Task 7.3: build API Endpoints to copy/customize a Template for a User` 
-    - [SCRUM-14](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-47), 
+    - [SCRUM-47](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-47), 
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-47-task-7.3-build-api-endpoints-to) 
   - `Jira Task 7.4: Build API Endpoints to Start a workout from a Template` 
-    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-48), 
+    - [SCRUM-48](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-48), 
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-48-task-7.4-build-api-endpoints-to) 
   - `Jira Task 7.5: Create a react form for the workout templates` 
-    - [SCRUM-19](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-63), 
+    - [SCRUM-63](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-63), 
     [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-63-task-7.5-create-a-react-form-form-for-the-workout-templates) 
 <br />
 
