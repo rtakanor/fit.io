@@ -6,6 +6,7 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS  # This is the "Key" to the door
+from flask_migrate import Migrate
 from models import db
 from models.user import User
 from models.workout import Workout
@@ -57,6 +58,7 @@ app.register_blueprint(badges_bp)
 app.register_blueprint(streak_bp)
 
 db.init_app(app)
+migrate = Migrate(app, db)
 
 with app.app_context():
     db.create_all()

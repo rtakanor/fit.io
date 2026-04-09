@@ -1,0 +1,27 @@
+Single-database configuration for Flask.
+PostgreSQL Setup:
+1: Install PostgreSQL 
+
+https://www.postgresql.org/download/
+    Make sure to create a password and rememeber it
+
+2: Create your database and user
+
+On your computer shell/terminal type:
+    psql -U postgres -h localhost
+Then type in your password you created
+Then run these lines of code:
+    CREATE DATABASE fitness_app;
+    CREATE USER fitness_user with PASSWORD 'enterPassYouMade';
+    ALTER DATABASE fitness_app OWNER TO fitness_user;
+Enter \q to exit the terminal and close it.
+
+3: Add the database URL in the .env file
+
+Add this line of code:
+    DATABASE_URL=postgresql://fitness_user:yourpassword@localhost:5432/fitness_app
+Make sure yourpassword is changed to the password you created
+
+4: pip install psycopg2-binary or make sure your venv is up to date with current requirements.txt
+
+With that PostgreSQL should be set up and ready to go.
