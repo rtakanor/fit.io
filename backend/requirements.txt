@@ -7,3 +7,4 @@ python-dotenv
 bcrypt
 pytest
 requests
+psycopg2-binary

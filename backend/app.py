@@ -37,9 +37,14 @@ JWT_EXPIRES_MIN = 60
 os.makedirs(app.instance_path, exist_ok=True)
 
 # Define database path inside instance folder
+# SQLite fallback
 db_path = os.path.join(app.instance_path, "workouts.db")
+sqlite_url = "sqlite:///" + db_path
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + db_path
+# Use PostgreSQL if DATABASE_URL is set in .env, else this will fall back to SQlite
+DATABASE_URL = os.getenv("DATABASE_URL", sqlite_url)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.register_blueprint(workouts_bp)
