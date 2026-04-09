@@ -1,0 +1,201 @@
+.meal-photo-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* Match existing Fit.io glass values used in Home/Profile */
+.fitio-glass {
+  background: rgba(30, 41, 59, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.meal-photo-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.meal-photo-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.meal-photo-card__sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #94a3b8;
+  max-width: 60ch;
+}
+
+.meal-photo-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.meal-photo-card__file {
+  display: none;
+}
+
+.meal-photo-card__btn {
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(13, 148, 136, 0.55);
+  color: #f8fafc;
+  font-weight: 650;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s ease;
+}
+
+.meal-photo-card__btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(20, 184, 166, 0.65);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.meal-photo-card__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.meal-photo-card__btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+
+.meal-photo-card__btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.meal-photo-card__error {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.1);
+  color: #fecaca;
+  font-size: 0.85rem;
+}
+
+.meal-photo-card__permission {
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.meal-photo-card__permission h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.meal-photo-card__permission p {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.meal-photo-card__permission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.meal-photo-card__camera {
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.meal-photo-card__video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.meal-photo-card__camera-actions {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.meal-photo-card__preview {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.meal-photo-card__img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.meal-photo-card__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+@media (max-width: 720px) {
+  .meal-photo-card__meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+.meal-photo-card__meta-row {
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.meal-photo-card__meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.meal-photo-card__meta-val {
+  font-size: 0.9rem;
+  color: #f1f5f9;
+  font-weight: 650;
+}
+
+.meal-photo-card__preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: flex-end;
+}
+

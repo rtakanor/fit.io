@@ -3,6 +3,7 @@ import { useMeals } from '../hooks/useMeals';
 import FoodSearch from '../components/FoodSearch';
 import MealForm from '../components/MealForm';
 import NutritionDashboard from '../components/NutritionDashboard';
+import MealPhotoPickerCard from '../components/MealPhotoPickerCard';
 
 function Food() {
   const { meals, addMeal, deleteMeal, updateMeal } = useMeals();
@@ -20,6 +21,8 @@ function Food() {
   return (
     <div style={{ color: '#fff', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <h1 style={{ fontSize: '1.5rem', margin: 0 }}>Food Tracking</h1>
+
+      <MealPhotoPickerCard />
 
       <FoodSearch onManualEntryRequested={scrollToManualEntry} onSelectFood={handleSelectFood} />
 
