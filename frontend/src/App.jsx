@@ -13,6 +13,7 @@ import WorkoutForm from "./components/WorkoutForm";
 import WorkoutTemplates from "./components/WorkoutTemplates";
 import WorkoutDetails from "./pages/WorkoutDetails";
 import './App.css';
+import Achievements from './pages/Achievements';
 
 function App() {
   const [status, setStatus] = useState('Connecting to Flask...');
@@ -47,6 +48,7 @@ function App() {
               <Route index element={<Home status={status} />} />
               <Route path="food" element={<Food />} />
               <Route path="activity" element={<Activity />} />
+              <Route path="achievements" element={<Achievements />} />
               <Route path="profile" element={<Profile setIsAuthenticated={setIsAuthenticated} />} />
               <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
               <Route path="templates" element={<WorkoutTemplates />} />
