@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import { NavLink , useNavigate } from 'react-router-dom';
 import { Home, Coffee, Activity, User, LogOut, BookOpen, Dumbbell, Menu, X } from 'lucide-react';
-
+import axios from 'axios';
 
 const Sidebar = ({setIsAuthenticated}) => {
  //state to know if the sidebar in the mobile is opened
@@ -9,12 +9,30 @@ const Sidebar = ({setIsAuthenticated}) => {
 
   const navigate = useNavigate();
 
-  const handleLogout = () => {  //remove item function token from localstorage
-    localStorage.removeItem('authToken');
-    setIsAuthenticated(false);
-    setIsOpen(false);
-    navigate('/login');
+  const handleLogout = async () => {
+    try {
+      const accessToken = localStorage.getItem('authToken');
+      const refreshToken = localStorage.getItem('refreshToken');
+
+    // tell the backend to invalidate the refresh token
+      if (accessToken && refreshToken) {
+        await axios.post('http://127.0.0.1:5000/api/logout', // endpoint to handle logout and token invalidation
+          { refresh_token: refreshToken }, // send the refresh token in the body to invalidate it on the backend
+          { headers: { Authorization: `Bearer ${accessToken}` } } 
+        );
+      }
+    } catch (err) {
+      console.error('Logout error:', err);
+    } finally {
+      // always clear localStorage and redirect, even if the request fails
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('refreshToken');
+      setIsAuthenticated(false);
+      setIsOpen(false);
+      navigate('/login');
+    }
   };
+
  //function to re use to close the sidebar that will be used later
   const closeSidebar = () => {
     setIsOpen(false);

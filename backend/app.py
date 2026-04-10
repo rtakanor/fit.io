@@ -24,15 +24,23 @@ from routes.nutrition import nutrition_bp
 from routes.gamification import xp_bp
 from functools import wraps
 from routes.badges import badges_bp
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from routes.streak import streak_bp
+from models.token_blacklist import TokenBlacklist
 
 app = Flask(__name__, instance_relative_config=True)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
+limiter = Limiter(
+    get_remote_address,  # we use the client's IP address for rate limiting
+    app=app, # we pass the Flask app to the limiter
+    default_limits=[]    # no limit assigned by default, we will specify limits on individual routes
+)
 import os
 
 JWT_SECRET = "change-this-in-production"
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
-JWT_EXPIRES_MIN = 60
+JWT_EXPIRES_MIN = 15
 
 # Ensure instance folder exists
 os.makedirs(app.instance_path, exist_ok=True)
@@ -80,9 +88,21 @@ def register():
     email = (data.get("email") or "").strip().lower()
     password = data.get("password") or ""
 
+    #validations for the fields will go here, we can add more as needed
+
     # Validate fields if they exist
     if not username or not email or not password:
         return jsonify({"error": "username, email, and password are required"}), 400
+
+    # Password strength validation
+    if len(password) < 8:
+        return jsonify({"error": "Password must be at least 8 characters"}), 400
+
+    if not any(c.isupper() for c in password):
+        return jsonify({"error": "Password must contain at least one uppercase letter"}), 400
+
+    if not any(c.isdigit() for c in password):
+        return jsonify({"error": "Password must contain at least one number"}), 400
 
     #  Check duplicates in new data base
     if User.query.filter_by(email=email).first():
@@ -106,6 +126,7 @@ def register():
 
 
 @app.route('/api/login', methods=['POST'])
+@limiter.limit("5 per minute")  # max tries of attempts per minute using IP address to prevent brute force attacks
 def login():
 
     data = request.get_json() or {} #takes json with or without the info from user
@@ -116,6 +137,7 @@ def login():
     if not email or not password:
         return jsonify ({"error": "email and password are required"}), 400 #if it doesnt find any then sends error 
     
+
     #Checks if user exists in db
     user = User.query.filter_by(email=email).first()
 
@@ -129,25 +151,33 @@ def login():
         return jsonify({"error": "invalid credentials"}), 401
    
 
-#array of payload holds info
-    payload = {
+    access_payload = {
         "sub": user.email,
         "username": user.username,
         "iat": datetime.utcnow(),
         "exp": datetime.utcnow() + timedelta(minutes=JWT_EXPIRES_MIN)
-        }
+    }
 
-
-    token = jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALG)
+    # refresh token, expires in 7 days
+    refresh_payload = {
+    "sub": user.email,
+    "type": "refresh",  # mark it as refresh so i can identify it later if needed
+    "iat": datetime.utcnow(),
+    "exp": datetime.utcnow() + timedelta(days=7)
+}
+    #choose the algorithm and secret to encode the token, this will create a string token that can be sent to the client
+    access_token = jwt.encode(access_payload, JWT_SECRET, algorithm=JWT_ALG)
+    refresh_token = jwt.encode(refresh_payload, JWT_SECRET, algorithm=JWT_ALG)
 
     return jsonify({
         "message": "Login successful",
-         "token": token,
-         "user": {     
-             "username": user.username,
-             "email": user.email
-             }
-             }), 200
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+        "user": {
+            "username": user.username,
+            "email": user.email
+            }
+    }), 200
 
 def require_auth(fn):
 
@@ -176,6 +206,49 @@ def require_auth(fn):
 
     return wrapper
 
+# New route to refresh access token using refresh token
+@app.route('/api/refresh', methods=['POST'])
+def refresh():
+    data = request.get_json() or {} #takes json with or without the info from user
+    token = data.get("refresh_token") or "" #grabs refresh token data and eliminates spaces
+
+    if not token:
+        return jsonify({"error": "Refresh token required"}), 400
+
+    try:
+    
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG]) # decodes the token using the same secret and algorithm as the access token
+
+        # make sure it's actually a refresh token and not an access token
+        if payload.get("type") != "refresh":
+            return jsonify({"error": "Invalid token type"}), 401
+
+    except jwt.ExpiredSignatureError: # if the refresh token is expired, we want the user to log in again to get a new refresh token
+        return jsonify({"error": "Refresh token expired, please login again"}), 401
+    except jwt.InvalidTokenError: # if the token is invalid for any reason, we also want the user to log in again
+        return jsonify({"error": "Invalid refresh token"}), 401
+
+    #check if token is blacklisted
+    if TokenBlacklist.query.filter_by(token=token).first():
+        return jsonify({"error": "Token has been invalidated, please login again"}), 401
+    
+    user = User.query.filter_by(email=payload["sub"]).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+    # generate a new access token with the same "sub" and "username" as the refresh token, but with a new initial and expiration time
+    new_access_payload = {
+        "sub": user.email,
+        "username": user.username, 
+        "iat": datetime.utcnow(),
+        "exp": datetime.utcnow() + timedelta(minutes=JWT_EXPIRES_MIN)
+    }
+    #uses same algorithm and secret to encode the new access token
+    new_access_token = jwt.encode(new_access_payload, JWT_SECRET, algorithm=JWT_ALG)
+
+    return jsonify({
+        "access_token": new_access_token #sends the new access token back to the client so they can use it for authenticated requests
+    }), 200
+
 @app.route("/api/protected", methods=["GET"])
 @require_auth
 def protected():
@@ -194,6 +267,36 @@ def protected():
     }), 200
 
 
+@app.route('/api/logout', methods=['POST'])
+@require_auth
+def logout():
+    data = request.get_json() or {}
+    refresh_token = data.get("refresh_token") or ""
+
+    if not refresh_token:
+        return jsonify({"error": "Refresh token required"}), 400
+
+    try:
+        # decode to get expiration date
+        payload = jwt.decode(refresh_token, JWT_SECRET, algorithms=[JWT_ALG])
+        expires_at = datetime.utcfromtimestamp(payload["exp"])
+    except jwt.ExpiredSignatureError:
+        # token already expired, no need to blacklist
+        return jsonify({"message": "Already logged out"}), 200
+    except jwt.InvalidTokenError:
+        return jsonify({"error": "Invalid refresh token"}), 401
+
+    # check if already blacklisted
+    already = TokenBlacklist.query.filter_by(token=refresh_token).first()
+    if already:
+        return jsonify({"message": "Already logged out"}), 200
+
+    # add to blacklist
+    blacklisted = TokenBlacklist(token=refresh_token, expires_at=expires_at)
+    db.session.add(blacklisted)
+    db.session.commit()
+
+    return jsonify({"message": "Logged out successfully"}), 200
 
 # new route endpoint to delete the account of authenticated user
 @app.route("/api/user/delete", methods=["DELETE"])
