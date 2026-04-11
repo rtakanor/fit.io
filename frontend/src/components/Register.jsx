@@ -86,7 +86,7 @@ export default function Register() {
       setLoading(true);
       setMessage(""); // clears previous messages
 
-      const response = await axios.post("http://localhost:5000/api/register", {
+      const response = await axios.post("http://127.0.0.1:5000/api/register", {
         username,
         email,
         password,
@@ -178,7 +178,22 @@ export default function Register() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          onBlur={() => handleBlur("password")}
+          onBlur={() => {
+            handleBlur("password");
+            const newErrors = { ...errors };
+            if (!password.trim()) {
+              newErrors.password = "Password is required";
+            } else if (password.length < 8) {
+              newErrors.password = "At least 8 characters";
+            } else if (!/[A-Z]/.test(password)) {
+              newErrors.password = "Needs one uppercase letter";
+            } else if (!/[0-9]/.test(password)) {
+              newErrors.password = "Needs one number";
+            } else {
+              delete newErrors.password;
+            }
+            setErrors(newErrors);
+          }}
           placeholder="Enter your password"
           />
           

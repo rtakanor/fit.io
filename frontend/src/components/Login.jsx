@@ -14,7 +14,7 @@ export default function Login({setIsAuthenticated }) {
   const navigate = useNavigate();
 
   // Stores number of validation errors from each input 
-   const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState({});
 //Tracks if the user touched email or password already
   const [touched, setTouched] = useState({});
 
@@ -76,10 +76,12 @@ const handleLogin = async (e) => {
 
       // send credentials to backend
       
-      const response = await axios.post("http://localhost:5000/api/login", { email, password });
+      const response = await axios.post("http://127.0.0.1:5000/api/login", { email, password });
 
-      //saves token in localstorage so it doesnt log you out 
-      localStorage.setItem("authToken", response.data.token);
+      //saves token in localstorage so it doesnt log you out and refresh token created in backend to allow for longer sessions without needing to log in again.
+      localStorage.setItem("authToken", response.data.access_token);
+      localStorage.setItem("refreshToken", response.data.refresh_token); 
+
 
       setIsAuthenticated(true); //update state of authentication
 
@@ -91,13 +93,18 @@ const handleLogin = async (e) => {
       setTimeout(() => navigate ("/"), 500);
 
     } catch (err) {
-      const errMsg = err.response?.data?.error || "Invalid Credentials";
-      setMessage(errMsg);
-      setMessageType("error");
-    } finally {
-      setLoading(false);
-    }
-  };
+      if (err.response?.status === 429) {
+        setMessage("Too many attempts. Please try again later.");
+        setMessageType("error");
+      } else {
+        const errMsg = err.response?.data?.error || "Invalid Credentials";
+        setMessage(errMsg);
+        setMessageType("error");
+      }
+    }finally {
+  setLoading(false); 
+  }
+};
 
 
   return (

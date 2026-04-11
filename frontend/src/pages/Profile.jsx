@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Award, LogOut, Mail, User as UserIcon } from 'lucide-react';
 import './Profile.css';
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = 'http://127.0.0.1:5000';
 
 function initialsFromName(name) {
   if (!name || typeof name !== 'string') return '?';

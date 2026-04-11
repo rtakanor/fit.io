@@ -19,18 +19,21 @@ function App() {
   const [status, setStatus] = useState('Connecting to Flask...');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  useEffect(() => {
-    // check if token is stored
-    const token = localStorage.getItem('authToken');
-    if (token) {
-      setIsAuthenticated(true);
-    }
+useEffect(() => {
+  // check if token is stored
+  const token = localStorage.getItem('authToken');
+  if (token) {
+    setIsAuthenticated(true); // we have a token so we mark as authenticated
+  }
 
-    axios
-      .get('http://localhost:5000/api/status')
-      .then(res => setStatus(res.data.message))
-      .catch(() => setStatus('Flask is not running or CORS is blocked ❌'));
-  }, []);
+
+  axios
+    .get('http://127.0.0.1:5000/api/status')
+    .then(res => setStatus(res.data.message))
+    .catch(() => setStatus('Flask is not running or CORS is blocked ❌'));
+
+  // cleanup interceptor when component unmounts
+}, []);
 
   return (
     <BrowserRouter>

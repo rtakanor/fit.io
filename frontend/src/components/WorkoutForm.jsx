@@ -70,7 +70,7 @@ function WorkoutForm({ token }) {
         // Connects with DB
         try{
         // create workout
-        const workoutRes = await fetch("http://localhost:5000/api/workouts/", {
+        const workoutRes = await fetch("http://127.0.0.1:5000/api/workouts/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -86,7 +86,7 @@ function WorkoutForm({ token }) {
         const workoutID = workoutData.workout.id
 
         // Create Exercise
-        const exerciseRes = await fetch(`http://localhost:5000/api/exercises/${workoutID}`, {
+        const exerciseRes = await fetch(`http://127.0.0.1:5000/api/exercises/${workoutID}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -101,7 +101,7 @@ function WorkoutForm({ token }) {
 
         // Create Sets
         for (let s of formData.sets) {
-            const setRes = await fetch(`http://localhost:5000/api/sets/${exerciseID}`, {
+            const setRes = await fetch(`http://127.0.0.1:5000/api/sets/${exerciseID}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

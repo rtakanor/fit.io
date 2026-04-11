@@ -9,7 +9,7 @@ const useXP = () => {
 
     useEffect(() => {
         const token = localStorage.getItem('authToken');
-        axios.get("http://localhost:5000/api/xp/", {
+        axios.get("http://127.0.0.1:5000/api/xp/", {
             headers: { Authorization: `Bearer ${token}` }
         })
         .then(res => {
