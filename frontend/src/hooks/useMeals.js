@@ -21,14 +21,17 @@ export function useMeals() {
 
   const addMeal = (mealData) => {
     const token = localStorage.getItem('authToken');
-    axios.post(`${API_BASE}/api/meals/`, mealData, {
-      headers: { Authorization: `Bearer ${token}` } 
+    return axios.post(`${API_BASE}/api/meals/`, mealData, {
+      headers: { Authorization: `Bearer ${token}` }
     })
-    .then(res => {
-      fetchMeals();
-      return res.data;
-    })
-    .catch(err => console.error('Failed to add meal:', err));
+      .then((res) => {
+        fetchMeals();
+        return res.data;
+      })
+      .catch((err) => {
+        console.error('Failed to add meal:', err);
+        throw err;
+      });
   };
   
   const deleteMeal = (mealId) => {

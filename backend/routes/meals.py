@@ -4,8 +4,11 @@ from routes.auth import token_required
 # DIP — Depend on the service abstraction, not the route module.
 from services.xp_service import award_xp, deduct_xp
 from services.food_tracking_service import FoodTrackingService
+from services.openai_vision_service import analyze_meal_image
+from services.meal_vision_mapper import map_openai_chat_response_to_meal_payload
 from datetime import datetime
 from sqlalchemy import func
+import requests
 
 meals_bp = Blueprint("meals_bp", __name__, url_prefix="/api/meals")
 
@@ -235,3 +238,109 @@ def get_frequent_foods(current_user_email):
         "frequent_foods": foods_data,
         "count": len(foods_data)
     }), 200
+
+
+@meals_bp.route("/analyze-image", methods=["POST"])
+@token_required
+def analyze_meal_image_route(current_user_email):
+    """
+    Send a meal photo to OpenAI vision and return mapped meal fields for user verification.
+
+    JSON body: { "image_base64": "<raw or data URL>", "mime_type": "image/jpeg" (optional) }
+    """
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    data = request.get_json() or {}
+    image_base64 = data.get("image_base64")
+    mime_type = data.get("mime_type")
+
+    if not image_base64 or not isinstance(image_base64, str):
+        return jsonify({"error": "image_base64 is required", "error_code": "missing_image"}), 400
+
+    try:
+        raw_openai = analyze_meal_image(image_base64, mime_type)
+    except RuntimeError as e:
+        return jsonify({"error": str(e), "error_code": "not_configured"}), 503
+    except ValueError as e:
+        return jsonify({"error": str(e), "error_code": "invalid_image"}), 400
+    except requests.Timeout:
+        return jsonify(
+            {"error": "The vision service timed out. Try again with a smaller image.", "error_code": "timeout"}
+        ), 504
+    except requests.HTTPError as e:
+        resp = getattr(e, "response", None)
+        if resp is not None and resp.status_code == 429:
+            err_type = "rate_limit"
+            err_msg = None
+            try:
+                body = resp.json()
+                oerr = body.get("error") if isinstance(body, dict) else None
+                if isinstance(oerr, dict):
+                    otype = (oerr.get("type") or oerr.get("code") or "").strip().lower()
+                    err_msg = oerr.get("message")
+                    if otype == "insufficient_quota":
+                        err_type = "insufficient_quota"
+            except ValueError:
+                pass
+            if err_type == "insufficient_quota":
+                return jsonify(
+                    {
+                        "error": err_msg
+                        or "OpenAI reports no quota or billing is required. Add credits or a payment method at platform.openai.com.",
+                        "error_code": "insufficient_quota",
+                    }
+                ), 429
+            return jsonify(
+                {
+                    "error": err_msg
+                    or "Vision API rate limit reached. Please wait a minute and try again.",
+                    "error_code": "rate_limit",
+                }
+            ), 429
+        detail = "Upstream vision API error."
+        if resp is not None and resp.text:
+            try:
+                body = resp.json()
+                err = body.get("error") if isinstance(body, dict) else None
+                if isinstance(err, dict) and err.get("message"):
+                    detail = err["message"]
+                elif isinstance(err, str):
+                    detail = err
+            except ValueError:
+                # Do not forward raw response bodies; they may be HTML or opaque upstream details.
+                detail = "Upstream vision API error."
+        return jsonify({"error": detail, "error_code": "upstream_error"}), 502
+
+    payload, parse_err = map_openai_chat_response_to_meal_payload(raw_openai)
+    if parse_err:
+        return jsonify(
+            {
+                "error": parse_err,
+                "error_code": payload.get("error_code") or "parse_error",
+                **{k: v for k, v in payload.items() if k != "error_code"},
+            }
+        ), 422
+
+    if payload.get("unrecognized"):
+        return jsonify(
+            {
+                "message": "No clear meal detected in the image.",
+                "error_code": payload.get("error_code") or "unrecognized",
+                "unrecognized": True,
+                "meal": None,
+                "portion_description": payload.get("portion_description", ""),
+                "confidence": payload.get("confidence", "low"),
+            }
+        ), 200
+
+    return jsonify(
+        {
+            "message": "Meal analyzed — review and edit before logging.",
+            "unrecognized": False,
+            "meal": payload["meal"],
+            "portion_description": payload.get("portion_description", ""),
+            "confidence": payload.get("confidence", "medium"),
+        }
+    ), 200

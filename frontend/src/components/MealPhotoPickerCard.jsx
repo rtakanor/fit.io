@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import axios from 'axios';
 import './MealPhotoPickerCard.css';
+
+const API_BASE = 'http://localhost:5000';
 
 /**
  * @typedef {Object} ImageMeta
@@ -12,17 +15,19 @@ import './MealPhotoPickerCard.css';
  */
 
 /**
- * A glassmorphic card that lets the user either upload a meal photo from their device
- * or capture one from their camera. Includes a preview state and a placeholder
- * "Process" action for the next sprint task.
+ * @callback OnVisionMealSuggested
+ * @param {Object} meal { food_name, calories, protein, carbs, fats }
+ * @param {Object} meta { portion_description, confidence }
+ */
+
+/**
+ * Upload or capture a meal photo, then send it to the backend OpenAI vision endpoint.
+ * Mapped macros are passed to the parent for the manual meal form (user verifies before save).
  *
- * Notes (web):
- * - Gallery upload does not require explicit permissions (browser file picker).
- * - Camera access requires user permission via `navigator.mediaDevices.getUserMedia`.
- *
+ * @param {{ onVisionMealSuggested?: OnVisionMealSuggested }} props
  * @returns {import('react').JSX.Element}
  */
-export default function MealPhotoPickerCard() {
+export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
   /** @type {[File|null, Function]} */
   const [imageFile, setImageFile] = useState(null);
   /** @type {[string|null, Function]} */
@@ -30,6 +35,8 @@ export default function MealPhotoPickerCard() {
   /** @type {[ImageMeta|null, Function]} */
   const [imageMeta, setImageMeta] = useState(null);
   const [error, setError] = useState('');
+  const [visionBusy, setVisionBusy] = useState(false);
+  const [visionError, setVisionError] = useState('');
 
   const [cameraMode, setCameraMode] = useState(false);
   const [cameraPermissionDenied, setCameraPermissionDenied] = useState(false);
@@ -64,6 +71,7 @@ export default function MealPhotoPickerCard() {
    */
   const setPreviewFromFile = (file, source) => {
     setError('');
+    setVisionError('');
     setCameraPermissionDenied(false);
 
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -118,6 +126,7 @@ export default function MealPhotoPickerCard() {
     setPreviewUrl(null);
     setImageMeta(null);
     setError('');
+    setVisionError('');
   };
 
   /**
@@ -334,19 +343,93 @@ export default function MealPhotoPickerCard() {
   };
 
   /**
-   * Placeholder process handler for Task 9.1.
-   * Logs image readiness and best-effort metadata.
+   * Read file as raw base64 (no data URL prefix) for POST /api/meals/analyze-image.
+   * @param {File} file
+   * @returns {Promise<string>}
    */
-  const handleProcess = () => {
-    if (!imageFile || !imageMeta) return;
-    console.log('Image ready for API', {
-      filename: imageMeta.filename,
-      source: imageMeta.source,
-      mime: imageMeta.mime,
-      sizeBytes: imageMeta.sizeBytes,
-      width: imageMeta.width,
-      height: imageMeta.height,
+  const fileToBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const r = reader.result;
+        if (typeof r !== 'string') {
+          reject(new Error('Could not read image.'));
+          return;
+        }
+        const comma = r.indexOf(',');
+        resolve(comma >= 0 ? r.slice(comma + 1) : r);
+      };
+      reader.onerror = () => reject(reader.error || new Error('Could not read image.'));
+      reader.readAsDataURL(file);
     });
+
+  const handleProcess = async () => {
+    if (!imageFile || !imageMeta) return;
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      setVisionError('Please log in to analyze a meal photo.');
+      return;
+    }
+
+    setVisionError('');
+    setVisionBusy(true);
+    try {
+      const image_base64 = await fileToBase64(imageFile);
+      const mime_type = imageFile.type || imageMeta.mime || 'image/jpeg';
+      const { data } = await axios.post(
+        `${API_BASE}/api/meals/analyze-image`,
+        { image_base64, mime_type },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          timeout: 120000,
+        }
+      );
+
+      if (data.unrecognized) {
+        setVisionError(data.message || 'No clear meal detected. Try another angle or add food manually.');
+        return;
+      }
+
+      if (data.meal && onVisionMealSuggested) {
+        onVisionMealSuggested(data.meal, {
+          portion_description: data.portion_description || '',
+          confidence: data.confidence || 'medium',
+        });
+      }
+    } catch (err) {
+      const status = err.response?.status;
+      const code = err.response?.data?.error_code;
+      const msg = err.response?.data?.error || err.message;
+
+      if (status === 429 || code === 'rate_limit' || code === 'insufficient_quota') {
+        if (code === 'insufficient_quota') {
+          setVisionError(
+            msg ||
+              'OpenAI quota or billing: add credits or a payment method at platform.openai.com, then try again.'
+          );
+        } else {
+          setVisionError(
+            msg || 'Too many requests. Wait a minute and try again, or use a smaller image.'
+          );
+        }
+      } else if (status === 504 || code === 'timeout') {
+        setVisionError('The analysis took too long. Try a smaller image.');
+      } else if (status === 503 || code === 'not_configured') {
+        setVisionError('Meal vision is not configured on the server (missing API key).');
+      } else if (status === 422) {
+        setVisionError(msg || 'Could not read the model response. Try again.');
+      } else if (status === 400) {
+        setVisionError(msg || 'Invalid image data.');
+      } else if (status === 502) {
+        setVisionError(msg || 'Vision service error. Try again later.');
+      } else if (err.code === 'ECONNABORTED') {
+        setVisionError('Request timed out. Try again with a smaller image.');
+      } else {
+        setVisionError(msg || 'Something went wrong. Try again or enter the meal manually.');
+      }
+    } finally {
+      setVisionBusy(false);
+    }
   };
 
   return (
@@ -452,9 +535,16 @@ export default function MealPhotoPickerCard() {
             </div>
           </div>
 
+          {visionError && <div className="meal-photo-card__error">{visionError}</div>}
+
           <div className="meal-photo-card__preview-actions">
-            <button type="button" className="meal-photo-card__btn" onClick={handleProcess}>
-              Process
+            <button
+              type="button"
+              className="meal-photo-card__btn"
+              onClick={handleProcess}
+              disabled={visionBusy}
+            >
+              {visionBusy ? 'Analyzing…' : 'Process'}
             </button>
             <button
               type="button"

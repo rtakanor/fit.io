@@ -1,8 +1,17 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import RecentFoods from './RecentFoods'
 import './MealForm.css'
 
-function MealForm({ onAddMeal }) {
+/**
+ * @typedef {Object} VisionMealPrefill
+ * @property {string} food_name
+ * @property {number} calories
+ * @property {number} protein
+ * @property {number} carbs
+ * @property {number} fats
+ */
+
+function MealForm({ onAddMeal, visionPrefill = null, visionPrefillNonce = 0 }) {
     const [formData, setFormData] = useState({
         food_name: '',
         calories: '',
@@ -14,6 +23,18 @@ function MealForm({ onAddMeal }) {
     const [errors, setErrors] = useState({})
     const [xpEarned, setXpEarned] = useState(0)
     const [levelUp, setLevelUp] = useState(null)
+
+    useEffect(() => {
+        if (!visionPrefill || visionPrefillNonce < 1) return
+        setFormData({
+            food_name: visionPrefill.food_name ?? '',
+            calories: visionPrefill.calories != null ? String(visionPrefill.calories) : '',
+            protein: visionPrefill.protein != null ? String(visionPrefill.protein) : '',
+            carbs: visionPrefill.carbs != null ? String(visionPrefill.carbs) : '',
+            fats: visionPrefill.fats != null ? String(visionPrefill.fats) : '',
+        })
+        setErrors({})
+    }, [visionPrefill, visionPrefillNonce])
 
     const handleChange = (e) => {
         setFormData({
