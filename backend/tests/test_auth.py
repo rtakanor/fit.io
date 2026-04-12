@@ -21,9 +21,8 @@ def test_login_ok(client, seeded_user):
             "password": "Pass123!"
         }
     )
-
     assert res.status_code == 200          # Login correct = 200
-    assert res.get_json().get("token")     # returns token (JWT)
+    assert res.get_json().get("access_token")     # returns token (JWT)
 
 def test_login_wrong_password(client, seeded_user):
     # we try login with incorrect pass

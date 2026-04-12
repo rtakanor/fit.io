@@ -52,7 +52,7 @@ const XPWidget = () => {
                 </div>
                 <p className="muted-text">{xpData.xp_to_next_level} XP to next level</p>
             
-            {xpData.recent_history.length > 0 && (
+            {xpData.recent_history?.length > 0 && (
                 <div className="xp-history">
                     <p className="xp-history-title">Recent Activity</p>
                     {xpData.recent_history.map((entry, index) => (

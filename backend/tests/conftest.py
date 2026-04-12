@@ -5,7 +5,7 @@ import bcrypt
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app import app         
+from app import app, limiter
 from models import db            
 from models.user import User 
 
@@ -15,6 +15,7 @@ def client():
 
     #activates the testing mode
     app.config["TESTING"] = True
+    limiter.disabled = False  # Disable rate limiting for tests
 
     #changes the db to a test db instead of the one used in app.py
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{test_db_path}"

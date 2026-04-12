@@ -21,7 +21,7 @@ export default function TemplatesPage() {
     const token = localStorage.getItem("authToken");
 
     const fetchTemplates = async () => {
-        let url = "http://127.0.0.1:5000/api/workouts/templates";
+        let url = `${import.meta.env.VITE_API_URL}/api/workouts/templates`;
 
         const params = [];
         if (filters.goal) params.push(`goal=${filters.goal}`);
@@ -52,7 +52,7 @@ export default function TemplatesPage() {
 
     // Fetches user templates
     const fetchMyTemplates = async () => {
-        const res = await fetch("http://127.0.0.1:5000/api/workouts/templates?mine=true", {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/workouts/templates?mine=true`, {
             headers: { Authorization: `Bearer ${token}`},
         });
         const data = await res.json();
@@ -69,7 +69,7 @@ useEffect(() => {
 // Start workout from template
 const startWorkout = async (templateId) => {
     const res = await fetch(
-        "http://127.0.0.1:5000/api/workouts/start-from-template",
+        `${import.meta.env.VITE_API_URL}/api/workouts/start-from-template`,
         {
             method: "POST",
             headers: {
@@ -91,7 +91,7 @@ const startWorkout = async (templateId) => {
 // Copy template to user
 const copyTemplate = async (templateId) => {
     const res = await fetch(
-        "http://127.0.0.1:5000/api/workouts/copy-template",
+        `${import.meta.env.VITE_API_URL}/api/workouts/copy-template`,
         {
             method: "POST",
             headers: {

@@ -16,7 +16,7 @@ const Sidebar = ({setIsAuthenticated}) => {
 
     // tell the backend to invalidate the refresh token
       if (accessToken && refreshToken) {
-        await axios.post('http://127.0.0.1:5000/api/logout', // endpoint to handle logout and token invalidation
+        await axios.post(`${import.meta.env.VITE_API_URL}/api/logout`, // endpoint to handle logout and token invalidation
           { refresh_token: refreshToken }, // send the refresh token in the body to invalidate it on the backend
           { headers: { Authorization: `Bearer ${accessToken}` } } 
         );

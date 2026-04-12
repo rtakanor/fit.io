@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DEFAULT_CATEGORIES, createManualFallbackResult } from '../components/foodSearchUtils'
 
-const API_BASE = 'http://127.0.0.1:5000'
+const API_BASE = import.meta.env.VITE_API_URL;
 const DEBOUNCE_MS = 400
 
 const isValidQuery = (value) => value.length >= 2 && /[a-zA-Z]/.test(value)

@@ -24,28 +24,46 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
 
 // Validates all register fields and returns an object with errors when they are found, so it checks all possible errors
-  const validateForm = () => {
-    const newErrors = {};
-    if (!username.trim()) {
-      newErrors.username = "Username is required";
-    }
+const validateForm = () => {
+  const newErrors = {};
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!email.trim()) {
-      newErrors.email = "Email is required";
-    }
+  if(!emailRegex.test(email)) {
+    newErrors.email = "Invalid email format";
+  } else if (email.trim() === "") {
+    newErrors.email = "Enter a valid email address";
+  }
 
-    if (!password.trim()) {
-      newErrors.password = "Password is required";
-    }
+  if (!username.trim()) {
+    newErrors.username = "Username is required";
+  }
 
-    if (!confirmPassword.trim()) {
-      newErrors.confirmPassword = "Please confirm your password";
-    } else if (password !== confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match";
-    }
+  if (!email.trim()) {
+    newErrors.email = "Email is required";
+  }
 
-    return newErrors;
-  };
+  if (!password.trim()) {
+    newErrors.password = "Password is required";
+  } else if (password.length < 8) {
+    newErrors.password = "At least 8 characters";
+    newErrors.confirmPassword = "Password does not meet requirements";
+  } else if (!/[A-Z]/.test(password)) {
+    newErrors.password = "Needs one uppercase letter";
+    newErrors.confirmPassword = "Password does not meet requirements";
+  } else if (!/[0-9]/.test(password)) {
+    newErrors.password = "Needs one number";
+    newErrors.confirmPassword = "Password does not meet requirements";
+  }
+
+  if (!confirmPassword.trim()) {
+    newErrors.confirmPassword = "Please confirm your password";
+  } else if (password !== confirmPassword) {
+    newErrors.password = "Passwords do not match";
+    newErrors.confirmPassword = "Passwords do not match";
+  }
+
+  return newErrors;
+};
 
 // Marks a field as touched when the user leaves the input
   const handleBlur = (fieldName) => {
@@ -65,6 +83,7 @@ export default function Register() {
 
   const handleRegister = async (e) => {
     e.preventDefault();
+    
     // Mark all fields as touched when submit is attempted
     setTouched({
       username: true,
@@ -76,6 +95,7 @@ export default function Register() {
     // Run validation before sending request
     const newErrors = validateForm();
     setErrors(newErrors);
+
     if (Object.keys(newErrors).length > 0) {
       setMessage("Please fix the highlighted fields");
       setMessageType("error");
@@ -86,7 +106,7 @@ export default function Register() {
       setLoading(true);
       setMessage(""); // clears previous messages
 
-      const response = await axios.post("http://127.0.0.1:5000/api/register", {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/register`, {
         username,
         email,
         password,
@@ -102,12 +122,18 @@ export default function Register() {
       setPassword("");
       setConfirmPassword("");
     } catch (error) {
-      const errorMsg = error.response?.data?.error || "Registration error";
-      setMessage(errorMsg);
-      setMessageType("error");
+      const serverError = error.response?.data?.error;
+      if (serverError?.includes("email")) {
+        setErrors((prev) => ({ ...prev, email: serverError }));
+      } else if (serverError?.includes("username")) {
+        setErrors((prev) => ({ ...prev, username: serverError }));
+      } else {
+        setMessage(serverError || "Registration error");
+        setMessageType("error");
+      }
     } finally {
       setLoading(false); //stops loading 
-    }
+      }
   };
 
 
@@ -140,14 +166,17 @@ export default function Register() {
         </div>
       )}
 
-      <form onSubmit={handleRegister}>
+      <form onSubmit={handleRegister} noValidate>
         <div className="form-group">
           <label className="form-label">Username</label>
           <input
           className={getInputClass("username")}
           type="text"
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onChange={(e) => {
+            setUsername(e.target.value);
+            setErrors((prev) => ({ ...prev, username: undefined })); // Clear username error when typing
+          }}
           onBlur={() => handleBlur("username")}
           placeholder="Ex: yourusername"
           />
@@ -160,9 +189,12 @@ export default function Register() {
         <label className="form-label">Email</label>
         <input
         className={getInputClass("email")}
-        type="email"
+        type="text" //changed type to text to be able to show custom error messages instead of the default ones of the email type that are not as good, but it still validates the email format with the regex in validateForm function
         value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={(e) => {
+            setEmail(e.target.value);
+            setErrors(prev => ({ ...prev, email: undefined })); // Clear email error when typing
+          }}
         onBlur={() => handleBlur("email")}
         placeholder="Ex: yourusername@example.com"
         />
@@ -177,23 +209,11 @@ export default function Register() {
           className={getInputClass("password")}
           type="password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          onBlur={() => {
-            handleBlur("password");
-            const newErrors = { ...errors };
-            if (!password.trim()) {
-              newErrors.password = "Password is required";
-            } else if (password.length < 8) {
-              newErrors.password = "At least 8 characters";
-            } else if (!/[A-Z]/.test(password)) {
-              newErrors.password = "Needs one uppercase letter";
-            } else if (!/[0-9]/.test(password)) {
-              newErrors.password = "Needs one number";
-            } else {
-              delete newErrors.password;
-            }
-            setErrors(newErrors);
+          onChange={(e) => {
+            setPassword(e.target.value);
+            setErrors((prev) => ({ ...prev, password: undefined })); // Clear password error when typing
           }}
+          onBlur={() => handleBlur("password")}
           placeholder="Enter your password"
           />
           
@@ -208,7 +228,10 @@ export default function Register() {
           className={getInputClass("confirmPassword")}
           type="password"
           value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
+          onChange={(e) => {
+            setConfirmPassword(e.target.value);
+            setErrors((prev) => ({ ...prev, confirmPassword: undefined })); // Clear confirm password error when typing
+          }}
           onBlur={() => handleBlur("confirmPassword")}
           placeholder="Repeat your password"
           />

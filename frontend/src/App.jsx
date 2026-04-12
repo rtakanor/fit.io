@@ -21,6 +21,7 @@ function App() {
 
 useEffect(() => {
   // check if token is stored
+  console.log(import.meta.env.VITE_API_URL);
   const token = localStorage.getItem('authToken');
   if (token) {
     setIsAuthenticated(true); // we have a token so we mark as authenticated
@@ -28,7 +29,7 @@ useEffect(() => {
 
 
   axios
-    .get('http://127.0.0.1:5000/api/status')
+    .get('${import.meta.env.VITE_API_URL}/api/status')
     .then(res => setStatus(res.data.message))
     .catch(() => setStatus('Flask is not running or CORS is blocked ❌'));
 

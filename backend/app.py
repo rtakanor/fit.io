@@ -30,6 +30,8 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from routes.streak import streak_bp
 from models.token_blacklist import TokenBlacklist
+from google.oauth2 import id_token
+from google.auth.transport import requests as google_requests
 
 app = Flask(__name__, instance_relative_config=True)
 CORS(app)  # This allows React (on port 5173) to talk to Flask (on port 5000)
@@ -41,6 +43,7 @@ limiter = Limiter(
 import os
 
 JWT_SECRET = "change-this-in-production"
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
 JWT_EXPIRES_MIN = 15
 
@@ -128,6 +131,71 @@ def register():
 
     return jsonify({"Message":"User registered successfully"}), 201
 
+# New route for Google OAuth login 
+@app.route('/api/auth/google', methods=['POST'])
+def google_auth():
+    data = request.get_json() or {}
+    token = data.get("token") or ""
+
+    if not token:
+        return jsonify({"error": "Token required"}), 400
+
+    try:
+        # verify the token with Google
+        idinfo = id_token.verify_oauth2_token(
+            token,
+            google_requests.Request(),
+            GOOGLE_CLIENT_ID
+        )
+
+        email = idinfo.get("email")
+        username = idinfo.get("name") or email.split("@")[0]
+
+        # check if user already exists
+        user = User.query.filter_by(email=email).first()
+
+        if not user:
+            # create new user without password
+            user = User(
+                username=username,
+                email=email,
+                password_hash=""  # no password for google users
+            )
+            db.session.add(user)
+            db.session.commit()
+
+        # generate tokens same as regular login
+        access_payload = {
+            "sub": user.email,
+            "username": user.username,
+            "iat": datetime.utcnow(),
+            "exp": datetime.utcnow() + timedelta(minutes=JWT_EXPIRES_MIN)
+        }
+
+        refresh_payload = {
+            "sub": user.email,
+            "type": "refresh",
+            "iat": datetime.utcnow(),
+            "exp": datetime.utcnow() + timedelta(days=7)
+        }
+
+        access_token = jwt.encode(access_payload, JWT_SECRET, algorithm=JWT_ALG)
+        refresh_token = jwt.encode(refresh_payload, JWT_SECRET, algorithm=JWT_ALG)
+
+        return jsonify({
+            "message": "Google login successful",
+            "access_token": access_token,
+            "refresh_token": refresh_token,
+            "user": {
+                "username": user.username,
+                "email": user.email
+            }
+        }), 200
+
+    except ValueError as e:
+        return jsonify({"error": "Invalid Google token"}), 401
+    except Exception as e:
+        return jsonify({"error": f"Google auth failed: {str(e)}"}), 500
 
 @app.route('/api/login', methods=['POST'])
 @limiter.limit("5 per minute")  # max tries of attempts per minute using IP address to prevent brute force attacks
@@ -183,6 +251,8 @@ def login():
             }
     }), 200
 
+
+
 def require_auth(fn):
 
     @wraps(fn)
@@ -209,6 +279,9 @@ def require_auth(fn):
         return fn(*args, **kwargs)
 
     return wrapper
+
+
+
 
 # New route to refresh access token using refresh token
 @app.route('/api/refresh', methods=['POST'])
@@ -253,6 +326,8 @@ def refresh():
         "access_token": new_access_token #sends the new access token back to the client so they can use it for authenticated requests
     }), 200
 
+
+
 @app.route("/api/protected", methods=["GET"])
 @require_auth
 def protected():
@@ -269,6 +344,8 @@ def protected():
         "sub": payload.get("sub"),
         "username": payload.get("username")
     }), 200
+
+
 
 
 @app.route('/api/logout', methods=['POST'])
@@ -301,6 +378,8 @@ def logout():
     db.session.commit()
 
     return jsonify({"message": "Logged out successfully"}), 200
+
+
 
 # new route endpoint to delete the account of authenticated user
 @app.route("/api/user/delete", methods=["DELETE"])

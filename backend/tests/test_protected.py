@@ -13,7 +13,7 @@ def get_token(client):
         }
     )
 
-    return res.get_json()["token"]  # Extracts the token from the JSON
+    return res.get_json()["access_token"]  # Extracts the token from the JSON
 
 
 def test_protected_no_token(client, seeded_user):

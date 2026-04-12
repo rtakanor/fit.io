@@ -5,8 +5,7 @@ import { Award, LogOut, Mail, User as UserIcon } from 'lucide-react';
 import './Profile.css';
 import BodyStatsWidget from '../components/BodyStatsWidget'
 
-const API_BASE = 'http://127.0.0.1:5000';
-
+const API_BASE = import.meta.env.VITE_API_URL;
 function initialsFromName(name) {
   if (!name || typeof name !== 'string') return '?';
   const parts = name.trim().split(/\s+/).filter(Boolean);

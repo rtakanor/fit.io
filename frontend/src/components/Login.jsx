@@ -1,11 +1,11 @@
 import { useState } from "react";
 import axios from "axios";
 import {useNavigate, Link} from "react-router-dom";
+import { GoogleLogin } from '@react-oauth/google'
 
 
 export default function Login({setIsAuthenticated }) {
 
-    //receives messages from user
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");   
@@ -76,7 +76,7 @@ const handleLogin = async (e) => {
 
       // send credentials to backend
       
-      const response = await axios.post("http://127.0.0.1:5000/api/login", { email, password });
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/login`, { email, password });
 
       //saves token in localstorage so it doesnt log you out and refresh token created in backend to allow for longer sessions without needing to log in again.
       localStorage.setItem("authToken", response.data.access_token);
@@ -106,6 +106,21 @@ const handleLogin = async (e) => {
   }
 };
 
+
+const handleGoogleLogin = async (credentialResponse) => {
+  try {
+    const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/google`, { // sends the token to the backend to verify it and create or get the user
+      token: credentialResponse.credential // the token we get from google after a successful login, we send it to the backend to verify it and create or get the user
+    });
+    localStorage.setItem("authToken", response.data.access_token);
+    localStorage.setItem("refreshToken", response.data.refresh_token);
+    setIsAuthenticated(true);
+    navigate("/");
+  } catch (err) {
+    setMessage("Google login failed. Please try again.");
+    setMessageType("error");
+  }
+};
 
   return (
   <div style={{ color: "white" }}>
@@ -175,6 +190,18 @@ const handleLogin = async (e) => {
         >
           {loading ? "Initializing..." : "Login"}   {/* if they dont have an account then link it to register  */}
         </button>
+        <GoogleLogin
+          onSuccess={handleGoogleLogin}
+          onError={() => {
+            setMessage("Google login failed");
+            setMessageType("error");
+          }}
+          theme="filled_black"
+          size="large"
+          shape="pill"
+          width="320"
+          />
+  
       </form>
       <p style={{ marginTop: "14px", opacity: 0.9 }}> 
         Do not have an account?{" "}         

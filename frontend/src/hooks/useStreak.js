@@ -9,7 +9,7 @@ const useStreak = () => {
 
     useEffect(() => {
         const token = localStorage.getItem('authToken');
-        axios.get("http://127.0.0.1:5000/api/user/streak", {
+        axios.get(`${import.meta.env.VITE_API_URL}/api/user/streak`, {
             headers: { Authorization: `Bearer ${token}` }
         })
         .then(res => {
