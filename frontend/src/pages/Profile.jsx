@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { Award, LogOut, Mail, User as UserIcon } from 'lucide-react';
 import './Profile.css';
+import BodyStatsWidget from '../components/BodyStatsWidget'
 
 const API_BASE = 'http://127.0.0.1:5000';
 
@@ -172,6 +173,8 @@ const Profile = ({ setIsAuthenticated }) => {
         </p>
       </section>
 
+      <BodyStatsWidget />
+      
       <div className="profile-footer-actions">
         <button type="button" className="profile-btn-logout" onClick={handleLogout}>
           <LogOut size={18} strokeWidth={2} />

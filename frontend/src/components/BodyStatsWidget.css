@@ -1,0 +1,104 @@
+.body-stats-section {
+    padding: 1.25rem 1.35rem;
+}
+
+.body-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 600px) {
+    .body-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.body-stats-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+}
+
+.body-stats-input {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #f1f5f9;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.body-stats-input:focus {
+    border-color: rgba(94, 234, 212, 0.45);
+}
+
+.body-stats-input option {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+.body-stats-actions {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.body-stats-save-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #0f172a;
+    background: #5eead4;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.body-stats-save-btn:hover {
+    background: #2dd4bf;
+}
+
+.body-stats-edit-btn {
+    margin-left: auto;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #5eead4;
+    background: rgba(94, 234, 212, 0.08);
+    border: 1px solid rgba(94, 234, 212, 0.25);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.body-stats-edit-btn:hover {
+    background: rgba(94, 234, 212, 0.15);
+}
+
+.body-stats-height-row {
+    display: flex;
+    gap: 0.5rem;
+}
+.body-stats-height-row .body-stats-input {
+    flex: 1;
+}
+
+.body-stats-error {
+    color: var(--fitio-error, #ef4444);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}

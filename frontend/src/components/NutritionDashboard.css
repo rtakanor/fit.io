@@ -209,3 +209,26 @@
   color: var(--fitio-text-muted);
   text-align: center;
 }
+
+.nutrition-goals-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0.5rem;
+  }
+
+  .nutrition-set-goals-btn {
+      padding: 0.4rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: #5eead4;
+      background: rgba(94, 234, 212, 0.08);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+  }
+
+  .nutrition-set-goals-btn:hover {
+      background: rgba(94, 234, 212, 0.15);
+  }

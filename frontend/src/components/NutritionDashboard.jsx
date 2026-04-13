@@ -1,12 +1,7 @@
 import { useState } from 'react'
 import './NutritionDashboard.css'
-
-const DAILY_GOALS = {
-    calories: 2000,
-    protein: 150,
-    carbs: 200,
-    fats: 65
-}
+import useMacroGoals from '../hooks/useMacroGoals'
+import MacroGoalsForm from './MacroGoalsForm'
 
 function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
     const todayStr = new Date().toLocaleDateString('en-CA')
@@ -16,6 +11,10 @@ function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
     const [editData, setEditData] = useState({})
 
     const filteredMeals = meals.filter(meal => meal.date && meal.date.startsWith(selectedDate))
+
+    const { goals, refetch } = useMacroGoals()
+    const [showGoalsForm, setShowGoalsForm] = useState(false)
+    const activeGoals = goals || { calories: 2000, protein: 150, carbs: 200, fats: 65 }
 
     const totals = filteredMeals.reduce(
         (acc, meal) => ({
@@ -46,6 +45,16 @@ function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
     return (
         <div className="nutrition-panel">
             <h2>Daily Nutrition Totals</h2>
+            <div className="nutrition-goals-header">
+                <button
+                    type="button"
+                    className="nutrition-set-goals-btn"
+                    onClick={() => setShowGoalsForm(s => !s)}
+                >
+                    {showGoalsForm ? 'Hide Goals' : 'Set Goals'}
+                </button>
+            </div>
+            {showGoalsForm && <MacroGoalsForm onSave={refetch} onClose={() => setShowGoalsForm(false)} />}
             <div className="nutrition-date-wrap">
                 <label htmlFor="nutrition-date">Date</label>
                 <input
@@ -66,13 +75,13 @@ function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
                             <div
                                 className="progress-bar"
                                 style={{
-                                    width: `${getPercent(totals[key], DAILY_GOALS[key])}%`,
-                                    background: getColor(totals[key], DAILY_GOALS[key])
+                                    width: `${getPercent(totals[key], activeGoals[key])}%`,
+                                    background: getColor(totals[key], activeGoals[key])
                                 }}
                             />
                         </div>
                         <div className="goal-label">
-                            Goal: {DAILY_GOALS[key]} {unit} — {getPercent(totals[key], DAILY_GOALS[key])}%
+                            Goal: {activeGoals[key]} {unit} — {getPercent(totals[key], activeGoals[key])}%
                         </div>
                     </div>
                 ))}
