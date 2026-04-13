@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fitness-pro.local/schemas/analyze-image-error.json",
+  "title": "Error responses for analyze-image",
+  "description": "Typical shape; HTTP status varies (400, 422, 429, 502, 503, 504).",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": { "type": "string", "description": "Human-readable message (some paths sanitize upstream text)." },
+    "error_code": {
+      "type": "string",
+      "description": "Machine code: missing_image, invalid_image, parse_error, rate_limit, insufficient_quota, upstream_error, not_configured, timeout, etc."
+    }
+  },
+  "additionalProperties": true
+}

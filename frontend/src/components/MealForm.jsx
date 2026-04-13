@@ -11,7 +11,14 @@ import './MealForm.css'
  * @property {number} fats
  */
 
-function MealForm({ onAddMeal, visionPrefill = null, visionPrefillNonce = 0 }) {
+/**
+ * @param {Object} props
+ * @param {Function} props.onAddMeal
+ * @param {Object|null} [props.visionPrefill]
+ * @param {number} [props.visionPrefillNonce]
+ * @param {number} [props.formResetNonce] — increment to clear the form (e.g. user clicked "Not what you're eating?").
+ */
+function MealForm({ onAddMeal, visionPrefill = null, visionPrefillNonce = 0, formResetNonce = 0 }) {
     const [formData, setFormData] = useState({
         food_name: '',
         calories: '',
@@ -26,6 +33,7 @@ function MealForm({ onAddMeal, visionPrefill = null, visionPrefillNonce = 0 }) {
 
     useEffect(() => {
         if (!visionPrefill || visionPrefillNonce < 1) return
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- sync form when parent passes CV prefill
         setFormData({
             food_name: visionPrefill.food_name ?? '',
             calories: visionPrefill.calories != null ? String(visionPrefill.calories) : '',
@@ -35,6 +43,14 @@ function MealForm({ onAddMeal, visionPrefill = null, visionPrefillNonce = 0 }) {
         })
         setErrors({})
     }, [visionPrefill, visionPrefillNonce])
+
+    // Task 9.3: clear manual fields when parent signals override / low-confidence path
+    useEffect(() => {
+        if (formResetNonce < 1) return
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- parent bumps nonce to reset after CV override
+        setFormData({ food_name: '', calories: '', protein: '', carbs: '', fats: '' })
+        setErrors({})
+    }, [formResetNonce])
 
     const handleChange = (e) => {
         setFormData({

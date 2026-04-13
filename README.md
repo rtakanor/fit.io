@@ -6,8 +6,13 @@ A fitness tracking platform that uses **Computer Vision** to make meal logging e
 
 - [General Information](#general-information)
 - [Technologies Used](#technologies-used)
+- [API documentation (CV meal photo)](#api-documentation-cv-meal-photo)
 - [Features](#features)
 - [Project Status](#project-status)
+
+## API documentation (CV meal photo)
+
+Task 9.3 contract: request/response JSON shapes, error codes, confidence fallback rules, and UI behavior are documented in [docs/cv-meal-photo-api.md](docs/cv-meal-photo-api.md) (with JSON schemas under [docs/schemas/](docs/schemas/)).
 
 ## General Information
 

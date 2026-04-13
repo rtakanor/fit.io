@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fitness-pro.local/schemas/analyze-image-response-unrecognized.json",
+  "title": "200 OK — no clear meal / non-food",
+  "description": "AI could not identify food; client should steer user to manual entry. Still HTTP 200.",
+  "type": "object",
+  "required": ["message", "unrecognized", "meal", "confidence"],
+  "properties": {
+    "message": { "type": "string" },
+    "error_code": { "type": "string" },
+    "unrecognized": { "const": true },
+    "meal": { "type": "null" },
+    "portion_description": { "type": "string" },
+    "confidence": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fitness-pro.local/schemas/analyze-image-response-recognized.json",
+  "title": "200 OK — meal recognized",
+  "description": "Single meal object (macro_estimates flattened on meal, not a separate food_items array).",
+  "type": "object",
+  "required": ["message", "unrecognized", "meal", "portion_description", "confidence"],
+  "properties": {
+    "message": { "type": "string" },
+    "unrecognized": { "const": false },
+    "meal": {
+      "type": "object",
+      "required": ["food_name", "calories", "protein", "carbs", "fats"],
+      "properties": {
+        "food_name": { "type": "string" },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fats": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "portion_description": { "type": "string" },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Categorical confidence (v1). Numeric confidence_score may be added later."
+    }
+  },
+  "additionalProperties": false
+}

@@ -247,6 +247,8 @@ def analyze_meal_image_route(current_user_email):
     Send a meal photo to OpenAI vision and return mapped meal fields for user verification.
 
     JSON body: { "image_base64": "<raw or data URL>", "mime_type": "image/jpeg" (optional) }
+
+    Full contract (request/response, errors, confidence): docs/cv-meal-photo-api.md
     """
     user = User.query.filter_by(email=current_user_email).first()
     if not user:

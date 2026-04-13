@@ -21,7 +21,7 @@ const API_BASE = 'http://localhost:5000';
  */
 
 /**
- * Upload or capture a meal photo, then send it to the backend OpenAI vision endpoint.
+ * Upload or capture a meal photo, then POST /api/meals/analyze-image (see docs/cv-meal-photo-api.md).
  * Mapped macros are passed to the parent for the manual meal form (user verifies before save).
  *
  * @param {{ onVisionMealSuggested?: OnVisionMealSuggested }} props

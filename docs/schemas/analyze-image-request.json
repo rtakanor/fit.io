@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fitness-pro.local/schemas/analyze-image-request.json",
+  "title": "POST /api/meals/analyze-image request body",
+  "description": "Client sends base64 image data; field name is image_base64 (not image_data). Task 9.3 contract.",
+  "type": "object",
+  "required": ["image_base64"],
+  "properties": {
+    "image_base64": {
+      "type": "string",
+      "description": "Base64-encoded image bytes. May include or omit data URL prefix; backend accepts raw base64."
+    },
+    "mime_type": {
+      "type": "string",
+      "description": "Optional MIME type e.g. image/jpeg, image/png, image/webp"
+    }
+  },
+  "additionalProperties": false
+}
