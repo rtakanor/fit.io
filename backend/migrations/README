@@ -25,3 +25,10 @@ Make sure yourpassword is changed to the password you created
 4: pip install psycopg2-binary or make sure your venv is up to date with current requirements.txt
 
 With that PostgreSQL should be set up and ready to go.
+
+Now when you have downloaded PostgreSQL, added the DATABASE_URL in the .env you then can run in the terminal:
+    flask db upgrade
+
+Then run app.py and you should be connected to PostgreSQL now.
+
+Currently keeping the SQLite fall back as we do this transition.
