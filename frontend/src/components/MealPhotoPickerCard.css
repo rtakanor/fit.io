@@ -4,13 +4,7 @@
   box-sizing: border-box;
 }
 
-/* Match existing Fit.io glass values used in Home/Profile */
-.fitio-glass {
-  background: rgba(30, 41, 59, 0.5);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
+/* Glass effect now comes from global .fitio-glass utility (Task 9.4). */
 
 .meal-photo-card__head {
   display: flex;

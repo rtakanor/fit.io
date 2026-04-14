@@ -62,56 +62,16 @@
   gap: 14px;
 }
 
-.nutrition-card {
-  background: var(--fitio-card);
-  border: var(--fitio-border);
-  border-radius: var(--fitio-radius-sm);
-  padding: 18px;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.nutrition-card-label {
-  font-size: 0.85rem;
-  color: var(--fitio-text-muted);
-  margin-bottom: 6px;
-}
-
-.nutrition-card-value {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--fitio-text);
-}
-
-.nutrition-card-value .unit {
-  font-size: 0.85rem;
-  font-weight: 400;
-  margin-left: 2px;
-  color: var(--fitio-text-muted);
+/* Task 9.4: responsive macro card layout for small screens */
+@media (max-width: 640px) {
+  .nutrition-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /***********NEW SCRUM-28 COMPONENTS BELOW************/
 /***************************************************************************************/
-/* ---- Progress bars ---- NEW (supports SCRUM 28) ---- */
-.progress-track {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  height: 10px;
-  margin-top: 10px;
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  border-radius: 8px;
-  transition: width 0.3s ease;
-}
-
-.goal-label {
-  font-size: 0.78rem;
-  color: var(--fitio-text-muted);
-  margin-top: 6px;
-}
+/* Macro progress styles moved to MacroCard.css (Task 9.4). */
 
 /* ── Meals list ── NEW (supports SCRUM-28 logic) */
 .meal-list {

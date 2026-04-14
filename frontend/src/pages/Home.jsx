@@ -93,7 +93,7 @@ const Home = ({ status = 'Connecting to Flask...' }) => {
       <XPWidget />
 
       <div className="home-stats-row">
-        <div className="home-stat-card">
+        <div className="home-stat-card fitio-glass">
           <div className="home-stat-card__head">
             <h2 className="home-stat-card__title">Today&apos;s fuel</h2>
           </div>
@@ -129,7 +129,7 @@ const Home = ({ status = 'Connecting to Flask...' }) => {
           )}
         </div>
 
-        <div className="home-stat-card">
+        <div className="home-stat-card fitio-glass">
           <div className="home-stat-card__head">
             <h2 className="home-stat-card__title">At a glance</h2>
           </div>

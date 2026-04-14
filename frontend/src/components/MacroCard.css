@@ -1,0 +1,46 @@
+/* Task 9.4: Shared macro tile styling */
+.macro-card {
+  border-radius: var(--fitio-radius-sm);
+  padding: 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.macro-card__label {
+  font-size: 0.85rem;
+  color: var(--fitio-text-muted);
+  margin-bottom: 6px;
+}
+
+.macro-card__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--fitio-text);
+}
+
+.macro-card__unit {
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin-left: 2px;
+  color: var(--fitio-text-muted);
+}
+
+.macro-card__progress-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  height: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.macro-card__progress-bar {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+
+.macro-card__goal-label {
+  font-size: 0.78rem;
+  color: var(--fitio-text-muted);
+  margin-top: 6px;
+}

@@ -120,7 +120,7 @@ const Profile = ({ setIsAuthenticated }) => {
         </div>
       </header>
 
-      <section className="profile-glass profile-badges-section">
+      <section className="profile-glass fitio-glass profile-badges-section">
         <div className="profile-section-head">
           <Award size={18} className="profile-section-head__icon" />
           <h2 className="profile-section-head__title">Badges</h2>
@@ -147,7 +147,7 @@ const Profile = ({ setIsAuthenticated }) => {
         )}
       </section>
 
-      <section className="profile-glass profile-account-panel">
+      <section className="profile-glass fitio-glass profile-account-panel">
         <div className="profile-section-head">
           <UserIcon size={18} className="profile-section-head__icon" />
           <h2 className="profile-section-head__title">Account</h2>

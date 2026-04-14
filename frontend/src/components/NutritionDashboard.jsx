@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './NutritionDashboard.css'
 import useMacroGoals from '../hooks/useMacroGoals'
 import MacroGoalsForm from './MacroGoalsForm'
+import MacroCard from './MacroCard'
 
 function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
     const todayStr = new Date().toLocaleDateString('en-CA')
@@ -65,25 +66,17 @@ function NutritionDashboard({ meals, onDeleteMeal, onUpdateMeal }) {
                 />
             </div>
             <div className="nutrition-cards">
+                {/* Task 9.4: render macro tiles through one reusable presentational component. */}
                 {macros.map(({ key, label, unit }) => (
-                    <div key={key} className="nutrition-card">
-                        <div className="nutrition-card-label">{label}</div>
-                        <div className="nutrition-card-value">
-                            {totals[key]}<span className="unit"> {unit}</span>
-                        </div>
-                        <div className="progress-track">
-                            <div
-                                className="progress-bar"
-                                style={{
-                                    width: `${getPercent(totals[key], activeGoals[key])}%`,
-                                    background: getColor(totals[key], activeGoals[key])
-                                }}
-                            />
-                        </div>
-                        <div className="goal-label">
-                            Goal: {activeGoals[key]} {unit} — {getPercent(totals[key], activeGoals[key])}%
-                        </div>
-                    </div>
+                    <MacroCard
+                        key={key}
+                        label={label}
+                        unit={unit}
+                        value={totals[key]}
+                        goal={activeGoals[key]}
+                        percent={getPercent(totals[key], activeGoals[key])}
+                        color={getColor(totals[key], activeGoals[key])}
+                    />
                 ))}
             </div>
             <h3>Meals Logged on {selectedDate}</h3>
