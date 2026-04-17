@@ -10,7 +10,7 @@ class WorkoutTemplate(db.Model):
     difficulty = db.Column(db.String(50), nullable=False) # beginner, intermediate, advance
     duration = db.Column(db.Integer, nullable=False) # duration in minutes
 
-    exercises = db.relationship('TemplateExercise', backref='template', lazy=True)
+    exercises = db.relationship('TemplateExercise',backref='template',cascade='all, delete-orphan',passive_deletes=True,lazy=True)
 
 # A individual exercise inside the WorkoutTemplate 
 class TemplateExercise(db.Model):
@@ -20,4 +20,4 @@ class TemplateExercise(db.Model):
     sets = db.Column(db.Integer, nullable=False)
     reps = db.Column(db.Integer, nullable=False)
 
-    template_id = db.Column(db.Integer, db.ForeignKey('workout_template.id'), nullable=False)
+    template_id = db.Column(db.Integer, db.ForeignKey('workout_template.id',ondelete='CASCADE'), nullable=False)

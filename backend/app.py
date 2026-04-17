@@ -397,14 +397,17 @@ def delete_account():
         return jsonify({"error": "User not found"}), 404
 
     try:
+        for template in user.templates:
+            for exercise in template.exercises:
+                db.session.delete(exercise)
+                db.session.delete(template)
+
         db.session.delete(user)
         db.session.commit()
-
         return jsonify({"message": "Account deleted successfully"}), 200
-
     except Exception as e:
         db.session.rollback()
-        return jsonify({"error": f"Failed to delete account: {str(e)}"}), 500
+        return jsonify({"error": str(e)}), 500
     
 
 @app.route("/api/workouts", methods=["GET"])

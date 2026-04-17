@@ -7,4 +7,4 @@ class Workout(db.Model):
     date = db.Column(db.DateTime, default=datetime.now) # Defaults to local computer time/date
     notes = db.Column(db.Text, nullable=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-    exercises = db.relationship('Exercise', backref='workout', lazy=True)
+    exercises = db.relationship('Exercise', backref='workout', cascade='all, delete-orphan', lazy=True)
