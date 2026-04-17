@@ -16,3 +16,4 @@ from .xp import UserXP, XPHistory
 from .food_frequency import FoodFrequency
 from .macro_goals import MacroGoals
 from .user_profile import UserProfile
+from .meal_plan import MealPlan

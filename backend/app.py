@@ -24,6 +24,7 @@ from routes.nutrition import nutrition_bp
 from routes.gamification import xp_bp
 from routes.macro_settings import macro_goals_bp
 from routes.user_profiles import user_profile_bp
+from routes.meal_plans import meal_plan_bp
 from functools import wraps
 from routes.badges import badges_bp
 from flask_limiter import Limiter
@@ -70,6 +71,7 @@ app.register_blueprint(nutrition_bp)
 app.register_blueprint(badges_bp)
 app.register_blueprint(streak_bp)
 app.register_blueprint(macro_goals_bp)
+app.register_blueprint(meal_plan_bp)
 app.register_blueprint(user_profile_bp)
 
 db.init_app(app)
