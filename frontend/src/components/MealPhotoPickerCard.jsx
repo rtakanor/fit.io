@@ -36,6 +36,7 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
   const [imageMeta, setImageMeta] = useState(null);
   const [error, setError] = useState('');
   const [visionBusy, setVisionBusy] = useState(false);
+  const [visionProgress, setVisionProgress] = useState(0);
   const [visionError, setVisionError] = useState('');
 
   const [cameraMode, setCameraMode] = useState(false);
@@ -373,6 +374,13 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
 
     setVisionError('');
     setVisionBusy(true);
+    setVisionProgress(8);
+    const progressTimer = window.setInterval(() => {
+      setVisionProgress((prev) => {
+        if (prev >= 92) return prev;
+        return Math.min(92, prev + 6);
+      });
+    }, 350);
     try {
       const image_base64 = await fileToBase64(imageFile);
       const mime_type = imageFile.type || imageMeta.mime || 'image/jpeg';
@@ -391,6 +399,7 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
       }
 
       if (data.meal && onVisionMealSuggested) {
+        setVisionProgress(100);
         onVisionMealSuggested(data.meal, {
           portion_description: data.portion_description || '',
           confidence: data.confidence || 'medium',
@@ -428,7 +437,9 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
         setVisionError(msg || 'Something went wrong. Try again or enter the meal manually.');
       }
     } finally {
+      window.clearInterval(progressTimer);
       setVisionBusy(false);
+      window.setTimeout(() => setVisionProgress(0), 500);
     }
   };
 
@@ -518,7 +529,9 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
 
       {hasImage && (
         <div className="meal-photo-card__preview">
-          <img className="meal-photo-card__img" src={previewUrl} alt="Meal preview" />
+          <div className="meal-photo-card__img-wrap">
+            <img className="meal-photo-card__img" src={previewUrl} alt="Meal preview" />
+          </div>
 
           <div className="meal-photo-card__meta">
             <div className="meal-photo-card__meta-row">
@@ -536,6 +549,20 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
           </div>
 
           {visionError && <div className="meal-photo-card__error">{visionError}</div>}
+          {visionBusy && (
+            <div className="meal-photo-card__progress" role="status" aria-live="polite">
+              <div className="meal-photo-card__progress-head">
+                <span>Analyzing your meal photo...</span>
+                <span>{visionProgress}%</span>
+              </div>
+              <div className="meal-photo-card__progress-track">
+                <div
+                  className="meal-photo-card__progress-fill"
+                  style={{ width: `${visionProgress}%` }}
+                />
+              </div>
+            </div>
+          )}
 
           <div className="meal-photo-card__preview-actions">
             <button
