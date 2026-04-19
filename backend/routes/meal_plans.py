@@ -4,7 +4,7 @@ from routes.auth import token_required
 from models import db                                                                                                 
 from models.user import User
 from models.meal_plan import MealPlan                                                                                 
-from services.meal_plan_service import generate_meal_plan                                  
+from services.meal_plan_service import generate_meal_plan, aggregate_shopping_list                                  
 
 meal_plan_bp = Blueprint("meal_plan", __name__)                                                                                                                                                                                          
                                                                                                                     
@@ -28,3 +28,22 @@ def generate(current_user_email):
         }), 201                                                                                                       
     except RuntimeError as e:                                                                                       
         return jsonify({"error": str(e)}), 500
+
+@meal_plan_bp.route("/api/meal-plan/<int:plan_id>/shopping-list", methods=["GET"])
+@token_required                                                                                                       
+def shopping_list(current_user_email, plan_id):                                                                     
+    user = User.query.filter_by(email=current_user_email).first()                                                     
+    if not user:                                                                                                    
+        return jsonify({"error": "User not found"}), 404
+                                                                                                                    
+    meal_plan = MealPlan.query.filter_by(id=plan_id, user_id=user.id).first()
+    if not meal_plan:                                                                                                 
+        return jsonify({"error": "Meal plan not found"}), 404                                                       
+                                                                                                                    
+    plan_data = json.loads(meal_plan.plan_data)
+    shopping_list = aggregate_shopping_list(plan_data)                                                                
+                                                                                                                    
+    return jsonify({
+        "plan_id": plan_id,                                                                                           
+        "shopping_list": shopping_list                                                                              
+    }), 200

@@ -174,3 +174,29 @@ def generate_meal_plan(user_id, preferences):
             time.sleep(1.2)
 
     raise RuntimeError(f"Failed to generate valid meal plan: {last_error}")
+
+
+def aggregate_shopping_list(plan_data):                                                                               
+    aggregated = {}
+                                                                                                                    
+    for day in plan_data.get("days", []):                                                                             
+        for meal in day.get("meals", []):
+            for ingredient in meal.get("ingredients", []):                                                            
+                raw_name = ingredient.get("name", "").strip()                                                       
+                name = raw_name.lower()                                                                               
+
+                unit = ingredient.get("unit", "").strip().lower()                                                     
+                qty = float(ingredient.get("quantity", 0) or 0)                                                     
+                                                                                                                    
+                key = (name, unit)
+                                                                                                                    
+                if key in aggregated:                                                                                 
+                    aggregated[key]["quantity"] += qty
+                else:                                                                                                 
+                    aggregated[key] = {                                                                             
+                        "name": raw_name,
+                        "quantity": qty,
+                        "unit": unit
+                    }                                                                                                 
+
+    return list(aggregated.values())
