@@ -5,7 +5,9 @@ from routes.auth import token_required
 from services.workout_service import (
     get_user_workouts_service,
     create_workout_service,
-    start_workout_from_template_service
+    start_workout_from_template_service,
+    get_active_workout_service,
+    complete_workout_service
 )
 
 from services.template_service import (
@@ -76,3 +78,21 @@ def copy_template(current_user_email):
 
     result = copy_template_service(current_user_email, template_id)
     return jsonify(result), 201
+
+# -------------------
+# GET active workout
+# -------------------
+@workouts_bp.route("/active", methods=["GET"])
+@token_required
+def get_active_workout(current_user_email):
+    result = get_active_workout_service(current_user_email)
+    return jsonify(result), 200
+
+# --------------------------
+# Update workout to complete
+# --------------------------
+@workouts_bp.route("/<int:workout_id>/complete", methods=["PATCH"])
+@token_required
+def complete_workout(current_user_email, workout_id):
+    result = complete_workout_service(current_user_email, workout_id)
+    return jsonify(result), 200

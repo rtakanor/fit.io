@@ -1,6 +1,11 @@
 from flask import Blueprint, request, jsonify
-from models import db, Exercise, Workout, User
 from routes.auth import token_required
+
+# Import services
+from services.exercise_service import (
+    get_exercises_for_workout_service,
+    create_exercise_service
+)
 
 exercises_bp = Blueprint("exercises_bp", __name__, url_prefix="/api/exercises")
 
@@ -10,81 +15,17 @@ exercises_bp = Blueprint("exercises_bp", __name__, url_prefix="/api/exercises")
 
 @exercises_bp.route("/<int:workout_id>", methods=["GET"])
 @token_required
-def get_set(current_user_email, workout_id):
-    #Retrieve all exercises for a specific workout for the logged-in user
-    
-    #Finds the user in the database
-    user = User.query.filter_by(email=current_user_email).first()
-    if not user:
-        return jsonify({"error": "User not found"}), 404
-    
-    #Find exercise in database and confirms ownership
-    workout = Workout.query.get(workout_id)
-    if not workout or workout.user_id != user.id:
-        return jsonify({"error": "Exercise not found"})
-    
-    #Get all sets for the exercise
-    exercises = Exercise.query.filter_by(workout_id=workout_id).all()
-    exercises_list = [
-        {
-            "id": e.id,
-            "name": e.name,
-            "tags": e.tags
-        }
-        for e in exercises
-    ]
-
-    return jsonify({"exercises": exercises_list}), 200
+def get_exercises(current_user_email, workout_id):
+    result = get_exercises_for_workout_service(current_user_email, workout_id)
+    return jsonify(result), 200
 
 # ---------------------------------------
-# POST a new set for a specific exercise
+# POST a new exercise for a specific workout
 # ---------------------------------------
 
 @exercises_bp.route("/<int:workout_id>", methods=["POST"])
 @token_required
-def created_set(current_user_email, workout_id): 
-    #Create a new exercise for a specific workout
-
+def create_exercise(current_user_email, workout_id):
     data = request.get_json() or {}
-    name = data.get("name")
-    tags = data.get("tags", "")
-
-    #Validation
-    if not name or not isinstance(name, str) or len(name.strip()) == 0:
-        return jsonify({"error": "Exercise name is required and cannot be empty"}), 400
-    
-    #Tags validation
-    if tags is not None and not isinstance(tags, str):
-        return jsonify({"Tags must be a string"}), 400
-
-    #Finds the user in the database
-    user = User.query.filter_by(email=current_user_email).first()
-    if not user:
-        return jsonify({"error": "User not found"}), 404
-    
-    #Find workout in database and confirms ownership
-    workout = Workout.query.get(workout_id)
-    if not workout or workout.user_id != user.id:
-        return jsonify({"error": "Workout not found"}), 404
-
-    #Create a new exercise
-    new_exercise = Exercise(
-        name=name,
-        tags=tags,
-        workout_id=workout.id
-    )
-
-    db.session.add(new_exercise)
-    db.session.commit()
-
-    return jsonify({
-        "message": "Exercise created successfully",
-        "exercise": {
-            "id": new_exercise.id,
-            "name": new_exercise.name,
-            "tags": new_exercise.tags
-        }
-    }), 201
-
-
-    
+    result = create_exercise_service(current_user_email, workout_id, data)
+    return jsonify(result), 201

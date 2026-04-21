@@ -408,83 +408,11 @@ def delete_account():
     except Exception as e:
         db.session.rollback()
         return jsonify({"error": str(e)}), 500
-    
-
-@app.route("/api/workouts", methods=["GET"])
-def get_workouts():
-    workouts = Workout.query.order_by(Workout.date.desc()).all()
-
-    results = []
-    for w in workouts:
-        w_dict = {
-            "id": w.id,
-            "date": w.date.isoformat() if w.date else None,
-            "notes": w.notes,
-            "user_id": w.user_id,
-            "exercises": []
-        }
-
-        for ex in w.exercises:
-            ex_dict = {
-                "id": ex.id,
-                "name": ex.name,
-                "tags": ex.tags,
-                "sets": []
-            }
-
-            for s in ex.sets:
-                ex_dict["sets"].append({
-                    "id": s.id,
-                    "reps": s.reps,
-                    "weight": s.weight
-                })
-
-            w_dict["exercises"].append(ex_dict)
-
-        results.append(w_dict)
-
-    return jsonify(results), 200
-
-@app.route("/api/workouts/<int:workout_id>", methods=["DELETE"])
-def delete_workout(workout_id):
-    w = Workout.query.get(workout_id)
-    if not w:
-        return jsonify({"error": "workout not found"}), 404
-    db.session.delete(w)
-    db.session.commit()
-    return jsonify({"message": "workout deleted"}), 200
 
 def init_db():
     from seed_templates import seed_data # Must be imported inside this function
     with app.app_context():
         seed_data() # Runs seed_template safetly
-
-@app.route("/api/workouts/<int:workout_id>", methods=["PUT"])
-def update_workout(workout_id):
-    w = Workout.query.get(workout_id)
-    if not w:
-        return jsonify({"error": "workout not found"}), 404
-
-    data = request.get_json() or {}
-
-    # date can be ISO string like "2026-02-26T10:30:00"
-    if "date" in data and data["date"]:
-        try:
-            w.date = datetime.fromisoformat(data["date"])
-        except Exception:
-            return jsonify({"error": "invalid date format (use ISO)"}), 400
-
-    if "notes" in data:
-        w.notes = data["notes"]
-
-    db.session.commit()
-
-    return jsonify({
-        "id": w.id,
-        "date": w.date.isoformat() if w.date else None,
-        "notes": w.notes,
-        "user_id": w.user_id,
-    }), 200
 
 if __name__ == '__main__':
     init_db()

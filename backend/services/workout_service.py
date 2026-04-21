@@ -40,7 +40,9 @@ def create_workout_service(email, data):
 
     new_workout = Workout(
         user_id=user.id,
-        notes=notes
+        notes=notes,
+        status="in-progress",
+        start_time=datetime.utcnow()
     )
 
     db.session.add(new_workout)
@@ -52,12 +54,13 @@ def create_workout_service(email, data):
     return {
         "message": "Workout created successfully",
         "xp": xp_result,
+        "new_badges": new_badges,
         "workout": {
             "id": new_workout.id,
-            "date": new_workout.date.strftime("%Y-%m-%d %H:%M:%S"),
+            "status": new_workout.status,
+            "start_time": new_workout.start_time.isoformat() if new_workout.start_time else None,            
             "notes": new_workout.notes
         },
-        "new_badges": new_badges
     }
 
 
@@ -104,3 +107,54 @@ def start_workout_from_template_service(email, template_id):
         "message": "Workout started from template",
         "workout_id": new_workout.id
     }
+
+# ---------------------------------------
+# Get the active workout
+# ---------------------------------------
+def get_active_workout_service(email):
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return {"error": "User not found"}
+    
+    workout = Workout.query.filter_by(
+        user_id=user.id,
+        status="in-progress"
+    ).first()
+
+    if not workout:
+        return {"message": "No active workout"}
+    
+    return {
+        "workout": {
+            "id": workout.id,
+            "status": workout.status,
+            "start_time": workout.start_time.isoformat() if workout.start_time else None,
+            "notes": workout.notes
+        }
+    }
+
+# -------------------
+# Complete a workout
+# -------------------
+def complete_workout_service(email,workout_id):
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return {"error": "User not found"}
+    
+    workout = Workout.query.get(workout_id)
+    if not workout or workout.user_id != user.id:
+        return {"error": "Workout not found"}
+    
+    workout.status = "completed"
+    workout.end_time = datetime.utcnow()
+
+    #Note to let us know we need to add xp reward
+    #Note to let us know we need to add badge reward
+
+    db.session.commit()
+
+    return {
+        "message": "Workout completed",
+        "workout_id": workout.id
+    }
+
