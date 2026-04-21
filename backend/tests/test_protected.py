@@ -3,18 +3,17 @@ from datetime import datetime, timedelta #for expiration time
 from app import JWT_SECRET, JWT_ALG  # same alg than our app
 
 
-def get_token(client):
-    # login and returns token 
-    res = client.post(
-        "/api/login",
-        json={
-            "email": "test@example.com",
-            "password": "Pass123!"
-        }
-    )
+def get_token(client, seeded_user):
+    payload = {
+        "sub": "test@example.com",
+        "username": "testuser",
+    }
+             #created manual login token for testing protected route without going through login endpoint and having problems with limiter and stuff, so we create it manually here with the same secret and alg as the app to be valid
+             
+    import jwt
+    from app import JWT_SECRET, JWT_ALG
 
-    return res.get_json()["access_token"]  # Extracts the token from the JSON
-
+    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALG)
 
 def test_protected_no_token(client, seeded_user):
     # calls the protected route without token
@@ -25,7 +24,7 @@ def test_protected_no_token(client, seeded_user):
 
 def test_protected_valid_token(client, seeded_user):
     # gets valid token (login success)
-    token = get_token(client)
+    token = get_token(client, seeded_user)
 
     # calls protected route with token
     res = client.get(
@@ -40,7 +39,7 @@ def test_protected_valid_token(client, seeded_user):
 
 def test_protected_invalid_token(client, seeded_user):
     # gets valid token
-    token = get_token(client)
+    token = get_token(client, seeded_user)
 
     # we alterate it to simulate hack or whatever
     bad_token = token + "abc"

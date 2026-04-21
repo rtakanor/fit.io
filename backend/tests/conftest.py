@@ -15,7 +15,8 @@ def client():
 
     #activates the testing mode
     app.config["TESTING"] = True
-    limiter.disabled = False  # Disable rate limiting for tests
+    app.config["RATELIMIT_ENABLED"] = False
+    limiter.disabled = True  # Disable rate limiting for tests
 
     #changes the db to a test db instead of the one used in app.py
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{test_db_path}"
