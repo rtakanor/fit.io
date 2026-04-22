@@ -43,10 +43,25 @@ limiter = Limiter(
 )
 import os
 
-JWT_SECRET = "change-this-in-production"
+JWT_SECRET = os.getenv("JWT_SECRET", "dev-secret-key")
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 JWT_ALG = "HS256"  # algorithm being used, expires token in 60 minutes and changes the pass in production basically
 JWT_EXPIRES_MIN = 15
+
+
+def check_required_env():
+    """Print startup warnings when optional feature env vars are missing."""
+    required_vars = ("GOOGLE_CLIENT_ID", "OPENAI_API_KEY", "USDA_FDC_API_KEY")
+    missing = [key for key in required_vars if not (os.getenv(key) or "").strip()]
+    if missing:
+        print(
+            "[WARN] Missing environment variables: "
+            + ", ".join(missing)
+            + ". Related features may not work until these are configured."
+        )
+
+
+check_required_env()
 
 # Ensure instance folder exists
 os.makedirs(app.instance_path, exist_ok=True)
@@ -84,6 +99,11 @@ def get_status():
         "message": "Fit.io Backend is running!",
         "user": "Knowledge Neupane"
     })
+
+
+@app.route("/", methods=["GET"])
+def root_status():
+    return jsonify({"status": "online", "message": "Fit.io Backend API"})
 
 
 @app.route('/api/register', methods=['POST']) #method used in thunder client i tested earlier :)
@@ -416,4 +436,11 @@ def init_db():
 
 if __name__ == '__main__':
     init_db()
-    app.run(debug=True, port=5000)
+    # Render and other hosts set PORT; must bind 0.0.0.0 so the service is reachable externally.
+    port = int(os.getenv("PORT", "5000"))
+    # Avoid Flask debug/reloader on Render (RENDER=true); local dev keeps debug unless FLASK_DEBUG=0
+    if os.getenv("RENDER") == "true":
+        debug = os.getenv("FLASK_DEBUG", "false").lower() in ("1", "true", "yes")
+    else:
+        debug = os.getenv("FLASK_DEBUG", "true").lower() in ("1", "true", "yes")
+    app.run(debug=debug, host="0.0.0.0", port=port)

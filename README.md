@@ -6,9 +6,48 @@ A fitness tracking platform that uses **Computer Vision** to make meal logging e
 
 - [General Information](#general-information)
 - [Technologies Used](#technologies-used)
+- [Deployment (live demo)](#deployment-live-demo)
 - [API documentation (CV meal photo)](#api-documentation-cv-meal-photo)
 - [Features](#features)
 - [Project Status](#project-status)
+
+## Deployment (live demo)
+
+The backend is deployed on **Render**. A **frontend** host (e.g. Vercel) can be added later; until then, run the UI locally and point it at the live API (see `frontend/.env.example`).
+
+### Live URLs (backend)
+
+- **Backend (Render):** https://fitness-pro-zypc.onrender.com  
+  - Health check: https://fitness-pro-zypc.onrender.com/api/status  
+
+### Deploy branch (Render)
+
+The live backend on Render is built from the **Git branch configured in the Render service settings**. Right now that branch is **`SCRUM-103-configure-backend-deployment-o`** (the name in Bitbucket and in Render must match exactly).
+
+Until **Sprint 3 ends**, we are using this branch to create and stabilize the hosted backend without tying production deploys to `main` while teammates are still landing changes there.
+
+**After Sprint 3:** we plan to switch Render (and the frontend host, when added) to deploy from **`main`** for a single stable release line.
+
+### Environment variables (Render backend)
+
+**Never commit real secrets.** Set values in the Render dashboard (or use local `.env` files that stay untracked).
+
+| Where | Variable | Purpose |
+|--------|-----------|--------|
+| Render (backend web service) | `DATABASE_URL` | PostgreSQL connection string (Render Postgres external URL) |
+| Render (backend) | `OPENAI_API_KEY` | Meal photo analysis (`/api/meals/analyze-image`) |
+| Render (backend) | `OPENAI_VISION_MODEL` | Optional; defaults in code if unset |
+| Render (backend) | `USDA_FDC_API_KEY` | Food search / USDA FoodData Central |
+| Render (backend) | `GOOGLE_CLIENT_ID` | Google OAuth login |
+
+When you deploy the frontend later, set **`VITE_API_URL`** to this backend base URL (no trailing slash). See `frontend/.env.example`.
+
+Local examples: `frontend/.env.example`, `backend/.env.example`.
+
+### Render Blueprint (optional)
+
+This repo includes [`render.yaml`](render.yaml) at the repository root so Render can apply a consistent **root directory** (`backend`), **build command**, and **start command** (`gunicorn` bound to `0.0.0.0:$PORT`).  
+Secrets like `DATABASE_URL` should still be set in the Render dashboard (`sync: false` in the blueprint).
 
 ## API documentation (CV meal photo)
 
