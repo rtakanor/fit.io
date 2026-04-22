@@ -123,21 +123,13 @@ const handleGoogleLogin = async (credentialResponse) => {
 };
 
   return (
-  <div style={{ color: "white" }}>
+  <div className="auth-screen">
 
-  <div
-  style={{
-    fontSize: "42px",
-    fontWeight: 900,
-    letterSpacing: "2px",
-    marginBottom: "22px",
-    color: "white",
-    textShadow: "0 0 18px rgba(125,211,252,0.35)",
-  }}
->
+  <div className="auth-brand">
   FIT.IO
-</div>
-    <div className="form-card">
+  </div>
+
+    <div className="form-card fitio-glass">
 
       <h2 className="form-title">Login</h2>
       <p className="form-subtitle">

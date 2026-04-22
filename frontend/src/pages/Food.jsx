@@ -8,7 +8,7 @@ import { isManualEntryOnlyConfidence } from '../utils/cvMealConfidence';
 import './Food.css';
 
 function Food() {
-  const { meals, addMeal, deleteMeal, updateMeal } = useMeals();
+  const { meals, addMeal, deleteMeal, updateMeal, loadingMeals, savingMeal } = useMeals();
 
   const manualEntryRef = useRef(null);
   /** Values from POST /api/meals/analyze-image when confidence is medium/high (Task 9.3). */
@@ -75,6 +75,17 @@ function Food() {
   return (
     <div style={{ color: '#fff', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <h1 style={{ fontSize: '1.5rem', margin: 0 }}>Food Tracking</h1>
+      {loadingMeals && (
+        <div className="food-page__loading">
+          Loading meals...
+          </div>
+      )}
+
+{savingMeal && (
+  <div className="food-page__loading">
+    Saving meal...
+  </div>
+)}
 
       <MealPhotoPickerCard onVisionMealSuggested={handleVisionMealSuggested} />
 
@@ -99,6 +110,7 @@ function Food() {
         <MealForm
           onAddMeal={handleAddMeal}
           visionPrefill={visionPrefill}
+          savingMeal={savingMeal}
           visionPrefillNonce={visionPrefillNonce}
           formResetNonce={formResetNonce}
         />

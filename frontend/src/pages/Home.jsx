@@ -74,23 +74,27 @@ const Home = ({ status = 'Connecting to Flask...' }) => {
   }, [authHeaders]);
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '2rem',
-        padding: '2rem',
-      }}
-    >
-      <div className="dashboard-panel">
-        <h1 className="section-title">Welcome back, {username}!</h1>
-        <p className="muted-text">
-          Backend Status: <strong>{status}</strong>
-        </p>
-      </div>
+    <div className="home-page">
+      <div className="home-hero">
+        <div>
+          <h1 className="home-hero__title">
+            Welcome back, {username} ! 
+          </h1>
 
+    <p className="home-hero__subtitle">
+      Let’s keep building your streak today.
+    </p>
+  </div>
+
+  <div className="home-hero__status">
+    {status}
+  </div>
+</div>
+
+    <div className="home-analytics-row">
       <StreakCard />
       <XPWidget />
+      </div>
 
       <div className="home-stats-row">
         <div className="home-stat-card fitio-glass">

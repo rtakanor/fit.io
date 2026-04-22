@@ -17,17 +17,17 @@
 }
 
 .streak-stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .streak-stat {
-  background: var(--fitio-card);
-  border: var(--fitio-border);
-  border-radius: var(--fitio-radius-sm);
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(13, 148, 136, 0.18);
+  border-radius: 14px;
   padding: 18px;
-  text-align: center;
-  flex: 1;
+  text-align: left;
   box-sizing: border-box;
 }
 
@@ -52,10 +52,8 @@
 }
 
 @media (max-width: 768px) {
-  /*change size of dashboard streak stats for mobile better visualisation*/
   .streak-stats {
-    flex-direction: column;
-    width: 100% ;
+    grid-template-columns: 1fr;
   }
 
   .streak-card {
@@ -64,7 +62,13 @@
   }
 
   .streak-stat {
-   padding: 14px;
-   width: 100%;
+    padding: 14px;
+    width: 100%;
   }
+}
+
+.streak-stat-subtext {
+  font-size: 0.72rem;
+  color: var(--fitio-text-muted);
+  opacity: 0.8;
 }

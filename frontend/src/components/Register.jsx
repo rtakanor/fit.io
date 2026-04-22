@@ -139,19 +139,7 @@ const validateForm = () => {
 
   //-------------------------------------------------------------------------------------------------------------------------------
   return (
-  <div style={{ color: "white" }}>
-    <div
-    style={{
-      fontSize: "42px",
-      fontWeight: 900,
-      letterSpacing: "2px",
-      marginBottom: "22px",
-      color: "white",
-      textShadow: "0 0 18px rgba(125,211,252,0.35)",
-      }}
-      >
-        FIT.IO
-        </div>
+  <div>
       <div className="form-card"> {/*Uses visuals created in app.css instead of a style manually made before so they all share same  */}
       <h2 className="form-title">Create Account</h2>
 

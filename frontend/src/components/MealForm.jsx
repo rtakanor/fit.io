@@ -18,7 +18,7 @@ import './MealForm.css'
  * @param {number} [props.visionPrefillNonce]
  * @param {number} [props.formResetNonce] — increment to clear the form (e.g. user clicked "Not what you're eating?").
  */
-function MealForm({ onAddMeal, visionPrefill = null, visionPrefillNonce = 0, formResetNonce = 0 }) {
+function MealForm({ onAddMeal, savingMeal,visionPrefill = null, visionPrefillNonce = 0, formResetNonce = 0 }) {
     const [formData, setFormData] = useState({
         food_name: '',
         calories: '',
@@ -135,7 +135,9 @@ function MealForm({ onAddMeal, visionPrefill = null, visionPrefillNonce = 0, for
                     <input type="number" name="fats" value={formData.fats} onChange={handleChange} />
                     {errors.fats && <span className="error">{errors.fats}</span>}
                 </div>
-                <button type="submit">Log Meal</button>
+                <button type="submit" disabled={savingMeal}>
+                    {savingMeal ? "Saving..." : "Log Meal"}
+                </button>
             </form>
             {xpEarned > 0 && (<p className="xp-earned">+{xpEarned} XP Earned!</p>)}
             {levelUp && (
