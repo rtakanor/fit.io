@@ -5,6 +5,7 @@ from models.set import Set
 from datetime import datetime
 from services.xp_service import award_xp
 from services.badges import check_and_award_workout_badges
+from models.workout import Workout
 
 # ---------------------------------------
 # Get all workouts for user
@@ -103,9 +104,14 @@ def start_workout_from_template_service(email, template_id):
 
     db.session.commit()
 
+    xp_result = award_xp(user.id, "workout")
+    new_badges = check_and_award_workout_badges(user.id)
+
     return {
         "message": "Workout started from template",
-        "workout_id": new_workout.id
+        "workout_id": new_workout.id,
+        "xp": xp_result,
+        "new_badges": new_badges
     }
 
 # ---------------------------------------
@@ -158,3 +164,27 @@ def complete_workout_service(email,workout_id):
         "workout_id": workout.id
     }
 
+def get_workout_service(workout_id):
+    w = Workout.query.get(workout_id)
+
+    if not w:
+        return {"error": "workout not found"}
+
+    return {
+        "id": w.id,
+        "date": w.date.isoformat() if w.date else None,
+        "notes": w.notes,
+        "status": getattr(w, "status", "in-progress"),
+        "user_id": w.user_id,
+        "exercises": [
+            {
+                "id": ex.id,
+                "name": ex.name,
+                "sets": [
+                    {"reps": s.reps, "weight": s.weight}
+                    for s in ex.sets
+                ]
+            }
+            for ex in w.exercises
+        ]
+    }

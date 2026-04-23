@@ -85,7 +85,7 @@ const startWorkout = async (templateId) => {
     // Success message
     setMessage(data.message);
 
-    navigate(`/workouts/${data.workout_id}`);
+    navigate("/session");
 };
 
 // Copy template to user

@@ -1,0 +1,78 @@
+.session-page {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.session-heading {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--fitio-text);
+}
+
+.session-message {
+    padding: 12px;
+    border-radius: var(--fitio-radius-sm);
+    background: var(--fitio-accent-soft);
+    border: var(--fitio-border-accent);
+    color: var(--fitio-accent-hover);
+}
+
+.session-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.session-start-btn {
+    padding: 10px 16px;
+    border-radius: var(--fitio-radius-sm);
+    border: var(--fitio-border-accent);
+    background: var(--fitio-accent);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.session-actions-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.session-start-btn:hover {
+    background: var(--fitio-accent-hover);
+}
+
+.session-active {
+    display: flex;
+}
+
+.session-card {
+    background: var(--fitio-surface);
+    border: var(--fitio-border);
+    border-radius: var(--fitio-radius);
+    padding: 20px;
+    width: 100%;
+}
+
+.session-actions {
+    margin-top: 12px;
+}
+
+.session-complete-btn {
+    padding: 10px 16px;
+    border-radius: var(--fitio-radius-sm);
+    border: var(--fitio-border-accent);
+    background: #ef4444;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.session-complete-btn:hover {
+    opacity: 0.9;
+}

@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
 from routes.auth import token_required
+from services.workout_service import get_workout_service
 
 # Import services
 from services.workout_service import (
@@ -95,4 +96,13 @@ def get_active_workout(current_user_email):
 @token_required
 def complete_workout(current_user_email, workout_id):
     result = complete_workout_service(current_user_email, workout_id)
+    return jsonify(result), 200
+
+@workouts_bp.route("/<int:workout_id>", methods=["GET"])
+def get_workout(workout_id):
+    result = get_workout_service(workout_id)
+
+    if "error" in result:
+        return jsonify(result), 404
+
     return jsonify(result), 200

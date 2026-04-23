@@ -14,6 +14,7 @@ import WorkoutTemplates from "./components/WorkoutTemplates";
 import WorkoutDetails from "./pages/WorkoutDetails";
 import './App.css';
 import Achievements from './pages/Achievements';
+import WorkoutSession from "./components/WorkoutSession";
 
 function App() {
   const [status, setStatus] = useState('Connecting to Flask...');
@@ -57,6 +58,7 @@ useEffect(() => {
               <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
               <Route path="templates" element={<WorkoutTemplates />} />
               <Route path="workouts/:id" element={<WorkoutDetails />} />
+              <Route path ="session" element={<WorkoutSession />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

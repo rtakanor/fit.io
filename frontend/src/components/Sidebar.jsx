@@ -119,6 +119,17 @@ const Sidebar = ({ setIsAuthenticated }) => {
 
             <Dumbbell size={20} /> Workouts
           </NavLink>
+          
+          <NavLink
+          to="/session"
+          className={({ isActive}) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+          }
+          onClick={closeSidebar}
+        >
+          <Activity size={20} /> Session
+        </NavLink>
+
           <NavLink to="/templates" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
             <BookOpen size={20} /> Templates
           </NavLink>
