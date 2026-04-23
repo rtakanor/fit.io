@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Home, Coffee, Activity, User, LogOut, BookOpen, Dumbbell, Menu, X, Trophy } from 'lucide-react';
+import { Home, Coffee, Activity, User, LogOut, BookOpen, Dumbbell, Menu, X, Trophy, CalendarDays } from 'lucide-react';
 import axios from 'axios';
 
 const Sidebar = ({ setIsAuthenticated }) => {
@@ -90,6 +90,13 @@ const Sidebar = ({ setIsAuthenticated }) => {
             className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
             onClick={closeSidebar} >
             <Coffee size={20} /> Food
+          </NavLink>
+
+          <NavLink                                                                                                              
+            to="/meal-plan"                                                             
+            className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}                                     
+            onClick={closeSidebar}>                                                                                                                     
+            <CalendarDays size={20} /> Meal Plan                                                                              
           </NavLink>
 
           {/*<NavLink to="/activity" 

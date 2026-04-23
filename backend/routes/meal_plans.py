@@ -28,6 +28,24 @@ def generate(current_user_email):
         }), 201                                                                                                       
     except RuntimeError as e:                                                                                       
         return jsonify({"error": str(e)}), 500
+    
+@meal_plan_bp.route("/api/meal-plan/latest", methods=["GET"])
+@token_required
+def get_latest(current_user_email):
+    user = User.query.filter_by(email=current_user_email).first()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    meal_plan = MealPlan.query.filter_by(user_id=user.id).order_by(MealPlan.created_at.desc()).first()
+    if not meal_plan:
+        return jsonify({"plan": None}), 200
+
+    return jsonify({
+        "id": meal_plan.id,
+        "plan": json.loads(meal_plan.plan_data),
+        "preferences": meal_plan.preferences,
+        "created_at": meal_plan.created_at.isoformat()
+    }), 200
 
 @meal_plan_bp.route("/api/meal-plan/<int:plan_id>/shopping-list", methods=["GET"])
 @token_required                                                                                                       

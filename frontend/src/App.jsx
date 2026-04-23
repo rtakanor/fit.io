@@ -15,6 +15,7 @@ import WorkoutDetails from "./pages/WorkoutDetails";
 import './App.css';
 import Achievements from './pages/Achievements';
 import WorkoutSession from "./components/WorkoutSession";
+import MealPlan from './pages/MealPlan';
 
 function App() {
   const [status, setStatus] = useState('Connecting to Flask...');
@@ -52,6 +53,7 @@ useEffect(() => {
             <Route path="/" element={<MainLayout setIsAuthenticated={setIsAuthenticated} />}>
               <Route index element={<Home status={status} />} />
               <Route path="food" element={<Food />} />
+              <Route path="meal-plan" element={<MealPlan />} />
               <Route path="activity" element={<Activity />} />
               <Route path="achievements" element={<Achievements />} />
               <Route path="profile" element={<Profile setIsAuthenticated={setIsAuthenticated} />} />
