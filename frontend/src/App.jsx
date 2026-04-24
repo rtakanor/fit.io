@@ -54,6 +54,7 @@ function AppRoutes({ status, isAuthenticated, setIsAuthenticated }) { // this co
                 <Home status={status} /></PageTransition>} />
               <Route path="food" element={<PageTransition pageKey={location.pathname}><Food /></PageTransition>} />
               <Route path="activity" element={<PageTransition pageKey={location.pathname}><Activity /></PageTransition>} />
+              <Route path="meal-plan" element={<PageTransition pageKey={location.pathname}><MealPlan /></PageTransition>} />
               <Route path="achievements" element={<PageTransition pageKey={location.pathname}><Achievements /></PageTransition>} />
               <Route path="profile" element={<PageTransition pageKey={location.pathname}><Profile setIsAuthenticated={setIsAuthenticated} /></PageTransition>} />
               <Route path="workouts" element={<PageTransition pageKey={location.pathname}><WorkoutForm token={localStorage.getItem('authToken')} /></PageTransition>} />
