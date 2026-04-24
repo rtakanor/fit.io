@@ -1,4 +1,6 @@
 from models import db, Exercise, Workout, User
+from flask import request, jsonify
+
 
 # -------------------------------------
 # Get all exercises for a workout
@@ -38,7 +40,11 @@ def create_exercise_service(email, workout_id, data):
     if not workout or workout.user_id != user.id:
         return {"error": "Workout not found"}
 
+    data = request.get_json()
     name = data.get("name")
+
+    if not name or name.strip() == "":
+        return jsonify({"error": "Exercise name is required"}), 400
     tags = data.get("tags", "")
 
     # Validation

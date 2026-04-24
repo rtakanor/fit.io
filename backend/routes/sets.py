@@ -31,6 +31,8 @@ def get_sets(current_user_email, exercise_id):
 def create_set(current_user_email, exercise_id):
     data = request.get_json() or {}
     result = create_set_service(current_user_email, exercise_id, data)
+    if isinstance(result, tuple):
+        return result
     return jsonify(result), 201
 
 # ---------------------

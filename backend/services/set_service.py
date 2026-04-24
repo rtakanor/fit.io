@@ -1,4 +1,5 @@
 from models import db, Set, Exercise, User
+from flask import request, jsonify
 
 # -------------------------------------
 # Get all sets for an exercise
@@ -38,8 +39,12 @@ def create_set_service(email, exercise_id, data):
     if not exercise or exercise.workout.user_id != user.id:
         return {"error": "Exercise not found"}
 
+    data = request.get_json()
     reps = data.get("reps")
     weight = data.get("weight")
+
+    if reps is None or weight is None:
+        return jsonify({"error": "Reps and weight are required"}), 400
 
     # Required validation
     if reps is None or weight is None:
