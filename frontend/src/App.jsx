@@ -59,6 +59,7 @@ function AppRoutes({ status, isAuthenticated, setIsAuthenticated }) { // this co
               <Route path="workouts" element={<PageTransition pageKey={location.pathname}><WorkoutForm token={localStorage.getItem('authToken')} /></PageTransition>} />
               <Route path="templates" element={<PageTransition pageKey={location.pathname}><WorkoutTemplates /></PageTransition>} />
               <Route path="workouts/:id" element={<PageTransition pageKey={location.pathname}><WorkoutDetails /></PageTransition>} />
+              <Route path="session" element={<PageTransition pageKey={location.pathname}><WorkoutSession /></PageTransition>} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
@@ -88,36 +89,14 @@ useEffect(() => {
 }, []);
 
   return (
-    <BrowserRouter>
-      <Routes>
-        {!isAuthenticated ? (
-          <Route element={<AuthLayout />}>
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            <Route path="/login" element={<Login setIsAuthenticated={setIsAuthenticated} />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="*" element={<Navigate to="/login" replace />} />
-          </Route>
-        ) : (
-          <>
-            <Route path="/" element={<MainLayout setIsAuthenticated={setIsAuthenticated} />}>
-              <Route index element={<Home status={status} />} />
-              <Route path="food" element={<Food />} />
-              <Route path="meal-plan" element={<MealPlan />} />
-              <Route path="activity" element={<Activity />} />
-              <Route path="achievements" element={<Achievements />} />
-              <Route path="profile" element={<Profile setIsAuthenticated={setIsAuthenticated} />} />
-              <Route path="workouts" element={<WorkoutForm token={localStorage.getItem('authToken')} />} />
-              <Route path="templates" element={<WorkoutTemplates />} />
-              <Route path="workouts/:id" element={<WorkoutDetails />} />
-              <Route path ="session" element={<WorkoutSession />} />
-            </Route>
-
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </>
-        )}
-      </Routes>
-    </BrowserRouter>
-  );
+  <BrowserRouter>
+    <AppRoutes
+      status={status}
+      isAuthenticated={isAuthenticated}
+      setIsAuthenticated={setIsAuthenticated}
+    />
+  </BrowserRouter>
+);
 }
 
 export default App;
