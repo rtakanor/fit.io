@@ -76,3 +76,42 @@ def create_set_service(email, exercise_id, data):
             "weight": new_set.weight
         }
     }
+
+# -------------
+# Update a set
+# -------------
+def update_set_service(email, set_id, data):
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return {"error": "User not found"}
+    
+    s = Set.query.get(set_id)
+    if not s or s.exercise.workout.user_id != user.id:
+        return {"error": "Set not found"}
+    
+    if "reps" in data:
+        s.reps = int(data["reps"])
+
+    if "weight" in data:
+        s.weight = float(data["weight"])
+    
+    db.session.commit()
+
+    return {"message": "Set updated"}
+
+# ------------
+# Delete Set
+# ------------
+def delete_set_service(email,set_id):
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return {"error": "User not found"}
+    
+    s = Set.query.get(set_id)
+    if not s or s.exercise.workout.user_id != user.id:
+        return {"error": "Set not found"}
+    
+    db.session.delete(s)
+    db.session.commit()
+
+    return{"message": "Set deleted"}

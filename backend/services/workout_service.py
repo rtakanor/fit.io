@@ -38,10 +38,12 @@ def create_workout_service(email, data):
         return {"error": "User not found"}
 
     notes = data.get("notes", "")
+    name = data.get("name") or "Workout Session"
 
     new_workout = Workout(
         user_id=user.id,
         notes=notes,
+        name=name,
         status="in-progress",
         start_time=datetime.utcnow()
     )
@@ -58,6 +60,7 @@ def create_workout_service(email, data):
         "new_badges": new_badges,
         "workout": {
             "id": new_workout.id,
+            "name": new_workout.name,
             "status": new_workout.status,
             "start_time": new_workout.start_time.isoformat() if new_workout.start_time else None,            
             "notes": new_workout.notes
@@ -68,7 +71,7 @@ def create_workout_service(email, data):
 # ---------------------------------------
 # Start workout from template
 # ---------------------------------------
-def start_workout_from_template_service(email, template_id):
+def start_workout_from_template_service(email, template_id, data):
     user = User.query.filter_by(email=email).first()
     if not user:
         return {"error": "User not found"}
@@ -79,7 +82,10 @@ def start_workout_from_template_service(email, template_id):
 
     new_workout = Workout(
         user_id=user.id,
-        notes=f"Started from template: {template.name}"
+        name=data.get("name") or template.name,
+        notes=f"Started from template: {template.name}",
+        status="in-progress",
+        start_time=datetime.utcnow()
     )
 
     db.session.add(new_workout)
@@ -133,9 +139,26 @@ def get_active_workout_service(email):
     return {
         "workout": {
             "id": workout.id,
+            "name": workout.name,
             "status": workout.status,
             "start_time": workout.start_time.isoformat() if workout.start_time else None,
-            "notes": workout.notes
+            "notes": workout.notes,
+
+            "exercises": [
+                {
+                    "id": ex.id,
+                    "name": ex.name,
+                    "sets": [
+                        {
+                            "id": s.id,
+                            "reps": s.reps,
+                            "weight": s.weight
+                        }
+                        for s in ex.sets
+                    ]
+                }
+                for ex in workout.exercises
+            ]
         }
     }
 

@@ -11,3 +11,4 @@ class Workout(db.Model):
     status = db.Column(db.String, default="in-progress") # in-progress, completed, paused
     start_time = db.Column(db.DateTime, default=datetime.utcnow)
     end_time = db.Column(db.DateTime, nullable=True)
+    name = db.Column(db.String(100))

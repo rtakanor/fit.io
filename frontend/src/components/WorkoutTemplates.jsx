@@ -77,7 +77,10 @@ const startWorkout = async (templateId) => {
                 Authorization: `Bearer ${token}`,
             },
             // Send template_id to backend
-            body: JSON.stringify({ template_id: templateId }),
+            body: JSON.stringify({ 
+                template_id: templateId,
+                name: name || ""
+             }),
         }
     );
 

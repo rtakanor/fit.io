@@ -62,7 +62,8 @@ def start_workout_from_template(current_user_email):
 
     result = start_workout_from_template_service(
         current_user_email,
-        template_id
+        template_id,
+        data
     )
 
     return jsonify(result), 201
