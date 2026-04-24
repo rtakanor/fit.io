@@ -1,6 +1,11 @@
+from pathlib import Path
+from dotenv import load_dotenv
+import os
 from flask import Flask
 from models import db
 from models.badge_definition import BadgeDefinition
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 DEFAULT_BADGES = [
     ("FIRST_WORKOUT", "First Workout", "Log your first workout"),
@@ -12,7 +17,7 @@ DEFAULT_BADGES = [
 
 def create_app():
     app = Flask(__name__)
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///workouts.db"
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
     return app
@@ -20,7 +25,7 @@ def create_app():
 def seed_badges():
     app = create_app()
     with app.app_context():
-        db.create_all()  # makes sure table exists
+        db.create_all()
 
         added = 0
         for code, name, desc in DEFAULT_BADGES:

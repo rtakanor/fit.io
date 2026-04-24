@@ -5,6 +5,8 @@ def seed_data():
     from models import db
     from models.template import WorkoutTemplate, TemplateExercise
 
+    db.create_all()
+
     # Prevent duplication during early development
     if WorkoutTemplate.query.first():
         print("Templates already seeded. Skipping...")

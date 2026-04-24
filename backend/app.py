@@ -12,6 +12,7 @@ from models.user import User
 from models.workout import Workout
 from models.exercise import Exercise
 from models.set import Set
+from models.template import WorkoutTemplate
 import bcrypt
 import jwt
 from datetime import datetime, timedelta
