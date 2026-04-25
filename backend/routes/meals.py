@@ -85,10 +85,14 @@ def create_meal(current_user_email):
 
     # Award XP for creating a meal
     xp_result =award_xp(user.id, "meal")
+    
+    # Award any meal-related badges
+    new_badges = []
 
     return jsonify({
         "message": "Meal created successfully",
         "xp": xp_result,
+        "new_badges": new_badges,
         "meal": {
             "id": new_meal.id,
             "food_name": new_meal.food_name,

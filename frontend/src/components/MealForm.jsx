@@ -30,6 +30,8 @@ function MealForm({ onAddMeal, savingMeal,visionPrefill = null, visionPrefillNon
     const [errors, setErrors] = useState({})
     const [xpEarned, setXpEarned] = useState(0)
     const [levelUp, setLevelUp] = useState(null)
+    const [newBadges, setNewBadges] = useState([])
+    const [successMessage, setSuccessMessage] = useState("")
 
     useEffect(() => {
         if (!visionPrefill || visionPrefillNonce < 1) return
@@ -88,15 +90,23 @@ function MealForm({ onAddMeal, savingMeal,visionPrefill = null, visionPrefillNon
         e.preventDefault()
         setXpEarned(0) // Reset XP earned on new submission
         setLevelUp(null)
+        setNewBadges([])
+        setSuccessMessage("")
         const newErrors = validate()
         setErrors(newErrors)
         if (Object.keys(newErrors).length > 0) return
         const mealData = { ...formData }
         const result = await onAddMeal(mealData)
-        setXpEarned(10) // Award XP earned for logging a meal
+
+        setSuccessMessage("Meal logged successfully!")
+        setXpEarned(result?.xp?.xp_earned || 0)
+
+        const awardedBadges = result?.new_badges || []
+        setNewBadges(awardedBadges)
+
         if (result?.xp?.leveled_up) {
             setLevelUp(result.xp.new_level)
-            setTimeout(() => setLevelUp(null), 4000) // Clear level up message after 4 seconds
+            setTimeout(() => setLevelUp(null), 4000)
         }
         setFormData({ food_name: '', calories: '', protein: '', carbs: '', fats: '' })
         setErrors({})
@@ -105,10 +115,10 @@ function MealForm({ onAddMeal, savingMeal,visionPrefill = null, visionPrefillNon
     return (
         <div className="meal-form">
             <h2>Log a Meal</h2>
-            
+
             {/* Recent Foods Quick Access Section */}
             <RecentFoods onSelectFood={handleSelectFood} limit={8} />
-            
+
             <form onSubmit={handleSubmit} noValidate>
                 <div className="field">
                     <label>Food Name</label>
@@ -139,9 +149,28 @@ function MealForm({ onAddMeal, savingMeal,visionPrefill = null, visionPrefillNon
                     {savingMeal ? "Saving..." : "Log Meal"}
                 </button>
             </form>
+            {successMessage && (
+                <div className="meal-success-banner">
+                    {successMessage}
+                </div>
+            )}
+
+            {newBadges.length > 0 && (
+                <div className="badge-unlock-banner">
+                    <p className="badge-unlock-title">New badge unlocked!</p>
+                    <div className="badge-unlock-list">
+                        {newBadges.map((badge) => (
+                            <div key={badge.code} className="badge-unlock-item">
+                                <strong>{badge.name}</strong>
+                                <span>{badge.description}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
             {xpEarned > 0 && (<p className="xp-earned">+{xpEarned} XP Earned!</p>)}
             {levelUp && (
-                <div className= "level-up-popup">
+                <div className="level-up-popup">
                     Level Up! You reached Level {levelUp}!
                 </div>
             )}
