@@ -3,10 +3,12 @@ import { useNavigate } from "react-router-dom";
 import "./WorkoutSession.css";
 
 export default function WorkoutSession() {
-    const [workout, setWorkout] = useState(null);
+    const [workouts, setWorkouts] = useState([]);
+    const [selectedWorkout, setSelectedWorkout] = useState(null);
+
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState("");
-    const [editingSets, setEditingSets] = useState({});
+
     const [newSets, setNewSets] = useState({});
     const [newExerciseName, setNewExerciseName] = useState("");
 
@@ -14,9 +16,9 @@ export default function WorkoutSession() {
     const token = localStorage.getItem("authToken");
 
     // -------------------------------
-    // FETCH ACTIVE WORKOUT
+    // FETCH ACTIVE WORKOUTS (LIST)
     // -------------------------------
-    const fetchActiveWorkout = async () => {
+    const fetchActiveWorkouts = async () => {
         try {
             const res = await fetch(
                 `${import.meta.env.VITE_API_URL}/api/workouts/active`,
@@ -26,7 +28,7 @@ export default function WorkoutSession() {
             );
 
             const data = await res.json();
-            setWorkout(data.workout || null);
+            setWorkouts(data.workouts || []);
         } catch (err) {
             console.error(err);
         } finally {
@@ -35,11 +37,31 @@ export default function WorkoutSession() {
     };
 
     // -------------------------------
+    // REFRESH SELECTED WORKOUT (IMPORTANT FIX)
+    // -------------------------------
+    const refreshSelectedWorkout = async (id) => {
+        try {
+            const res = await fetch(
+                `${import.meta.env.VITE_API_URL}/api/workouts/${id}`,
+                {
+                    headers: { Authorization: `Bearer ${token}` },
+                }
+            );
+
+            const data = await res.json();
+            setSelectedWorkout(data);
+        } catch (err) {
+            console.error("Failed to refresh workout", err);
+        }
+    };
+
+    // -------------------------------
     // START WORKOUT
     // -------------------------------
     const startWorkout = async () => {
-        const name = prompt("Name your workout (leave blank for template/default)");
-        const res = await fetch(
+        const name = prompt("Name your workout (optional)");
+
+        await fetch(
             `${import.meta.env.VITE_API_URL}/api/workouts/`,
             {
                 method: "POST",
@@ -47,58 +69,56 @@ export default function WorkoutSession() {
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({ notes: "Quick start workout",
-                    name: name || ""
-                 }),
+                body: JSON.stringify({
+                    name: name || "",
+                    notes: "Quick start workout",
+                }),
             }
         );
 
-        const data = await res.json();
-        setWorkout(data.workout);
         setMessage("Workout started");
-        fetchActiveWorkout();
+        fetchActiveWorkouts();
     };
 
     // -------------------------------
     // COMPLETE WORKOUT
     // -------------------------------
     const completeWorkout = async () => {
-        const res = await fetch(
-            `${import.meta.env.VITE_API_URL}/api/workouts/${workout.id}/complete`,
+        await fetch(
+            `${import.meta.env.VITE_API_URL}/api/workouts/${selectedWorkout.id}/complete`,
             {
                 method: "PATCH",
-                headers: { Authorization: `Bearer ${token}` },
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
             }
         );
 
-        const data = await res.json();
-        setMessage(data.message || "Workout completed!");
-        setWorkout(null);
+        setMessage("Workout completed!");
+        setSelectedWorkout(null);
+        fetchActiveWorkouts();
     };
 
     // -------------------------------
     // UPDATE SET
     // -------------------------------
     const updateSet = async (exerciseId, setId, field, value) => {
-    // 1. Update UI instantly (IMPORTANT)
-    setWorkout((prev) => ({
-        ...prev,
-        exercises: prev.exercises.map((ex) =>
-            ex.id === exerciseId
-                ? {
-                      ...ex,
-                      sets: ex.sets.map((s) =>
-                          s.id === setId
-                              ? { ...s, [field]: value }
-                              : s
-                      ),
-                  }
-                : ex
-        ),
-    }));
+        setSelectedWorkout((prev) => ({
+            ...prev,
+            exercises: prev.exercises.map((ex) =>
+                ex.id === exerciseId
+                    ? {
+                          ...ex,
+                          sets: ex.sets.map((s) =>
+                              s.id === setId
+                                  ? { ...s, [field]: value }
+                                  : s
+                          ),
+                      }
+                    : ex
+            ),
+        }));
 
-    // 2. Persist to backend
-    try {
         await fetch(
             `${import.meta.env.VITE_API_URL}/api/sets/${setId}`,
             {
@@ -110,54 +130,35 @@ export default function WorkoutSession() {
                 body: JSON.stringify({ [field]: value }),
             }
         );
-    } catch (err) {
-        console.error("Update failed", err);
-    }
-    };
 
-    // --------------
-    // Update New Set
-    // ---------------
-    const updateNewSet = (exerciseId, field, value) => {
-        setNewSets((prev) => ({
-            ...prev,
-            [exerciseId]: {
-                ...prev[exerciseId],
-                [field]: value,
-            },
-        }));
+        refreshSelectedWorkout(selectedWorkout.id);
     };
 
     // -------------------------------
     // DELETE SET
     // -------------------------------
     const deleteSet = async (setId) => {
-        try {
-            await fetch(
-                `${import.meta.env.VITE_API_URL}/api/sets/${setId}`,
-                {
-                    method: "DELETE",
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                }
-            );
+        await fetch(
+            `${import.meta.env.VITE_API_URL}/api/sets/${setId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        );
 
-            fetchActiveWorkout();
-        } catch (err) {
-            console.error("Delete failed", err);
-        }
+        refreshSelectedWorkout(selectedWorkout.id);
     };
 
     // -------------------------------
     // ADD EXERCISE
     // -------------------------------
     const addExercise = async () => {
-    if (!newExerciseName.trim()) return;
+        if (!newExerciseName.trim()) return;
 
-    try {
         await fetch(
-            `${import.meta.env.VITE_API_URL}/api/exercises/${workout.id}`,
+            `${import.meta.env.VITE_API_URL}/api/exercises/${selectedWorkout.id}`,
             {
                 method: "POST",
                 headers: {
@@ -168,19 +169,15 @@ export default function WorkoutSession() {
             }
         );
 
-        setNewExerciseName(""); // clear input
-        fetchActiveWorkout();   // refresh workout
-    } catch (err) {
-        console.error("Failed to add exercise", err);
-    }
-};
+        setNewExerciseName("");
+        refreshSelectedWorkout(selectedWorkout.id);
+    };
 
     // -------------------------------
     // ADD SET
     // -------------------------------
     const addSet = async (exerciseId) => {
         const draft = newSets[exerciseId];
-
         if (!draft?.reps || !draft?.weight) return;
 
         await fetch(
@@ -198,167 +195,161 @@ export default function WorkoutSession() {
             }
         );
 
-        // clear input after save
         setNewSets((prev) => ({
             ...prev,
-            [exerciseId]: {reps: "", weight: ""},
+            [exerciseId]: { reps: "", weight: "" },
         }));
 
-        fetchActiveWorkout();
+        refreshSelectedWorkout(selectedWorkout.id);
     };
 
     useEffect(() => {
-        fetchActiveWorkout();
+        fetchActiveWorkouts();
     }, []);
 
-    // -------------------------------
-    // LOADING
-    // -------------------------------
     if (loading) {
         return <div className="session-page">Loading...</div>;
     }
 
-    // -------------------------------
-    // UI
-    // -------------------------------
     return (
         <div className="session-page">
             <h1 className="session-heading">Workout Session</h1>
 
             {/* NAVIGATION */}
             <div className="session-nav">
+                <button onClick={startWorkout}>
+                    Start Workout
+                </button>
+                
                 <button onClick={() => navigate("/templates")}>
                     Browse Templates
                 </button>
+
                 <button onClick={() => navigate("/workouts")}>
-                    Workout Log
+                    View Workout Log
                 </button>
             </div>
 
-            {/* MESSAGE */}
             {message && (
                 <div className="session-message">{message}</div>
             )}
 
             {/* -------------------------------
-                NO ACTIVE WORKOUT
+                WORKOUT LIST VIEW
             -------------------------------- */}
-            {!workout ? (
+            {!selectedWorkout ? (
                 <div className="session-empty">
-                    <p>No active workout</p>
+                    <h2>Active Workouts</h2>
 
-                    <div className="session-actions-grid">
-                        <button
-                            className="session-start-btn"
-                            onClick={startWorkout}
-                        >
-                            Start Workout
-                        </button>
+                    {workouts.length === 0 ? (
+                        <p>No active workouts</p>
+                    ) : (
+                        <div className="workout-card-grid">
+                        {workouts.map((w) => (
+                            <div
+                                key={w.id}
+                                className="workout-card"
+                                onClick={() => refreshSelectedWorkout(w.id)}
+                            >
+                                <div className="workout-card-title">
+                                    {w.name || `Workout #${w.id}`}
+                                </div>
 
-                        <button
-                            className="session-secondary-btn"
-                            onClick={() => navigate("/templates")}
-                        >
-                            Start from Template
-                        </button>
-
-                        <button
-                            className="session-secondary-btn"
-                            onClick={() => navigate("/workouts")}
-                        >
-                            View Past Workouts (coming soon)
-                        </button>
-
-                        <button
-                            className="session-secondary-btn"
-                            disabled
-                        >
-                            Resume Workout (coming soon)
-                        </button>
+                                <div className="workout-card-meta">
+                                    <span>Status: in progress</span>
+                                    {w.start_time && (
+                                        <span>
+                                            Started: {new Date(w.start_time).toLocaleString()}
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
                     </div>
+                    )}
+
                 </div>
             ) : (
                 /* -------------------------------
-                   ACTIVE WORKOUT
+                    ACTIVE WORKOUT VIEW
                 -------------------------------- */
                 <div className="session-active">
                     <div className="session-card">
-                        <h2>{workout.name || `Workout #${workout.id}`}</h2>
+                        <h2>{selectedWorkout.name}</h2>
 
-                        <div className="session-status">
-                            {workout.status === "in-progress" && "Active Workout"}
-                            {workout.status === "completed" && "Completed"}
-                        </div>
-
-                        {/* EXERCISES */}
                         <div className="session-exercises">
                             <h3>Exercises</h3>
 
-                            {workout.exercises && workout.exercises.length > 0 ? (
-                                workout.exercises.map((ex) => (
+                            {selectedWorkout.exercises?.length > 0 ? (
+                                selectedWorkout.exercises.map((ex) => (
                                     <div key={ex.id} className="exercise-card">
                                         <h4>{ex.name}</h4>
 
-                                        {ex.sets && ex.sets.length > 0 ? (
-                                            ex.sets.map((s, i) => (
-                                                <div key={i} className="set-card">
-                                                    <div className="set-input-group">
-                                                        <label>Reps</label>
-                                                        <input
-                                                            type="number"
-                                                            value={s.reps}
-                                                            onChange={(e) =>
-                                                                updateSet(ex.id, s.id, "reps", e.target.value)
-                                                            }
-                                                        />
-                                                    </div>
+                                        {ex.sets.map((s) => (
+                                            <div key={s.id} className="set-card">
+                                                <input
+                                                    type="number"
+                                                    value={s.reps}
+                                                    onChange={(e) =>
+                                                        updateSet(
+                                                            ex.id,
+                                                            s.id,
+                                                            "reps",
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                />
 
-                                                    <div className="set-input-group">
-                                                        <label>Weight</label>
-                                                        <input
-                                                            type="number"
-                                                            value={s.weight}
-                                                            onChange={(e) =>
-                                                                updateSet(ex.id, s.id, "weight", e.target.value)
-                                                            }
-                                                        />
-                                                    </div>
+                                                <input
+                                                    type="number"
+                                                    value={s.weight}
+                                                    onChange={(e) =>
+                                                        updateSet(
+                                                            ex.id,
+                                                            s.id,
+                                                            "weight",
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                />
 
-                                                    <button
-                                                        className="set-delete-btn"
-                                                        onClick={() => deleteSet(s.id)}
-                                                    >
-                                                        ✕
-                                                    </button>
-                                                </div>
-                                            ))
-                                        ) : (
-                                            <p className="no-sets">
-                                                No sets yet
-                                            </p>
-                                        )}
+                                                <button onClick={() => deleteSet(s.id)}>
+                                                    ✕
+                                                </button>
+                                            </div>
+                                        ))}
 
                                         <div className="add-set-box">
                                             <input
-                                                type="number"
                                                 placeholder="Reps"
                                                 value={newSets[ex.id]?.reps || ""}
                                                 onChange={(e) =>
-                                                    updateNewSet(ex.id, "reps", e.target.value)
+                                                    setNewSets((prev) => ({
+                                                        ...prev,
+                                                        [ex.id]: {
+                                                            ...prev[ex.id],
+                                                            reps: e.target.value,
+                                                        },
+                                                    }))
                                                 }
                                             />
 
                                             <input
-                                                type="number"
                                                 placeholder="Weight"
                                                 value={newSets[ex.id]?.weight || ""}
                                                 onChange={(e) =>
-                                                    updateNewSet(ex.id, "weight", e.target.value)
+                                                    setNewSets((prev) => ({
+                                                        ...prev,
+                                                        [ex.id]: {
+                                                            ...prev[ex.id],
+                                                            weight: e.target.value,
+                                                        },
+                                                    }))
                                                 }
                                             />
 
                                             <button onClick={() => addSet(ex.id)}>
-                                                Save Set
+                                                Add Set
                                             </button>
                                         </div>
                                     </div>
@@ -369,11 +360,11 @@ export default function WorkoutSession() {
 
                             <div className="add-exercise-box">
                                 <input
-                                    className="set-input"
-                                    type="text"
-                                    placeholder="New exercise name..."
                                     value={newExerciseName}
-                                    onChange={(e) => setNewExerciseName(e.target.value)}
+                                    onChange={(e) =>
+                                        setNewExerciseName(e.target.value)
+                                    }
+                                    placeholder="New exercise"
                                 />
 
                                 <button onClick={addExercise}>
@@ -382,13 +373,13 @@ export default function WorkoutSession() {
                             </div>
                         </div>
 
-                        {/* ACTIONS */}
                         <div className="session-actions">
-                            <button
-                                className="session-complete-btn"
-                                onClick={completeWorkout}
-                            >
+                            <button onClick={completeWorkout}>
                                 Complete Workout
+                            </button>
+
+                            <button onClick={() => setSelectedWorkout(null)}>
+                                Back
                             </button>
                         </div>
                     </div>

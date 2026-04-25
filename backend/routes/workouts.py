@@ -8,7 +8,9 @@ from services.workout_service import (
     create_workout_service,
     start_workout_from_template_service,
     get_active_workout_service,
-    complete_workout_service
+    complete_workout_service,
+    clone_workout_service,
+    delete_workout_service
 )
 
 from services.template_service import (
@@ -100,10 +102,23 @@ def complete_workout(current_user_email, workout_id):
     return jsonify(result), 200
 
 @workouts_bp.route("/<int:workout_id>", methods=["GET"])
-def get_workout(workout_id):
-    result = get_workout_service(workout_id)
+@token_required
+def get_workout(current_user_email, workout_id):
+    result = get_workout_service(current_user_email, workout_id)
 
     if "error" in result:
         return jsonify(result), 404
 
+    return jsonify(result), 200
+
+@workouts_bp.route("/<int:workout_id>/clone", methods=["POST"])
+@token_required
+def clone_workout(current_user_email, workout_id):
+    result = clone_workout_service(current_user_email, workout_id)
+    return jsonify(result), 201
+
+@workouts_bp.route("/<int:workout_id>", methods=["DELETE"])
+@token_required
+def delete_workout(current_user_email, workout_id):
+    result = delete_workout_service(current_user_email, workout_id)
     return jsonify(result), 200

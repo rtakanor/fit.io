@@ -124,7 +124,7 @@ const Sidebar = ({ setIsAuthenticated }) => {
             className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}
             onClick={closeSidebar}>
 
-            <Dumbbell size={20} /> Workouts
+            <Dumbbell size={20} /> Workout History
           </NavLink>
           
           <NavLink
@@ -134,7 +134,7 @@ const Sidebar = ({ setIsAuthenticated }) => {
           }
           onClick={closeSidebar}
         >
-          <Activity size={20} /> Session
+          <Activity size={20} /> Workout Session
         </NavLink>
 
           <NavLink to="/templates" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>

@@ -15,14 +15,22 @@ def get_user_workouts_service(email):
     if not user:
         return {"error": "User not found"}
 
-    workouts = Workout.query.filter_by(user_id=user.id).all()
+    workouts = Workout.query.filter_by(
+        user_id=user.id,
+        status="completed"
+        ).all()
 
     return {
         "workouts": [
             {
                 "id": w.id,
+                "name": w.name,
                 "date": w.date.strftime("%Y-%m-%d %H:%M:%S"),
-                "notes": w.notes
+                "notes": w.notes,
+                "duration": (
+                    (w.end_time -w.start_time).seconds // 60
+                    if w.end_time and w.start_time else None
+                )
             }
             for w in workouts
         ]
@@ -127,39 +135,22 @@ def get_active_workout_service(email):
     user = User.query.filter_by(email=email).first()
     if not user:
         return {"error": "User not found"}
-    
-    workout = Workout.query.filter_by(
+
+    workouts = Workout.query.filter_by(
         user_id=user.id,
         status="in-progress"
-    ).first()
+    ).order_by(Workout.start_time.desc()).all()
 
-    if not workout:
-        return {"message": "No active workout"}
-    
     return {
-        "workout": {
-            "id": workout.id,
-            "name": workout.name,
-            "status": workout.status,
-            "start_time": workout.start_time.isoformat() if workout.start_time else None,
-            "notes": workout.notes,
-
-            "exercises": [
-                {
-                    "id": ex.id,
-                    "name": ex.name,
-                    "sets": [
-                        {
-                            "id": s.id,
-                            "reps": s.reps,
-                            "weight": s.weight
-                        }
-                        for s in ex.sets
-                    ]
-                }
-                for ex in workout.exercises
-            ]
-        }
+        "workouts": [
+            {
+                "id": w.id,
+                "name": w.name,
+                "status": w.status,
+                "start_time": w.start_time.isoformat() if w.start_time else None
+            }
+            for w in workouts
+        ]
     }
 
 # -------------------
@@ -187,27 +178,96 @@ def complete_workout_service(email,workout_id):
         "workout_id": workout.id
     }
 
-def get_workout_service(workout_id):
-    w = Workout.query.get(workout_id)
+def get_workout_service(email, workout_id):
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return {"error": "User not found"}
 
-    if not w:
-        return {"error": "workout not found"}
+    workout = Workout.query.filter_by(
+        id=workout_id,
+        user_id=user.id
+    ).first()
+
+    if not workout:
+        return {"error": "Workout not found"}
 
     return {
-        "id": w.id,
-        "date": w.date.isoformat() if w.date else None,
-        "notes": w.notes,
-        "status": getattr(w, "status", "in-progress"),
-        "user_id": w.user_id,
+        "id": workout.id,
+        "name": workout.name,
+        "date": workout.date.isoformat() if workout.date else None,
+        "status": workout.status,
+        "notes": workout.notes,
         "exercises": [
             {
                 "id": ex.id,
                 "name": ex.name,
                 "sets": [
-                    {"reps": s.reps, "weight": s.weight}
+                    {
+                        "id": s.id,
+                        "reps": s.reps,
+                        "weight": s.weight
+                    }
                     for s in ex.sets
                 ]
             }
-            for ex in w.exercises
+            for ex in workout.exercises
         ]
     }
+
+def clone_workout_service(email, workout_id):
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return {"error": "User not found"}
+
+    old = Workout.query.filter_by(id=workout_id, user_id=user.id).first()
+    if not old:
+        return {"error": "Workout not found"}
+
+    new_workout = Workout(
+        user_id=user.id,
+        name=f"Copy of {old.name}",
+        notes=old.notes,
+        status="in-progress",
+        start_time=datetime.utcnow()
+    )
+
+    db.session.add(new_workout)
+    db.session.flush()
+
+    for ex in old.exercises:
+        new_ex = Exercise(
+            name=ex.name,
+            workout_id=new_workout.id
+        )
+        db.session.add(new_ex)
+        db.session.flush()
+
+        for s in ex.sets:
+            db.session.add(Set(
+                reps=s.reps,
+                weight=s.weight,
+                exercise_id=new_ex.id
+            ))
+
+    db.session.commit()
+
+    return {
+        "message": "Workout cloned",
+        "workout": {
+            "id": new_workout.id
+        }
+    }
+
+def delete_workout_service(email, workout_id):
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return {"error": "User not found"}
+
+    workout = Workout.query.filter_by(id=workout_id, user_id=user.id).first()
+    if not workout:
+        return {"error": "Workout not found"}
+
+    db.session.delete(workout)
+    db.session.commit()
+
+    return {"message": "Workout deleted"}

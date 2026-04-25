@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import "./WorkoutDetails.css";
 
 export default function WorkoutDetail() {
   const { id } = useParams();
@@ -8,6 +9,7 @@ export default function WorkoutDetail() {
 
   const [workout, setWorkout] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const token = localStorage.getItem("authToken");
 
@@ -17,6 +19,9 @@ export default function WorkoutDetail() {
   useEffect(() => {
     const fetchWorkout = async () => {
       try {
+        setLoading(true);
+        setError("");
+
         const res = await axios.get(
           `${import.meta.env.VITE_API_URL}/api/workouts/${id}`,
           {
@@ -26,9 +31,10 @@ export default function WorkoutDetail() {
           }
         );
 
-        setWorkout(res.data);
+        setWorkout(res.data.workout || res.data);
       } catch (err) {
-        console.error("Failed to load workout:", err);
+        console.error(err);
+        setError("Failed to load workout");
       } finally {
         setLoading(false);
       }
@@ -38,75 +44,65 @@ export default function WorkoutDetail() {
   }, [id]);
 
   // -------------------------------
-  // LOADING STATE
+  // LOADING / ERROR
   // -------------------------------
-  if (loading) return <div>Loading workout...</div>;
+  if (loading) return <div className="detail-page">Loading workout...</div>;
+  if (error) return <div className="detail-page error">{error}</div>;
+  if (!workout) return <div className="detail-page">Workout not found</div>;
 
-  if (!workout) return <div>Workout not found</div>;
-
+  // -------------------------------
+  // UI
+  // -------------------------------
   return (
-    <div className="workout-session">
-
+    <div className="detail-page">
       {/* HEADER */}
-      <div className="workout-session-header">
-        <h1>Active Workout #{id}</h1>
+      <div className="detail-header">
+        <h1>{workout.name || `Workout #${workout.id}`}</h1>
 
-        <div className="session-status">
-          Status: {workout.status || "in-progress"}
+        <div className="detail-status">
+          {workout.status === "completed"
+            ? "Completed"
+            : "In Progress"}
         </div>
       </div>
 
-      <div className="session-nav>">
-        <button onClick={() => navigate("/templates")}>
-          Browse Templates
-        </button>
-
-        <button onClick={() => navigate("/workouts")}>
-          View Workout Log
-        </button>
-      </div>
-
-      {/* NAVIGATION SHORTCUTS */}
-      <div className="session-nav">
+      {/* NAV */}
+      <div className="detail-nav">
         <button onClick={() => navigate("/templates")}>
           Templates
         </button>
 
         <button onClick={() => navigate("/workouts")}>
-          Start New Workout
+          Workout History
+        </button>
+
+        <button onClick={() => navigate("/session")}>
+          Back to Session
         </button>
       </div>
 
-      {/* WORKOUT CONTENT */}
-      <div className="workout-body">
-        <h2>Exercises</h2>
-
+      {/* EXERCISES */}
+      <div className="detail-body">
         {workout.exercises?.length > 0 ? (
           workout.exercises.map((ex) => (
-            <div key={ex.id}>
-              <strong>{ex.name}</strong>
+            <div key={ex.id} className="exercise-card">
+              <h3>{ex.name}</h3>
 
-              {ex.sets?.map((s, i) => (
-                <div key={i}>
-                  {s.reps} reps @ {s.weight} lbs
-                </div>
-              ))}
+              {ex.sets?.length > 0 ? (
+                ex.sets.map((s, i) => (
+                  <div key={i} className="set-row">
+                    <span>{s.reps} reps</span>
+                    <span>{s.weight} lbs</span>
+                  </div>
+                ))
+              ) : (
+                <p className="no-sets">No sets recorded</p>
+              )}
             </div>
           ))
         ) : (
-          <p>No exercises yet</p>
+          <p>No exercises in this workout</p>
         )}
-      </div>
-
-      {/* ACTION BUTTONS */}
-      <div className="session-actions">
-        <button>
-          + Add Exercise
-        </button>
-
-        <button className="finish-btn">
-          Finish Workout
-        </button>
       </div>
     </div>
   );

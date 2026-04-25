@@ -16,6 +16,7 @@ import './App.css';
 import Achievements from './pages/Achievements';
 import WorkoutSession from "./components/WorkoutSession";
 import MealPlan from './pages/MealPlan';
+import WorkoutHistory from "./components/WorkoutHistory";
 
 function PageTransition({ children, pageKey }) { //used to wrap pages with the given children and apply a fade-in animation when the route changes
   return (<div key={pageKey} className="page-transition">{children}</div>);
@@ -90,14 +91,37 @@ useEffect(() => {
 }, []);
 
   return (
-  <BrowserRouter>
-    <AppRoutes
-      status={status}
-      isAuthenticated={isAuthenticated}
-      setIsAuthenticated={setIsAuthenticated}
-    />
-  </BrowserRouter>
-);
+    <BrowserRouter>
+      <Routes>
+        {!isAuthenticated ? (
+          <Route element={<AuthLayout />}>
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<Login setIsAuthenticated={setIsAuthenticated} />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Route>
+        ) : (
+          <>
+            <Route path="/" element={<MainLayout setIsAuthenticated={setIsAuthenticated} />}>
+              <Route index element={<Home status={status} />} />
+              <Route path="food" element={<Food />} />
+              <Route path="meal-plan" element={<MealPlan />} />
+              <Route path="activity" element={<Activity />} />
+              <Route path="achievements" element={<Achievements />} />
+              <Route path="profile" element={<Profile setIsAuthenticated={setIsAuthenticated} />} />
+              <Route path="workouts" element={<WorkoutHistory />} />
+              <Route path="workouts/new" element={<WorkoutForm />} />
+              <Route path="workouts/:id" element={<WorkoutDetails />} />
+              <Route path="templates" element={<WorkoutTemplates />} />
+              <Route path="session" element={<WorkoutSession />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </>
+        )}
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;
