@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 
+const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '')
+
 export default function useMacroGoals() {
     const [goals, setGoals] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -8,7 +10,12 @@ export default function useMacroGoals() {
     const fetchGoals = () => {
         const token = localStorage.getItem('authToken')
         setLoading(true)
-        axios.get('http://localhost:5000/api/macros/goals', {
+        if (!API_BASE) {
+            console.error('VITE_API_URL is not configured; cannot fetch macro goals.')
+            setLoading(false)
+            return
+        }
+        axios.get(`${API_BASE}/api/macros/goals`, {
             headers: { Authorization: `Bearer ${token}` }
         })
         .then(res => setGoals(res.data))
@@ -20,7 +27,10 @@ export default function useMacroGoals() {
 
     const saveGoals = (data) => {
         const token = localStorage.getItem('authToken')
-        return axios.put('http://localhost:5000/api/macros/goals', data, {
+        if (!API_BASE) {
+            return Promise.reject(new Error('VITE_API_URL is not configured'))
+        }
+        return axios.put(`${API_BASE}/api/macros/goals`, data, {
             headers: { Authorization: `Bearer ${token}` }
         })
         .then(res => {

@@ -1,3 +1,5 @@
+import base64
+
 from flask import Blueprint, request, jsonify
 from models import db, Meal, User
 from routes.auth import token_required
@@ -258,12 +260,25 @@ def analyze_meal_image_route(current_user_email):
     if not user:
         return jsonify({"error": "User not found"}), 404
 
-    data = request.get_json() or {}
-    image_base64 = data.get("image_base64")
-    mime_type = data.get("mime_type")
+    image_base64 = None
+    mime_type = None
+
+    # Support multipart/form-data uploads: image file under "image".
+    uploaded_file = request.files.get("image")
+    if uploaded_file:
+        image_bytes = uploaded_file.read()
+        if not image_bytes:
+            return jsonify({"error": "Uploaded image is empty", "error_code": "missing_image"}), 400
+        image_base64 = base64.b64encode(image_bytes).decode("ascii")
+        mime_type = (uploaded_file.mimetype or "").strip().lower() or None
+    else:
+        # Backward compatibility: JSON body with base64 image.
+        data = request.get_json(silent=True) or {}
+        image_base64 = data.get("image_base64")
+        mime_type = data.get("mime_type")
 
     if not image_base64 or not isinstance(image_base64, str):
-        return jsonify({"error": "image_base64 is required", "error_code": "missing_image"}), 400
+        return jsonify({"error": "image is required (multipart file or image_base64)", "error_code": "missing_image"}), 400
 
     try:
         raw_openai = analyze_meal_image(image_base64, mime_type)

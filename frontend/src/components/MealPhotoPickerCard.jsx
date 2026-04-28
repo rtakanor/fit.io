@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
 import './MealPhotoPickerCard.css';
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 /**
  * @typedef {Object} ImageMeta
@@ -343,29 +343,12 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
     setPreviewFromFile(file, 'camera');
   };
 
-  /**
-   * Read file as raw base64 (no data URL prefix) for POST /api/meals/analyze-image.
-   * @param {File} file
-   * @returns {Promise<string>}
-   */
-  const fileToBase64 = (file) =>
-    new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const r = reader.result;
-        if (typeof r !== 'string') {
-          reject(new Error('Could not read image.'));
-          return;
-        }
-        const comma = r.indexOf(',');
-        resolve(comma >= 0 ? r.slice(comma + 1) : r);
-      };
-      reader.onerror = () => reject(reader.error || new Error('Could not read image.'));
-      reader.readAsDataURL(file);
-    });
-
   const handleProcess = async () => {
     if (!imageFile || !imageMeta) return;
+    if (!API_BASE) {
+      setVisionError('API is not configured. Set VITE_API_URL and redeploy.');
+      return;
+    }
     const token = localStorage.getItem('authToken');
     if (!token) {
       setVisionError('Please log in to analyze a meal photo.');
@@ -382,11 +365,12 @@ export default function MealPhotoPickerCard({ onVisionMealSuggested }) {
       });
     }, 350);
     try {
-      const image_base64 = await fileToBase64(imageFile);
-      const mime_type = imageFile.type || imageMeta.mime || 'image/jpeg';
+      const formData = new FormData();
+      formData.append('image', imageFile);
+
       const { data } = await axios.post(
         `${API_BASE}/api/meals/analyze-image`,
-        { image_base64, mime_type },
+        formData,
         {
           headers: { Authorization: `Bearer ${token}` },
           timeout: 120000,
