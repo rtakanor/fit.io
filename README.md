@@ -478,8 +478,160 @@ Our goal is to **lower the barrier to entry for health and wellness**. Tradition
 - Wire badge unlock feedback in the UI (toast or inline banner) using the backend `new_badges` payload after workouts and meals so users see awards immediately.
 - Cover badge awarding and badge API responses with automated or documented manual tests, and close any Sprint 2 edge cases found during demos.
 
+## Sprint 3 Review
+
+### Contributions - Sprint 3
+
+**Johana**: "Built out a complete meal planning experience by adding customizable macro settings, generating AI-powered weekly meal plans, and turning those plans into easy-to-use shopping lists with a clean React interface. Also improved overall code quality through SOLID refactoring and supported the work with unit tests and documented results."
+
+  - `Jira Task 3.7: Build user macro boundary settings (calories, protein, carbs,fats)` 
+    - [SCRUM-76](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-76), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-76-task-3.7-build-user-macro-boundary-setting) 
+  - `Jira Task 10.1: Build shopping list generation logic from meal plan data` 
+    - [SCRUM-77](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-77), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-77-task-10.1-build-shopping-list-generation-logic) 
+  - `Jira Task 10.2: Integrate AI API and build backend endpoint for meal plan generation` 
+    - [SCRUM-78](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-78), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-78-task-10.2-integrate-ai-api-meal-plan-generation) 
+  - `Jira Task 10.3: Build React UI for weekly meal plans and shopping list view` 
+    - [SCRUM-79](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-79), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-79-task-10.3-build-react-ui-for-weekly) 
+  - `Jira Task 15.1: Refactor personal existing code to follow SOLID principles` 
+    - [SCRUM-75](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-75),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-75-task-15.1-refactor-personal-code)
+  - `Jira Task Testing Plan (3 unit tests): Johana Rivera Joachin` 
+    - [SCRUM-108](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-108), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-108-testing-plan-3-unit-tests-jrj)
+  - `Jira Task Test Execution and Results: Johana Rivera Joachin` 
+    - [SCRUM-109](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-109), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-109-test-execution-and-results-jrj)
+<br />
+
+**Pace**: "Installed PostgreSQL Database and migrated schema from SQLite. I also refactored some routing code to better fit route and busness logic suggested by management and guest speakers. I built upon our workout system by implimenting a Workout Session and Workout History page. This added a landing page when starting a workout and features like edit workouts, start a workout, or switch to a template workout. I then developed the Workout History page which displays all of your completed workouts, time stamps of when it was completed, and how long it took to do that workout."
+
+- `Jira Task 12.1: Set up PostgreSQL environment and database instance` 
+    - [SCRUM-82](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-82), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-82-task-12.1-set-up-postgresql-environment-and-database-instance) 
+  - `Jira Task 12.2: Configure and initialize database migration tool (e.g., Alembic)` 
+    - [SCRUM-84](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-84), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-84-task-12.2-configure-and-initialize-database-migration-tool) 
+  - `Jira Task 12.3: Migrate existing schema from SQLite to PostgreSQL` 
+    - [SCRUM-85](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-85), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-85-task-12.3-migrate-existing-schema-from-SQLite-to-PostgreSQL) 
+  - `Jira Task 15.2: Refactor existing code to follow SOLID principles - Pace` 
+    - [SCRUM-91](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-91), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-91-task-15.2-refactor-existing-code-to-follow-SOLID-principles-Pace) 
+  - `Jira Task 16.1: Design and implement workout landing page UI` 
+    - [SCRUM-87](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-87),
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-87-task-16.1-design-and-implement-workout-landing-page-UI)
+    - `Jira Task 16.2: Integrate existing personal workout logging` 
+    - [SCRUM-88](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-88), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-88-task-16.2-integrate-existing-personal-workout-logging) 
+  - `Jira Task 16.3:  Implement workout session tracking` 
+    - [SCRUM-89](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-89), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-89-task-16.3-implement-workout-session-tracking) 
+  - `Jira Task 16.4: Display past workouts and session details` 
+    - [SCRUM-90](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-90), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-90-task-16.4-display-past-workouts-and-session-details)
+  - `Jira Task Unit Testing Plan Pace Deleon` 
+    - [SCRUM-110](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-110), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-110-unit-testing-plan-pace-deleon)
+  - `Jira Task Unit Testing Execution and Results Pace Deleon` 
+    - [SCRUM-111](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-111), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-111-unit-testing-execution-and-results-Pace-Deleon)
+<br />
+
+**Knowledge**: "Implemented end-to-end computer vision meal logging by integrating OpenAI's Vision API to automatically detect and identify food items from photos, built and deployed the complete backend on Render and frontend on Netlify with proper environment configuration, and established comprehensive unit testing and test execution documentation to ensure code quality across the platform."
+
+  - `Jira Task 9.1: Build frontend image upload component for meal photos` 
+    - [SCRUM-64](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-64), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-64-task-9.1-frontend-image-upload-) 
+  - `Jira Task 9.2: Integrate OpenAI Vision API for food detection and meal photo analysis` 
+    - [SCRUM-65](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-65), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-65-task-9.2-cv-api-integration-res) 
+  - `Jira Task 9.3: Document API contract for meal photo endpoint and fallback behavior` 
+    - [SCRUM-66](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-66), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-66-task-9.3-api-contract-fallback-) 
+  - `Jira Task 9.4: Build reusable component styling for meal photo flow` 
+    - [SCRUM-67](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-67), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-67-task-9.4-reusable-component-style) 
+  - `Jira Task 9.5: End-to-end integration testing for CV meal photo flow` 
+    - [SCRUM-68](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-68), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-68-task-9.5-end-to-end-integration) 
+  - `Jira Task 14.1: Configure backend deployment on Render with environment variables` 
+    - [SCRUM-103](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-103), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-103-configure-backend-deployment-o) 
+  - `Jira Task 14.2: Configure frontend deployment on Netlify with build and environment setup` 
+    - [SCRUM-104](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-104), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-104-configure-frontend-deployment-) 
+  - `Jira Task Testing Plan — Knowledge Neupane` 
+    - [SCRUM-99](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-99), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-99-testing-plan--knowledge-neupane) 
+  - `Jira Task Test Execution and Results — Knowledge Neupane` 
+    - [SCRUM-101](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-101), 
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-101-test-execution-and-results%E2%80%94kno)
+<br />
+
+**Julian**: "Designed and implemented the Achievements and badge unlock experience across the app by building a dedicated Achievements page, adding locked and earned badge sections, wiring sidebar navigation, and integrating success/XP/badge unlock feedback into workout and meal logging flows. Fixed PostgreSQL seeding and backend response-shape issues so badge awarding worked correctly end to end, and added unit testing coverage for first-workout badge awarding, duplicate prevention, and workout badge response behavior."
+
+- `Jira Task 13.1: Build Achievements Page UI`
+    - [SCRUM-93](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-93)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-93-task-13.1-build-achievements-pa)
+
+- `Jira Task 13.2: Add Locked Badges Section and Sidebar Navigation`
+    - [SCRUM-94](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-94)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-94-task-13.2-add-locked-badges-sec)
+
+- `Jira Task 13.3: Integrate Badge Unlock Banner After Workout Logging`
+    - [SCRUM-95](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-95)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-95-task-13.3-integrate-badge-unloc)
+
+- `Jira Task 13.4: Integrate Badge Unlock Banner After Meal Logging`
+    - [SCRUM-96](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-96)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-96-task-13.4-integrate-badge-unloc)
+
+- `Jira Task Testing Plan — Achievements & Badges Tests`
+    - [SCRUM-97](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-97)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-97-unit-testing-plan-julian-gomez) 
+
+- `Jira Task Test Execution and Results — Achievements & Badges`
+    - [SCRUM-112](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-112)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-112-unit-testing-execution-and-res) 
+<br />
+
+**Rodrigo**: "Enhanced the authentication system by improving security, fixing duplicate email validation issues, stabilizing session initialization and auto-login behavior, and refining account deletion constraints. Added modern UI navigation transitions across the app for a smoother user experience. Designed and executed unit testing plans for authentication and registration workflows to validate reliability and edge-case handling and included external APIs for better user experience (Google Auth)."
+
+- `Jira Task 14.1: Enhanced Authentication Security`
+    - [SCRUM-69](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-69)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-69-task-14.1-secure-api-integration)
+
+- `Jira Task 14.2: Fix Duplicate Email Registration and Improve Input Validation`
+    - [SCRUM-71](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-71)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-71-task-14.2-fix-duplicate-email)
+
+- `Jira Task 14.3: Fix Auto-Login Session Initialization, Dashboard Data Loading, and Account Deletion Constraint Issue`
+    - [SCRUM-72](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-72)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-72-task-14.3-fix-auto-login-sessio)
+
+- `Jira Task 14.4: Add Modern UI Transitions, Navigation Animations, and Loading Indicators Across the App`
+    - [SCRUM-73](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-73)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-73-task-14.4-add-modern-ui)
+
+- `Jira Task Testing Plan — Auth & Registration Tests`
+    - [SCRUM-106](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-106)
+    [Bitbucket](https://bitbucket.org/cs3398-wookies-s26/fitness-pro/commits/branch/SCRUM-106-unit-testing-plan---auth-regis)
+
+- `Jira Task Test Execution and Results — Auth & Registration`
+    - [SCRUM-107](https://cs3398-wookies-s26.atlassian.net/browse/SCRUM-107)
+
+<br />
+
+### Burn-Up
+
+![Sprint 3 Burn-Up Chart](images/Sprint3-BurnUp-Chart.png)
+
 ## Project Status
 
-**Project is:** In progress
+**Project is:** Paused
 
-**Current Sprint:** AI & Advanced Features: (April 6 - 24, 2026)
+**Current Sprint:** TBD
